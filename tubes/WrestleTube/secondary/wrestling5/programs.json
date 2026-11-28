@@ -776,6 +776,24 @@
           "duration": 10600,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "World Title Shot ON THE LINE: Nic Nemeth vs. Elijah (FULL MATCH) | TNA iMPACT! November 12, 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=SEBZ3huqYFQ",
+          "youtube_id": "SEBZ3huqYFQ",
+          "duration": 1028,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "TNA Destination X 2006 (FULL EVENT) | Christian vs. Monty, Styles vs. Daniels vs. Joe",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=LLTPtN21tBU",
+          "youtube_id": "LLTPtN21tBU",
+          "duration": 10222,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
         }
       ]
     }

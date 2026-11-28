@@ -72,22 +72,6 @@
           "source_channel": "NJPW World Pro-Wrestling"
         },
         {
-          "title": "1998.01.26b-NJPW-Jyushin Thunder Liger & Hayato Nanjo VS Shinjiro Otani & Tatsuhito Takaiwa",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/fighting-spirit-98-hyper-battle-98-and-antonio-inoki-retirement-match-world-pro-wrestling/1998.01.26b-NJPW-Jyushin%20Thunder%20Liger%20%26%20Hayato%20Nanjo%20VS%20Shinjiro%20Otani%20%26%20Tatsuhito%20Takaiwa.mp4",
-          "duration": 509,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Fighting Spirit '98, Hyper Battle '98 & Antonio Inoki Retirement Match ~ World Pro-Wr"
-        },
-        {
-          "title": "1998.01.26c-NJPW-Kensuke Sasaki, Kazuo Yamazaki, Junji Hirata VS Manabu Nakanishi, Satoshi Kojima, Osamu Nishimura",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/fighting-spirit-98-hyper-battle-98-and-antonio-inoki-retirement-match-world-pro-wrestling/1998.01.26c-NJPW-Kensuke%20Sasaki%2C%20Kazuo%20Yamazaki%2C%20Junji%20Hirata%20VS%20Manabu%20Nakanishi%2C%20Satoshi%20Kojima%2C%20Osamu%20Nishimura.mp4",
-          "duration": 441,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Fighting Spirit '98, Hyper Battle '98 & Antonio Inoki Retirement Match ~ World Pro-Wr"
-        },
-        {
           "title": "1982.01.01e-NJPW-Tatsumi Fujinami's Heavyweight Trials of Ten Games~Starting Bullet-WWF Heavyweight Championship-Bob Backlund (C) VS Tatsumi Fujinami",
           "episode": "Archived match",
           "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.01.01e-NJPW-Tatsumi%20Fujinami%27s%20Heavyweight%20Trials%20of%20Ten%20Games~Starting%20Bullet-WWF%20Heavyweight%20Championship-Bob%20Backlund%20%28C%29%20VS%20Tatsumi%20Fujinami.mp4",
@@ -758,6 +742,22 @@
           "duration": 1211,
           "source": "Internet Archive",
           "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
+        },
+        {
+          "title": "1990.08.19a-NJPW-IWGP Jr. Heavyweight Championship-Jyushin Thunder Liger (C-V2) VS Pegasus Kid-WPW 9.1OA-OP",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-crush-the-super-heavy-burning-wave-series-wrestling-scramble-wpw/1990.08.19a-NJPW-IWGP%20Jr.%20Heavyweight%20Championship-Jyushin%20Thunder%20Liger%20%28C-V2%29%20VS%20Pegasus%20Kid-WPW%209.1OA-OP.mp4",
+          "duration": 539,
+          "source": "Internet Archive",
+          "source_channel": "NJPW Crush The Super Heavy, Burning Wave Series, Wrestling Scramble, Summer Festival in Gr"
+        },
+        {
+          "title": "1990.08.19b-NJPW-IWGP Tag Championship-Keiji Muto, Masahiro Chono (C-V3) VS Wayne Bloom, Mike Enos",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-crush-the-super-heavy-burning-wave-series-wrestling-scramble-wpw/1990.08.19b-NJPW-IWGP%20Tag%20Championship-Keiji%20Muto%2C%20Masahiro%20Chono%20%28C-V3%29%20VS%20Wayne%20Bloom%2C%20Mike%20Enos.mp4",
+          "duration": 1071,
+          "source": "Internet Archive",
+          "source_channel": "NJPW Crush The Super Heavy, Burning Wave Series, Wrestling Scramble, Summer Festival in Gr"
         }
       ]
     },
@@ -1419,6 +1419,14 @@
           "duration": 3266,
           "source": "Dailymotion",
           "source_channel": "Baked Network 4"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 4 27-11-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-4-27-11-26/NJPW%20World%20Tag%20League%202026%20Day%204%2027-11-26.mp4",
+          "duration": 9413,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 4 27-11-26"
         }
       ]
     }

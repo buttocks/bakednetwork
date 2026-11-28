@@ -509,6 +509,76 @@
           "duration": 10064,
           "source": "YouTube",
           "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EPISODE: Goldberg vs. Duggan; WCW Title Fatal 4-Way: WCW Monday Nitro, June 26, 2000",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=WZfy0ab5ktI",
+          "youtube_id": "WZfy0ab5ktI",
+          "duration": 5597,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Jeff Jarrett vs. Hulk Hogan | WCW World Championship Match: Bash at the Beach 2000",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=ESWtycJatZk",
+          "youtube_id": "ESWtycJatZk",
+          "duration": 581,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Harlem Heat vs. The Outsiders | WCW Tag Team Title Match: WCW Halloween Havoc 1996",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=TpSY7Iu_IAE",
+          "youtube_id": "TpSY7Iu_IAE",
+          "duration": 1244,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Sting vs. Lord Steven Regal | WCW U.S. Title Match: WCW Great American Bash 1996",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=GCH3T2WO9yY",
+          "youtube_id": "GCH3T2WO9yY",
+          "duration": 1161,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EVENT: WCW Great American Bash 1989 | Flair vs. Funk; WarGames, Sting vs. Muta and MORE!",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=tc6ek2-vTPw",
+          "youtube_id": "tc6ek2-vTPw",
+          "duration": 9827,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Diamond Dallas Page & Roddy Piper vs. Sting & Lex Luger: WCW Nitro, Sept. 7, 1998",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=w5lw-jAZRH0",
+          "youtube_id": "w5lw-jAZRH0",
+          "duration": 643,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW Monday Nitro - 4 20 98 - Goldberg Cuts a Promo",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20-%204_20_98%20-%20Goldberg%20Cuts%20a%20Promo.mp4",
+          "duration": 626,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "WCW Monday Nitro - 4 20 98 - Raven Cuts a Promo",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20-%204_20_98%20-%20Raven%20Cuts%20a%20Promo.mp4",
+          "duration": 1141,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
         }
       ]
     }

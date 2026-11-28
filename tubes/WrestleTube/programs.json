@@ -8,22 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "AEW Women's World Championship Eliminator Tournament - Day 2 (2021.2.22)[1080p30]",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/aew-womens-world-championship-eliminator-tournament-day-2-2021.2.22/AEW%20Women%27s%20World%20Championship%20Eliminator%20Tournament%20-%20Day%202%20%282021.2.22%29%5B1080p30%5D.mp4",
-          "duration": 3722,
-          "source": "Internet Archive",
-          "source_channel": "AEW Women's World Championship Eliminator Tournament - Day 2 ~ 2021.2.22"
-        },
-        {
-          "title": "AEW Women's World Championship Eliminator Tournament - Day 1 (2021.2.15)[1080p30]",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/aew-womens-world-championship-eliminator-tournament-day-1-2021.2.15/AEW%20Women%27s%20World%20Championship%20Eliminator%20Tournament%20-%20Day%201%20%282021.2.15%29%5B1080p30%5D.mp4",
-          "duration": 3676,
-          "source": "Internet Archive",
-          "source_channel": "AEW Women's World Championship Eliminator Tournament - Day 1 ~ 2021.2.15"
-        },
-        {
           "title": "TNA Impact Wrestling 19-11-26",
           "episode": "Archived match",
           "url": "https://archive.org/download/tna-impact-wrestling-19-11-26/TNA%20Impact%20Wrestling%2019-11-26.mp4",
@@ -1074,6 +1058,22 @@
           "duration": 1655,
           "source": "Dailymotion",
           "source_channel": "Wrestling Replay"
+        },
+        {
+          "title": "WCW Monday Nitro - 4 20 98 - Goldberg Cuts a Promo",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20-%204_20_98%20-%20Goldberg%20Cuts%20a%20Promo.mp4",
+          "duration": 626,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "WCW Monday Nitro - 4 20 98 - Raven Cuts a Promo",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20-%204_20_98%20-%20Raven%20Cuts%20a%20Promo.mp4",
+          "duration": 1141,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
         }
       ]
     }

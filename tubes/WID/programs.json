@@ -297,33 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "LUCHA COMPLETA: Mascarita Sagrada vs. Mini Abismo Negro: AAA Héroes Inmortales 2025",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=w7uz1SB9AAw",
-          "youtube_id": "w7uz1SB9AAw",
-          "duration": 530,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "LUCHA COMPLETA: La Catalina vs. Jessy Jackson: AAA en FOX EP. 17",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=UH3sNh42pX4",
-          "youtube_id": "UH3sNh42pX4",
-          "duration": 891,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "LUCHA COMPLETA: Daga, Campeón Latinoamericano AAA | AAA Héroes Inmortales VI",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=jnFIWYWlpDc",
-          "youtube_id": "jnFIWYWlpDc",
-          "duration": 934,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "LUCHA COMPLETA: El Grande Americano y Texano Jr. vs. El Mesías y Mecha Wolf: AAA en FOX EP. 15",
           "episode": "Lucha Libre AAA · official programming",
           "url": "https://www.youtube.com/watch?v=EeSsrNE9ngU",
@@ -1103,6 +1076,32 @@
           "url": "https://www.youtube.com/watch?v=-IBmbFHdqws",
           "youtube_id": "-IBmbFHdqws",
           "duration": 10600,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 4 27-11-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-4-27-11-26/NJPW%20World%20Tag%20League%202026%20Day%204%2027-11-26.mp4",
+          "duration": 9413,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 4 27-11-26"
+        },
+        {
+          "title": "World Title Shot ON THE LINE: Nic Nemeth vs. Elijah (FULL MATCH) | TNA iMPACT! November 12, 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=SEBZ3huqYFQ",
+          "youtube_id": "SEBZ3huqYFQ",
+          "duration": 1028,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "TNA Destination X 2006 (FULL EVENT) | Christian vs. Monty, Styles vs. Daniels vs. Joe",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=LLTPtN21tBU",
+          "youtube_id": "LLTPtN21tBU",
+          "duration": 10222,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
         }

@@ -1,0 +1,54 @@
+name: Clean Beavis channel JavaScript
+on:
+  push:
+    branches: [main]
+    paths:
+      - tubes/BeavisButthead/channel.js
+      - tubes/BeavisButthead/deploy-js-cleanup.mjs
+      - .github/workflows/deploy-beavis-js.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: baked-beavis-js-cleanup
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BAKED_LIVE_PASSWORD: ${{ secrets.BAKED_LIVE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm credential
+        run: |
+          if [ -z "$BAKED_LIVE_PASSWORD" ]; then
+            echo 'BAKED_LIVE_PASSWORD repository secret is missing.'
+            exit 1
+          fi
+      - name: Install browser
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Back up and clean the Beavis channel script
+        run: |
+          node --check tubes/BeavisButthead/deploy-js-cleanup.mjs
+          node tubes/BeavisButthead/deploy-js-cleanup.mjs
+      - name: Remove the temporary script audit artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --silent --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/15326854788"
+      - name: Keep a one day JS rollback and verification artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: beavis-js-cleanup-review
+          path: beavis-js-review/
+          if-no-files-found: ignore
+          retention-days: 1

@@ -297,33 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "LUCHA COMPLETA: El Grande Americano y Texano Jr. vs. El Mesías y Mecha Wolf: AAA en FOX EP. 15",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=EeSsrNE9ngU",
-          "youtube_id": "EeSsrNE9ngU",
-          "duration": 911,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "LUCHA COMPLETA: Perros del Mal vs. Cibernético y La Secta en Domo | AAA Héroes Inmortales VI",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=3C5cj0XdIHc",
-          "youtube_id": "3C5cj0XdIHc",
-          "duration": 607,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "LUCHA COMPLETA: Abyss y Chessman vs. Jack Evans y Xtreme Tiger | AAA Héroes Inmortales V",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=2rpvz3kR-5M",
-          "youtube_id": "2rpvz3kR-5M",
-          "duration": 838,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "LUCHA COMPLETA: Hijo del Perro Aguayo vs. Dr. Wagner Jr. | AAA Héroes Inmortales V",
           "episode": "Lucha Libre AAA · official programming",
           "url": "https://www.youtube.com/watch?v=oArdnFvh8Q0",
@@ -1104,6 +1077,32 @@
           "duration": 10222,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 5 28-11-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-5-28-11-26/NJPW%20World%20Tag%20League%202026%20Day%205%2028-11-26.mp4",
+          "duration": 10321,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 5 28-11-26"
+        },
+        {
+          "title": "FULL EPISODE: Cornette warns Rock ‘n’ Roll Express before Starrcade | WCW, Oct. 31, 1987",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=agwY-EihFN8",
+          "youtube_id": "agwY-EihFN8",
+          "duration": 4941,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Sting vs. Cactus Jack | Submit or Surrender Match: WCW Power Hour, Nov. 23, 1991",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=bKzv7UkWCJY",
+          "youtube_id": "bKzv7UkWCJY",
+          "duration": 864,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

@@ -794,6 +794,24 @@
           "duration": 10222,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "FULL EPISODE: Cornette warns Rock ‘n’ Roll Express before Starrcade | WCW, Oct. 31, 1987",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=agwY-EihFN8",
+          "youtube_id": "agwY-EihFN8",
+          "duration": 4941,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Sting vs. Cactus Jack | Submit or Surrender Match: WCW Power Hour, Nov. 23, 1991",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=bKzv7UkWCJY",
+          "youtube_id": "bKzv7UkWCJY",
+          "duration": 864,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

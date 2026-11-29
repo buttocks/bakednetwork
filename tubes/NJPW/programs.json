@@ -72,22 +72,6 @@
           "source_channel": "NJPW World Pro-Wrestling"
         },
         {
-          "title": "1982.01.01e-NJPW-Tatsumi Fujinami's Heavyweight Trials of Ten Games~Starting Bullet-WWF Heavyweight Championship-Bob Backlund (C) VS Tatsumi Fujinami",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.01.01e-NJPW-Tatsumi%20Fujinami%27s%20Heavyweight%20Trials%20of%20Ten%20Games~Starting%20Bullet-WWF%20Heavyweight%20Championship-Bob%20Backlund%20%28C%29%20VS%20Tatsumi%20Fujinami.mp4",
-          "duration": 1043,
-          "source": "Internet Archive",
-          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
-        },
-        {
-          "title": "1982.01.01f-NJPW-European Rules-Antonio Inoki VS Roland Bock",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.01.01f-NJPW-European%20Rules-Antonio%20Inoki%20VS%20Roland%20Bock.mp4",
-          "duration": 555,
-          "source": "Internet Archive",
-          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
-        },
-        {
           "title": "1990.06.18a-NJPW-WPW-OP-6.23OA-Kantaro Hoshino, Shiro Koshinaka, Kuniaki Kobayashi, Takayuki Iizuka VS BLOND OUTLAWS",
           "episode": "Archived match",
           "url": "https://archive.org/download/njpw-crush-the-super-heavy-burning-wave-series-wrestling-scramble-wpw/1990.06.18a-NJPW-WPW-OP-6.23OA-Kantaro%20Hoshino%2C%20Shiro%20Koshinaka%2C%20Kuniaki%20Kobayashi%2C%20Takayuki%20Iizuka%20VS%20BLOND%20OUTLAWS.mp4",
@@ -758,6 +742,22 @@
           "duration": 1071,
           "source": "Internet Archive",
           "source_channel": "NJPW Crush The Super Heavy, Burning Wave Series, Wrestling Scramble, Summer Festival in Gr"
+        },
+        {
+          "title": "1998.03.14c-NJPW-Kensuke Sasaki & Manabu Nakanishi VS nWo Sting & Big Titan",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/fighting-spirit-98-hyper-battle-98-and-antonio-inoki-retirement-match-world-pro-wrestling/1998.03.14c-NJPW-Kensuke%20Sasaki%20%26%20Manabu%20Nakanishi%20VS%20nWo%20Sting%20%26%20Big%20Titan.mp4",
+          "duration": 543,
+          "source": "Internet Archive",
+          "source_channel": "NJPW Fighting Spirit '98, Hyper Battle '98 & Antonio Inoki Retirement Match ~ World Pro-Wr"
+        },
+        {
+          "title": "1998.03.14d-NJPW-Shinya Hashimoto & Tadao Yasuda VS Masahiro Chono & Michael Wallstreet",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/fighting-spirit-98-hyper-battle-98-and-antonio-inoki-retirement-match-world-pro-wrestling/1998.03.14d-NJPW-Shinya%20Hashimoto%20%26%20Tadao%20Yasuda%20VS%20Masahiro%20Chono%20%26%20Michael%20Wallstreet.mp4",
+          "duration": 480,
+          "source": "Internet Archive",
+          "source_channel": "NJPW Fighting Spirit '98, Hyper Battle '98 & Antonio Inoki Retirement Match ~ World Pro-Wr"
         }
       ]
     },
@@ -1427,6 +1427,14 @@
           "duration": 9413,
           "source": "Internet Archive",
           "source_channel": "NJPW World Tag League 2026 Day 4 27-11-26"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 5 28-11-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-5-28-11-26/NJPW%20World%20Tag%20League%202026%20Day%205%2028-11-26.mp4",
+          "duration": 10321,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 5 28-11-26"
         }
       ]
     }

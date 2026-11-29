@@ -579,6 +579,76 @@
           "duration": 1141,
           "source": "Internet Archive",
           "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "FULL EPISODE: Cornette warns Rock ‘n’ Roll Express before Starrcade | WCW, Oct. 31, 1987",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=agwY-EihFN8",
+          "youtube_id": "agwY-EihFN8",
+          "duration": 4941,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Ric Flair vs. Hulk Hogan | WCW Title Match: WCW Bash at the Beach 1994",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=u2AO7j7-9Vw",
+          "youtube_id": "u2AO7j7-9Vw",
+          "duration": 1772,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Rey Mysterio vs. Jushin “Thunder” Liger: WCW Starrcade 1996",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=OBOkRebBSTw",
+          "youtube_id": "OBOkRebBSTw",
+          "duration": 954,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Randy Savage vs. Hollywood Hogan | WCW Title Match: Nitro, April 20, 1998",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=Y7kusvF6tOM",
+          "youtube_id": "Y7kusvF6tOM",
+          "duration": 1289,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Scott Steiner vs. Ric Flair: WCW, Sept. 22, 1990",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=2S3tdWxc5UM",
+          "youtube_id": "2S3tdWxc5UM",
+          "duration": 651,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EPISODE: Goldberg vs. Booker T; Tag Team Caged Heat: WCW Monday Nitro, July 24, 2020",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=9s4NOI24Ixo",
+          "youtube_id": "9s4NOI24Ixo",
+          "duration": 5618,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW Monday Nitro Pre-Show - Auburn Hills, MI - 6 08 98",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Auburn%20Hills%2C%20MI%20-%206_08_98.mp4",
+          "duration": 1404,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "WCW Monday Nitro Pre-Show - Chattanooga, TN - 11 30 98",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Chattanooga%2C%20TN%20-%2011_30_98.mp4",
+          "duration": 748,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
         }
       ]
     }

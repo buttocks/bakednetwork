@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" role="img" aria-labelledby="title desc">
+  <title id="title">Beavis &amp; Butt-Head</title>
+  <desc id="desc">A transparent yellow burst logo with bold red lettering and a black outline.</desc>
+  <path fill="#ffe51b" stroke="#11110c" stroke-width="16" stroke-linejoin="round" d="M37 97 84 65 68 22 137 48 179 10 213 53 278 19 299 68 365 45 373 91 449 62 438 108 518 96 493 137 561 157 520 187 546 231 475 220 442 258 402 218 348 245 332 203 264 226 267 184 198 200 218 160 145 171 165 132 93 131 105 100z"/>
+  <g fill="#df211c" stroke="#10100d" stroke-linejoin="round" paint-order="stroke fill" font-family="Impact,'Arial Black',sans-serif" font-weight="900" text-anchor="middle">
+    <text x="305" y="117" font-size="81" stroke-width="13" letter-spacing="2">BEAVIS &amp;</text>
+    <text x="305" y="199" font-size="74" stroke-width="13" letter-spacing="1">BUTT-HEAD</text>
+  </g>
+  <path d="M620 97c28-24 55-24 83 0v86c-28-24-55-24-83 0z" fill="#151515" stroke="#ffe51b" stroke-width="6"/>
+  <text x="661" y="153" fill="#ffe51b" font-family="Impact,'Arial Black',sans-serif" font-size="37" font-weight="900" text-anchor="middle">TV</text>
+</svg>

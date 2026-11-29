@@ -12,7 +12,13 @@ const layer=(await fs.readFile('tubes/BeavisButthead/header.css','utf8')).trim()
 const begin='/* BEGIN BEAVIS & BUTT-HEAD CHANNEL SKIN */';
 const end='/* END BEAVIS & BUTT-HEAD CHANNEL SKIN */';
 assert.ok(layer.includes(begin)&&layer.includes(end),'Managed CSS markers missing');
-const replaceLayer=(css)=>css.replace(/\\/\\* BEGIN BEAVIS & BUTT-HEAD CHANNEL SKIN \\*\\/[\\s\\S]*?\\/\\* END BEAVIS & BUTT-HEAD CHANNEL SKIN \\*\\//g,'').trimEnd()+'\\n\\n'+layer;
+function replaceLayer(css){
+ const start=css.indexOf(begin);
+ if(start<0)return css.trimEnd()+'\n\n'+layer;
+ const finish=css.indexOf(end,start);
+ if(finish<0)throw Error('Managed CSS block is incomplete');
+ return css.slice(0,start)+layer+css.slice(finish+end.length);
+}
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const p=await browser.newPage({viewport:{width:1440,height:980}});
 let before,after,targetCss,targetMotd,cssWritten=false,motdWritten=false;

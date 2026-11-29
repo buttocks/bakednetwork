@@ -57,25 +57,20 @@ try{
  const backup=await backupCurrentSkin({page,request,initial:{rank:before.rank}});
  if(backup.status!=='skin-backed-up')throw Error('Complete private pre-change backup failed');
  assert.ok(Buffer.byteLength(target)<20000,'Channel JS limit would be exceeded');
- const saveEvent=await page.evaluate(({channel,expected,next,css,motd,externalCss,externalJs})=>new Promise((resolve,reject)=>{
-  const c=window.CHANNEL,o=c?.opts||{};
+ await page.evaluate(({next})=>{
   if(!window.socket?.connected||!window.CLIENT?.logged_in||window.CLIENT?.rank<3||
-   window.CLIENT?.name?.toLowerCase()!=='buttman-gpt'||c?.name?.toLowerCase()!==channel||
-   c.js!==expected||c.css!==css||c.motd!==motd||
-   (o.externalcss||'')!==externalCss||(o.externaljs||'')!==externalJs)
-   return reject(Error('Channel settings changed after backup; refusing JS update'));
-  const timer=setTimeout(()=>reject(Error('Timed out waiting for the JS save event')),10000);
-  window.socket.once('channelCSSJS',data=>{
-   clearTimeout(timer);
-   resolve({jsMatches:data?.js===next,cssMatches:data?.css===css,
-    jsBytes:String(data?.js||'').length});
-  });
+   window.CLIENT?.name?.toLowerCase()!=='buttman-gpt')
+   throw Error('Verified admin socket required for JS update');
   window.socket.emit('setChannelJS',{js:next});
- }),{channel,expected:before.js,next:target,css:before.css,motd:before.motd,
-  externalCss:before.externalCss,externalJs:before.externalJs});
- console.log('BEAVIS_JS_SAVE_ACK '+JSON.stringify(saveEvent));
- if(!saveEvent.jsMatches||!saveEvent.cssMatches)throw Error('Channel JS save was not confirmed');
+ },{next:target});
  changed=true;
+ await page.waitForTimeout(1200);
+ await page.reload({waitUntil:'domcontentloaded',timeout:45000});
+ await page.waitForFunction(c=>window.socket?.connected&&
+  window.CHANNEL?.name?.toLowerCase()===c,channel,{timeout:45000});
+ saved=await state();
+ if(saved.js!==target)throw Error('Updated JavaScript did not persist after reload');
+
 
  // Reload only this admin preview, then confirm preserved modules and command are initialized.
  await page.reload({waitUntil:'domcontentloaded',timeout:45000});

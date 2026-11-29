@@ -6,63 +6,59 @@
 <meta name="color-scheme" content="dark">
 <title>MXC — Baked TV</title>
 <style>
-:root{font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#e5f8fa;background:#071014}
+:root{font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#f2eee2;background:#050707}
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0;overflow:hidden}
-body{display:flex;min-width:0;background:radial-gradient(ellipse at 28% 0%,#10242b 0%,#071014 60%)}
-#screen{position:relative;flex:1;min-width:0;height:100%;background:#000;border-right:1px solid #19383e}
+#screen{position:absolute;inset:0;background:#000}
 video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
-#status{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;padding:20px;background:linear-gradient(135deg,#0b2026,#071014 75%);color:#e5f8fa}
+header{position:absolute;z-index:5;top:10px;left:12px;right:12px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.controls{display:flex;gap:7px;pointer-events:auto}
+button{font:750 12px system-ui,-apple-system,Segoe UI,sans-serif;color:#f5e9c5;background:#160f0bdc;border:1px solid #b98b37;border-radius:5px;padding:8px 11px;cursor:pointer;box-shadow:0 2px 8px #0008}
+button:hover,button:focus-visible{background:#382714;color:#fff4d7;outline:2px solid #e5b84c;outline-offset:1px}
+#status{position:absolute;z-index:4;inset:0;display:grid;place-content:center;gap:10px;text-align:center;padding:20px;background:linear-gradient(135deg,#101716,#050707 75%);color:#f2eee2}
 #status[hidden]{display:none}
-#status strong{font:900 clamp(28px,5vw,52px)/1 Impact,"Arial Black",system-ui;letter-spacing:.07em;color:#29d7e4;text-shadow:0 3px 16px #000}
-#status small{max-width:620px;line-height:1.5;color:#b7d9de}
-#now{position:absolute;left:0;right:0;bottom:38px;padding:38px 20px 12px;background:linear-gradient(transparent,#02090cec 70%);pointer-events:none}
-#now small{font-size:10px;font-weight:900;letter-spacing:.16em;color:#53e2ed}
-#now h1{margin:5px 0 2px;font-size:clamp(15px,2vw,25px);font-weight:900;line-height:1.2;text-shadow:0 2px 6px #000}
-#now p{margin:0;font-size:12px;color:#b8d6da}
-#schedule{width:clamp(260px,29vw,390px);height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,#0d1c21,#081115)}
-#schedule header{padding:16px 16px 13px;border-bottom:1px solid #21515a;background:linear-gradient(120deg,#102b32,#0a171b)}
-#schedule header small{display:block;font-size:10px;letter-spacing:.18em;font-weight:900;color:#59dce6}
-#schedule h2{font-size:19px;line-height:1.2;margin:4px 0 3px;color:#f1fcfd}
-#schedule header p{font-size:11px;color:#a5c6ca;margin:0}
-#schedule ol{flex:1;overflow:auto;list-style:none;margin:0;padding:5px 0;scrollbar-color:#34737c #0c1a1e}
-#schedule li{padding:8px 13px;border-bottom:1px solid #18343a;line-height:1.3}
-#schedule li.live{background:linear-gradient(90deg,#123a41,#10272c);box-shadow:inset 3px 0 #35d9e6}
-#schedule li b{display:block;font-size:11px;font-weight:750;color:#d6eaed}
-#schedule li.live b{color:#7af2fa}
-#schedule li small{display:block;color:#88aeb3;font-size:10px;margin-top:3px}
-#schedule footer{padding:9px 13px;border-top:1px solid #1b3d43;color:#8caeb2;font-size:10px;background:#091316}
-@media(max-width:680px){
- #schedule{width:40%;min-width:190px}
- #schedule header{padding:11px}
- #schedule h2{font-size:16px}
- #schedule li{padding:7px 9px}
- #schedule li b{font-size:10px}
- #now{padding:25px 12px 8px}
- #now h1{font-size:15px}
-}
-@media(max-width:480px){
- #schedule{width:42%;min-width:150px}
- #schedule header p,#schedule footer{font-size:9px}
-}
+#status strong{font:900 clamp(28px,5vw,52px)/1 Impact,"Arial Black",system-ui;letter-spacing:.07em;color:#f2c55c;text-shadow:0 3px 16px #000}
+#status small{max-width:620px;line-height:1.5;color:#d8c9a4}
+#now{position:absolute;z-index:2;left:0;right:0;bottom:38px;padding:42px 22px 12px;background:linear-gradient(transparent,#090807ed 72%);pointer-events:none}
+#now small{font-size:10px;font-weight:900;letter-spacing:.16em;color:#efbf50}
+#now h1{margin:5px 0 2px;font-size:clamp(15px,2.1vw,27px);font-weight:900;line-height:1.2;text-shadow:0 2px 6px #000}
+#now p{margin:0;font-size:12px;color:#e2d8c0}
+#schedule{position:absolute;z-index:4;left:12px;top:58px;width:min(380px,calc(100vw - 24px));max-height:min(72vh,620px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #b98b37;border-radius:7px;background:#100e0cf5;box-shadow:0 12px 32px #000c}
+#schedule[hidden]{display:none}
+#schedule header{position:static;display:block;padding:13px 14px 11px;border-bottom:1px solid #5b492a;background:linear-gradient(110deg,#241c10,#13110d)}
+#schedule header small{display:block;font-size:10px;letter-spacing:.17em;font-weight:900;color:#e8ba50}
+#schedule h2{font-size:17px;line-height:1.2;margin:4px 0;color:#fff3d5}
+#schedule header p{font-size:11px;color:#cabb9b;margin:0}
+#schedule ol{flex:1;overflow:auto;list-style:none;margin:0;padding:4px 0;scrollbar-color:#8d6a2d #15120c}
+#schedule li{padding:8px 12px;border-bottom:1px solid #31291b;line-height:1.3}
+#schedule li.live{background:linear-gradient(90deg,#3a2c15,#211a10);box-shadow:inset 3px 0 #e3b647}
+#schedule li b{display:block;font-size:11px;font-weight:750;color:#efe5ce}
+#schedule li.live b{color:#ffe08a}
+#schedule li small{display:block;color:#b9aa88;font-size:10px;margin-top:3px}
+#schedule footer{padding:8px 12px;border-top:1px solid #45371e;color:#c8b78e;font-size:10px;background:#100e0b}
+@media(max-width:550px){button{padding:7px 9px;font-size:11px}#schedule{max-height:70vh}#now{padding:30px 12px 8px}#now h1{font-size:16px}}
 </style>
 </head>
 <body>
 <main id="screen" aria-label="MXC archive stream">
  <video id="video" playsinline autoplay muted preload="auto" controls></video>
  <section id="status" role="status"><strong>MXC</strong><small id="status-text">Loading the episode schedule…</small></section>
+ <header>
+  <div class="controls"><button id="guide-toggle" type="button" aria-expanded="false">☰ TV Guide</button></div>
+  <div class="controls"><button id="audio" type="button">🔇 Unmute</button></div>
+ </header>
+ <aside id="schedule" hidden aria-label="MXC TV guide">
+  <header><small>BAKED TV · ARCHIVE STREAM</small><h2>MXC TV Guide</h2><p>Episodes play automatically in order across the available seasons.</p></header>
+  <ol id="schedule-list"></ol>
+  <footer id="schedule-footer">Loading archive episodes…</footer>
+ </aside>
  <section id="now" aria-live="polite"><small>BAKED TV · MXC</small><h1 id="program-name">Tuning…</h1><p id="program-details">Loading episode schedule</p></section>
 </main>
-<aside id="schedule" aria-label="MXC episode schedule">
- <header><small>BAKED TV · ARCHIVE STREAM</small><h2>MXC Schedule</h2><p>Episodes play in order across the available seasons.</p></header>
- <ol id="schedule-list"></ol>
- <footer id="schedule-footer">Loading archive episodes…</footer>
-</aside>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id),video=$('video'),status=$('status'),statusText=$('status-text'),list=$('schedule-list');
+const $=id=>document.getElementById(id),video=$('video'),status=$('status'),statusText=$('status-text'),list=$('schedule-list'),schedule=$('schedule'),guideToggle=$('guide-toggle');
 const IDs=[1,2,3,4,5].map(n=>'MostExtremeEliminationChallengeMXCSeason'+n);
-let episodes=[],index=0,errorTimer=null,lastErrorSource='';
+let episodes=[],index=0,muted=true,errorTimer=null,lastErrorSource='';
 const showStatus=t=>{statusText.textContent=t;status.hidden=false};
 function updateNow(){
  const p=episodes[index];if(!p)return;
@@ -89,29 +85,30 @@ function fillSchedule(){
  $('schedule-footer').textContent=episodes.length+' archive episodes · Automatic playback';
  updateNow();
 }
+guideToggle.addEventListener('click',()=>{
+ const open=schedule.hidden; schedule.hidden=!open; guideToggle.setAttribute('aria-expanded',String(open));
+});
+$('audio').addEventListener('click',()=>{
+ muted=!muted;video.muted=muted;$('audio').textContent=muted?'🔇 Unmute':'🔊 Mute';
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!schedule.hidden){schedule.hidden=true;guideToggle.setAttribute('aria-expanded','false')}});
 video.addEventListener('ended',()=>play(index+1));
 video.addEventListener('error',()=>{
  if(!video.currentSrc||lastErrorSource===video.currentSrc)return;
- lastErrorSource=video.currentSrc;
- showStatus('That Archive file is unavailable. Skipping to the next episode…');
+ lastErrorSource=video.currentSrc;showStatus('That Archive file is unavailable. Skipping to the next episode…');
  clearTimeout(errorTimer);errorTimer=setTimeout(()=>play(index+1),900);
 });
 async function load(){
  try{
   showStatus('Loading the MXC episode stream…');
   for(const id of IDs){
-   const res=await fetch('https://archive.org/metadata/'+id);
-   if(!res.ok)continue;
+   const res=await fetch('https://archive.org/metadata/'+id);if(!res.ok)continue;
    const data=await res.json();
    const eps=data.files.filter(f=>f.source==='original'&&/\.mp4$/i.test(f.name)&&/MXC\s+\d{3}/i.test(f.name))
-    .map(f=>{
-     const number=f.name.match(/MXC\s+(\d{3})/i)[1];
-     return {number,title:f.name.replace(/\s*\([^)]*\)\.mp4$/i,''),url:'https://archive.org/download/'+id+'/'+encodeURIComponent(f.name),season:Number(number[0])};
-    });
+    .map(f=>{const number=f.name.match(/MXC\s+(\d{3})/i)[1];return {number,title:f.name.replace(/\s*\([^)]*\)\.mp4$/i,''),url:'https://archive.org/download/'+id+'/'+encodeURIComponent(f.name),season:Number(number[0])}});
    episodes.push(...eps);
   }
-  episodes.sort((a,b)=>a.number.localeCompare(b.number));
-  if(!episodes.length)throw Error('No playable episodes returned');
+  episodes.sort((a,b)=>a.number.localeCompare(b.number));if(!episodes.length)throw Error('No playable episodes returned');
   fillSchedule();play(0);
  }catch(e){showStatus('Could not load the MXC episode stream.');$('schedule-footer').textContent='Episode schedule unavailable';console.error(e)}
 }

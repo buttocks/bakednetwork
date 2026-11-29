@@ -57,12 +57,17 @@ try{
  const backup=await backupCurrentSkin({page,request,initial:{rank:before.rank}});
  if(backup.status!=='skin-backed-up')throw Error('Complete private pre-change backup failed');
  assert.ok(Buffer.byteLength(target)<20000,'Channel JS limit would be exceeded');
- await page.evaluate(({next})=>{
-  if(!window.socket?.connected||!window.CLIENT?.logged_in||window.CLIENT?.rank<3||
-   window.CLIENT?.name?.toLowerCase()!=='buttman-gpt')
-   throw Error('Verified admin socket required for JS update');
-  window.socket.emit('setChannelJS',{js:next});
- },{next:target});
+ const editorButton=page.locator('#show_jsedit');
+ await page.locator('#showchansettings').click();
+ await editorButton.waitFor({state:'visible',timeout:10000});
+ await editorButton.click();
+ const editor=page.locator('#jstext');
+ await editor.waitFor({state:'visible',timeout:10000});
+ const editorBefore=await editor.inputValue();
+ assert.equal(editorBefore,before.js,'Live JS editor does not match the backed-up script');
+ await editor.fill(target);
+ assert.equal(await editor.inputValue(),target,'JS editor did not accept the cleaned script');
+ await page.locator('#save_js').click();
  changed=true;
  await page.waitForTimeout(1200);
  await page.reload({waitUntil:'domcontentloaded',timeout:45000});

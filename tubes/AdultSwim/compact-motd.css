@@ -1,0 +1,37 @@
+/* Adult Swim channel skin: dark slate with cyan and white accents */
+#motdwrap{margin:8px 12px 10px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#motd{padding:0!important;background:transparent!important}
+#motd .adult-swim-header{position:relative;display:grid;grid-template-columns:minmax(220px,1fr) minmax(250px,1.25fr) minmax(130px,auto);align-items:center;gap:18px;min-height:112px;margin:2px 0;padding:12px 18px;border:1px solid #147f91;border-left:4px solid #31dff4;border-radius:6px;background:radial-gradient(ellipse at 8% 0%,#19cce322,transparent 46%),linear-gradient(110deg,#101d22,#070b0e 68%,#101d22);color:#ecfbff;text-align:left;box-shadow:0 5px 18px #0008}
+#motd .adult-swim-logo{display:block;width:min(290px,100%);height:88px;object-fit:contain;object-position:left center;filter:drop-shadow(0 2px 5px #000a)}
+#motd .adult-swim-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+#motd .adult-swim-kicker{color:#42e7fa;font-size:10px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+#motd .adult-swim-copy strong{color:#f7fcff;font-size:clamp(18px,2vw,25px);font-weight:850;line-height:1.15}
+#motd .adult-swim-subtitle{color:#aec8cf;font-size:12px;line-height:1.4}
+#motd .adult-swim-rules{position:relative;justify-self:end;width:max-content;max-width:100%;margin:0;text-align:center;z-index:20}
+#motd .adult-swim-rules summary{display:table;margin:0 auto;padding:7px 12px;border:1px solid #258da0;border-radius:5px;background:#0d1b20;color:#c6f8ff;font:800 12px/1.4 system-ui,Arial,sans-serif;cursor:pointer;list-style:none;white-space:nowrap}
+#motd .adult-swim-rules summary:hover,#motd .adult-swim-rules summary:focus-visible{background:#12343c;color:#fff;outline:2px solid #34d9ed;outline-offset:1px}
+#motd .adult-swim-rules summary::-webkit-details-marker{display:none}
+#motd .adult-swim-rules summary:after{content:" ▾"}
+#motd .adult-swim-rules[open] summary:after{content:" ▴"}
+#motd .adult-swim-rules ol{position:absolute;right:0;top:calc(100% + 7px);width:min(390px,calc(100vw - 30px));max-width:calc(100vw - 30px);margin:0;padding:10px 14px 10px 34px;border:1px solid #18889a;border-radius:6px;background:#091216f7;color:#edfaff;text-align:left;font:13px/1.55 system-ui,Arial,sans-serif;box-sizing:border-box;box-shadow:0 10px 26px #000c;overflow-wrap:anywhere}
+#motd .adult-swim-rules li{padding:2px 0}
+#motd .adult-swim-rules li::marker{color:#43e1f2;font-weight:800}
+body{background:#080b0d!important;color:#eaf6f9}
+nav.navbar,.navbar-inverse{background:linear-gradient(180deg,#313a40,#1e252a)!important;border-color:#14798a!important}
+nav.navbar .navbar-brand,nav.navbar .nav>li>a{color:#e7f8fb!important}
+nav.navbar .nav>li>a:hover,nav.navbar .nav>li>a:focus,nav.navbar .navbar-brand:hover{background:#10282e!important;color:#58eaff!important}
+#chatwrap,#messagebuffer,#userlist,#leftpane,#rightpane{background:#10181c!important;color:#e4f0f3}
+#chatheader,#videowrap-header,#plmeta{background:#111c21!important;color:#dffaff!important;border-color:#176f7c!important}
+#videowrap{background:#030507!important;border-color:#126c7a!important}
+li.queue_entry{border-color:#21383e!important;background:linear-gradient(110deg,#132126,#0d1317)!important;color:#dcebed!important}
+li.queue_entry.queue_active{border-color:#22bfd0!important;box-shadow:inset 3px 0 #36e3f2,0 4px 14px #0008;background:linear-gradient(110deg,#12323a,#101a1f)!important}
+li.queue_entry .qe_title{color:#eafcff!important}
+#messagebuffer video{max-width:100%}
+video.webm{display:inline;vertical-align:middle;max-height:260px}
+.qe_blame{float:right;padding-right:3px}
+.greentext{color:#55edc2;font-weight:700}
+.channel-emote{max-height:80px}
+input.form-control[type="text"],input.form-control[type="password"],input.form-control[type="email"],textarea.form-control,#messagebuffer,#userlist{background-color:#0a1115!important;border-color:#284149!important;color:#e6f5f7}
+.btn-default{border-color:#176f7c;background:#102126;color:#d9faff}
+.btn-default:hover,.btn-default:focus{border-color:#35d9ec;background:#15343b;color:#fff}
+@media(max-width:760px){#motd .adult-swim-header{grid-template-columns:1fr;gap:6px;text-align:center;padding:10px 12px}#motd .adult-swim-logo{width:min(260px,78vw);height:76px;object-position:center;margin-inline:auto}#motd .adult-swim-copy{align-items:center}#motd .adult-swim-rules{justify-self:center}#motd .adult-swim-rules ol{position:static;width:min(390px,calc(100vw - 30px));margin:6px auto 0}}

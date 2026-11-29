@@ -113,11 +113,11 @@ try{
 }catch(error){
  if(changed){
   try{
-   await page.evaluate(({channel,expected,next})=>{
+   await page.evaluate(({channel,expected,next,css})=>{
     const c=window.CHANNEL;
     if(c?.name?.toLowerCase()!==channel||c.js!==expected)throw Error('Changed channel script; safe rollback blocked');
     window.socket.emit('setChannelCSSJS',{css:before.css,js:next});
-   },{channel,expected:target,next:before.js});
+   },{channel,expected:target,next:before.js,css:before.css});
   }catch(rollback){console.error('JS_ROLLBACK_FAILED '+rollback.message)}
  }
  throw error;

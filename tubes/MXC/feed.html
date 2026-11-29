@@ -11,8 +11,8 @@
 video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 header{position:absolute;z-index:3;top:8px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;transition:opacity .5s,visibility .5s}
 .controls{display:flex;gap:6px;pointer-events:auto}
-button,select{font:700 12px system-ui;color:#dffaff;background:#061f25ed;border:1px solid #15b6c8;border-radius:5px;padding:7px 10px;cursor:pointer}
-button:hover,button:focus-visible,select:focus-visible{background:#0b3d49}
+button{font:700 12px system-ui;color:#dffaff;background:#061f25ed;border:1px solid #15b6c8;border-radius:5px;padding:7px 10px;cursor:pointer}
+button:hover,button:focus-visible{background:#0b3d49}
 #status{position:absolute;z-index:2;inset:0;display:grid;place-content:center;text-align:center;gap:10px;padding:20px;background:linear-gradient(130deg,#031015,#06323b 55%,#07131e);color:#e6fcff}
 #status[hidden]{display:none}
 #status strong{font:900 clamp(28px,6vw,56px)/1 Impact,"Arial Black",system-ui;letter-spacing:.06em;color:#23d7e7;text-shadow:0 3px 16px #000}
@@ -31,44 +31,85 @@ button:hover,button:focus-visible,select:focus-visible{background:#0b3d49}
 body.overlay-idle header,body.overlay-idle #now{opacity:0;visibility:hidden;pointer-events:none}
 body.overlay-idle #menu-reveal{display:block}
 body.overlay-idle #menu-reveal:hover,body.overlay-idle #menu-reveal:focus-visible{opacity:1}
-@media(max-width:550px){button,select{padding:6px 8px;font-size:11px}#now{padding:12px}#now h1{font-size:16px}}
+@media(max-width:550px){button{padding:6px 8px;font-size:11px}#now{padding:12px}#now h1{font-size:16px}}
 @media(prefers-reduced-motion:reduce){header,#now{transition:none!important}}
 </style>
 </head>
 <body>
 <video id="video" playsinline autoplay muted preload="auto" controls></video>
 <section id="status" role="status"><strong>MXC</strong><small id="status-text">Loading the episode guide…</small></section>
-<header><div class="controls"><button id="guide-toggle" type="button">☰ Episodes</button><select id="season" aria-label="Season"><option>Loading seasons…</option></select></div><div class="controls"><button id="audio" type="button">🔇 Unmute</button><button id="next" type="button">⏭ Next episode</button></div></header>
-<aside id="guide" hidden aria-label="MXC episode guide"><h2 id="guide-title">MXC Episode Guide</h2><ol id="guide-list"></ol><footer>Direct episode files from Internet Archive. Episodes play in season and episode order.</footer></aside>
+<header><div class="controls"><button id="guide-toggle" type="button">☰ Episodes</button></div><div class="controls"><button id="audio" type="button">🔇 Unmute</button></div></header>
+<aside id="guide" hidden aria-label="MXC episode guide"><h2 id="guide-title">MXC Episode Guide</h2><ol id="guide-list"></ol><footer>Direct Internet Archive episode files, played in order across all available seasons.</footer></aside>
 <section id="now" aria-live="polite"><small>BAKED TV · MXC</small><h1 id="program-name">Tuning…</h1><p id="program-details">Episode stream</p></section>
 <button id="menu-reveal" type="button">☰ MXC TV</button>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),video=$('video'),status=$('status'),statusText=$('status-text');
-const seasonSelect=$('season'),guide=$('guide'),list=$('guide-list');
+const guide=$('guide'),list=$('guide-list');
 const IDs=[1,2,3,4,5].map(n=>'MostExtremeEliminationChallengeMXCSeason'+n);
-let seasons=new Map(),activeSeason=1,index=0,muted=true,fadeTimer;
+let episodes=[],index=0,muted=true,fadeTimer,errorTimer=null,lastErrorSource='';
 const showStatus=t=>{statusText.textContent=t;status.hidden=false};
-function updateNow(){const eps=seasons.get(activeSeason)||[],p=eps[index];if(!p)return;$('program-name').textContent=p.title;$('program-details').textContent='Season '+activeSeason+' · Episode '+p.number+' · Internet Archive';for(const li of list.children)li.classList.toggle('live',Number(li.dataset.index)===index);}
-function play(i,auto=true){const eps=seasons.get(activeSeason)||[];if(!eps.length)return;index=(i+eps.length)%eps.length;const p=eps[index];updateNow();video.src=p.url;video.load();if(auto)video.play().catch(()=>showStatus('Press Play to start '+p.title));status.hidden=true;}
-function setSeason(n){activeSeason=Number(n);index=0;fillGuide();play(0);}
-function fillGuide(){const eps=seasons.get(activeSeason)||[];list.replaceChildren();$('guide-title').textContent='MXC · Season '+activeSeason+' Episodes';eps.forEach((p,i)=>{const li=document.createElement('li');li.dataset.index=i;li.textContent=p.title;li.addEventListener('click',()=>{play(i);guide.hidden=true;reveal()});list.append(li)});updateNow();}
-function reveal(){document.body.classList.remove('overlay-idle');clearTimeout(fadeTimer);if(guide.hidden&&!video.paused)fadeTimer=setTimeout(()=>document.body.classList.add('overlay-idle'),4200);}
-document.addEventListener('pointermove',reveal,{passive:true});document.addEventListener('keydown',reveal);
+function updateNow(){
+ const p=episodes[index];if(!p)return;
+ $('program-name').textContent=p.title;
+ $('program-details').textContent='Season '+p.season+' · Episode '+p.number+' · Internet Archive';
+ for(const li of list.children)li.classList.toggle('live',Number(li.dataset.index)===index);
+}
+function play(i,auto=true){
+ if(!episodes.length)return;
+ index=(i+episodes.length)%episodes.length;
+ const p=episodes[index];updateNow();video.src=p.url;video.load();
+ if(auto)video.play().catch(()=>showStatus('Press Play to start '+p.title));
+ status.hidden=true;
+}
+function fillGuide(){
+ list.replaceChildren();
+ $('guide-title').textContent='MXC · Complete Episode Lineup';
+ episodes.forEach((p,i)=>{
+  const li=document.createElement('li');li.dataset.index=i;
+  const title=document.createElement('b');title.textContent=p.title;
+  const details=document.createElement('small');details.textContent='Season '+p.season+' · Episode '+p.number;
+  li.append(title,details);list.append(li);
+ });
+ updateNow();
+}
+function reveal(){
+ document.body.classList.remove('overlay-idle');clearTimeout(fadeTimer);
+ if(guide.hidden&&!video.paused)fadeTimer=setTimeout(()=>document.body.classList.add('overlay-idle'),4200);
+}
+document.addEventListener('pointermove',reveal,{passive:true});
+document.addEventListener('keydown',reveal);
 $('menu-reveal').addEventListener('click',()=>{reveal();$('guide-toggle').focus()});
 $('guide-toggle').addEventListener('click',()=>{guide.hidden=!guide.hidden;reveal()});
-$('next').addEventListener('click',()=>play(index+1));
-seasonSelect.addEventListener('change',()=>setSeason(seasonSelect.value));
 $('audio').addEventListener('click',()=>{muted=!muted;video.muted=muted;$('audio').textContent=muted?'🔇 Unmute':'🔊 Mute'});
 video.addEventListener('ended',()=>play(index+1));
-video.addEventListener('error',()=>{const p=(seasons.get(activeSeason)||[])[index];if(!p)return;showStatus('That Archive file is unavailable. Skipping to the next episode…');setTimeout(()=>play(index+1),900)});
-async function load(){try{showStatus('Loading MXC episodes from Internet Archive…');for(const n of [1,2,3,4,5]){const id=IDs[n-1],res=await fetch('https://archive.org/metadata/'+id);if(!res.ok)continue;const data=await res.json();const eps=data.files.filter(f=>f.source==='original'&&/\.mp4$/i.test(f.name)&&/MXC\s+\d{3}/i.test(f.name)).map(f=>({number:f.name.match(/MXC\s+(\d{3})/i)[1],title:f.name.replace(/\s*\([^)]*\)\.mp4$/i,''),url:'https://archive.org/download/'+id+'/'+encodeURIComponent(f.name),duration:Number(f.length)||0})).sort((a,b)=>a.number.localeCompare(b.number));if(eps.length)seasons.set(n,eps);}
-if(!seasons.size)throw Error('No playable episodes returned');
-seasonSelect.replaceChildren();for(const n of seasons.keys()){const o=document.createElement('option');o.value=n;o.textContent='Season '+n;seasonSelect.append(o)}
-seasonSelect.value='1';activeSeason=seasons.has(1)?1:seasons.keys().next().value;seasonSelect.value=String(activeSeason);fillGuide();play(0);
-}catch(e){showStatus('Could not load the MXC episode guide. Use Retune to try again.');console.error(e)}}
+video.addEventListener('error',()=>{
+ if(!video.currentSrc||lastErrorSource===video.currentSrc)return;
+ lastErrorSource=video.currentSrc;
+ showStatus('That Archive file is unavailable. Skipping to the next episode…');
+ clearTimeout(errorTimer);errorTimer=setTimeout(()=>play(index+1),900);
+});
+async function load(){
+ try{
+  showStatus('Loading the MXC episode stream…');
+  for(const id of IDs){
+   const res=await fetch('https://archive.org/metadata/'+id);
+   if(!res.ok)continue;
+   const data=await res.json();
+   const eps=data.files.filter(f=>f.source==='original'&&/\.mp4$/i.test(f.name)&&/MXC\s+\d{3}/i.test(f.name))
+    .map(f=>{
+     const number=f.name.match(/MXC\s+(\d{3})/i)[1];
+     return {number,title:f.name.replace(/\s*\([^)]*\)\.mp4$/i,''),url:'https://archive.org/download/'+id+'/'+encodeURIComponent(f.name),duration:Number(f.length)||0,season:Number(number[0])};
+    });
+   episodes.push(...eps);
+  }
+  episodes.sort((a,b)=>a.number.localeCompare(b.number));
+  if(!episodes.length)throw Error('No playable episodes returned');
+  fillGuide();play(0);
+ }catch(e){showStatus('Could not load the MXC episode stream.');console.error(e)}
+}
 load();
-})();
+})();;
 </script>
 </body>
 </html>

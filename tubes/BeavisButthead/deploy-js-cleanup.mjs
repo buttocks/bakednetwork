@@ -64,7 +64,7 @@ try{
    c.js!==expected||c.css!==css||c.motd!==motd||
    (o.externalcss||'')!==externalCss||(o.externaljs||'')!==externalJs)
    throw Error('Channel settings changed after backup; refusing JS update');
-  window.socket.emit('setChannelJS',{js:next});
+  window.socket.emit('setChannelCSSJS',{css,js:next});
  },{channel,expected:before.js,next:target,css:before.css,motd:before.motd,
   externalCss:before.externalCss,externalJs:before.externalJs});
  let saved;
@@ -116,7 +116,7 @@ try{
    await page.evaluate(({channel,expected,next})=>{
     const c=window.CHANNEL;
     if(c?.name?.toLowerCase()!==channel||c.js!==expected)throw Error('Changed channel script; safe rollback blocked');
-    window.socket.emit('setChannelJS',{js:next});
+    window.socket.emit('setChannelCSSJS',{css:before.css,js:next});
    },{channel,expected:target,next:before.js});
   }catch(rollback){console.error('JS_ROLLBACK_FAILED '+rollback.message)}
  }

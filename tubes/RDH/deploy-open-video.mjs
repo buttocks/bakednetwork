@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 
 const source=`https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@${process.env.GITHUB_SHA}/tubes/RDH/rdh-custom-only-v1.8.3.js`;
-const previous='https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@0c34a6f6667f8310f6e279a52c1a39be43b8adf9/tubes/RDH/rdh-custom-only-v1.8.2.js';
+const previous='https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@cc229cd2e0ede537051e3d71ea4d3b2d3c61f7cf/tubes/RDH/rdh-custom-only-v1.8.js';
 assert.match(process.env.GITHUB_SHA||'',/^[0-9a-f]{40}$/,'GITHUB_SHA is required to pin the deployed script');
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const page=await browser.newPage({viewport:{width:1440,height:1000}});

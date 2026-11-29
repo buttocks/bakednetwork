@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 
-const source='https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@1ab56ce685b620076f59f745a35f5818d2bc4749/tubes/RDH/rdh-custom-only-v1.8.2.js';
+const source='https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@6aa9aa2bb9c99d0a70100cb1554eb7db6274cc1e/tubes/RDH/rdh-custom-only-v1.8.2.js';
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const page=await browser.newPage({viewport:{width:1440,height:1000}});
 const state=()=>page.evaluate(()=>({
@@ -19,6 +19,10 @@ const state=()=>page.evaluate(()=>({
  motd:window.CHANNEL?.motd,
  rows:document.querySelectorAll('#queue .queue_entry').length,
  openButtons:document.querySelectorAll('#queue .rdh-open-video-pill').length,
+ orderedRows:[...document.querySelectorAll('#queue .queue_entry.rdh-featured')].filter(row=>{
+  const line=row.querySelector('.rdh-url-line'),notify=row.querySelector('.qbtn-notify');
+  return line&&notify&&(line.compareDocumentPosition(notify)&Node.DOCUMENT_POSITION_FOLLOWING)!==0;
+ }).length,
  customReady:!!window.__rdhCustomOnly?.ready
 }));
 const auth=s=>s.connected&&s.loggedIn&&Number(s.rank)>=3&&
@@ -94,6 +98,7 @@ try{
  assert.equal(after.js,before.js);
  for(const k of ['css','motd','externalcss'])assert.equal(after[k],before[k]);
  assert.ok(after.openButtons>0,'Open video button was not added to tagged queue rows');
+ assert.ok(after.orderedRows>0,'Copy/Open controls were not placed before Notify in the native action row');
  console.log('RDH_OPEN_VIDEO_RESULT '+JSON.stringify({
   status:'deployed-and-verified',
   rank:after.rank,

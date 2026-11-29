@@ -459,7 +459,8 @@ style.textContent=
 "#queue .rdh-video-url-pill,#queue .rdh-open-video-pill{display:inline-flex!important;align-items:center;justify-content:center;padding:2px 7px;margin:0;max-width:100%;border:1px solid #397f90;border-radius:5px;background:#102c35;color:#b6f7ff;font-size:11px;line-height:16px;cursor:pointer;pointer-events:auto!important;vertical-align:middle;position:relative;z-index:2;text-decoration:none!important}"+
 "#queue .rdh-video-url-pill:hover,#queue .rdh-video-url-pill:focus-visible,#queue .rdh-open-video-pill:hover,#queue .rdh-open-video-pill:focus-visible{border-color:#7df3ff;color:white;background:#194653}"+
 "#queue .rdh-attribution-group{display:flex!important;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;flex:1 1 100%;width:100%;max-width:100%;text-align:left}"+
-"#queue .rdh-url-line{display:none;align-items:center;gap:6px;margin-left:8px;vertical-align:middle;text-align:left;white-space:normal}"+
+"#queue .rdh-action-row{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px!important;max-width:100%!important}"+
+"#queue .rdh-url-line{display:none;align-items:center;gap:4px;margin:0 4px 0 0;vertical-align:middle;text-align:left;white-space:normal;flex:0 1 auto;max-width:100%}"+
 "#queue .queue_entry.rdh-featured:hover .rdh-url-line,#queue .queue_entry.rdh-featured:focus-within .rdh-url-line{display:inline-flex}"+
 "#queue .rdh-url-line.rdh-url-fallback{margin-left:0;clear:both}"+
 "#queue .rdh-url-line input{background:#081a21;color:#d2f6ff;border:1px solid #397f90;border-radius:3px;font-size:12px;width:min(220px,48vw);padding:2px 4px}"+
@@ -489,20 +490,26 @@ function ensure(row){
  });
  const open=d.createElement("button");open.type="button";open.className="rdh-open-video-pill";open.style.setProperty("display","inline-flex","important");open.textContent="Open video";open.title="Open source video in a new tab";open.setAttribute("aria-label","Open source video in a new tab");open.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const tab=w.open(url,"_blank","noopener,noreferrer");if(tab)tab.opener=null});
  line.append(btn,open);
- // Match the visible native attribution, rather than modifying native action controls.
- const attribution=[...row.querySelectorAll("span,div,small,p")].filter(el=>!el.closest(".btn-group,.rdh-url-line")&&/^\s*Added by\s*:/i.test(el.textContent)&&el.textContent.trim().length<130&&el.getClientRects().length).sort((a,b)=>a.textContent.length-b.textContent.length).find(el=>!el.querySelector(".qe_title"));
- if(attribution){
- // Keep attribution and copy control in one compact inline group even when
- // the native details container uses flex or block-level children.
- let group=attribution.querySelector(":scope > .rdh-attribution-group");
- if(!group){
-  group=d.createElement("span");group.className="rdh-attribution-group";
-  const nodes=[...attribution.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()||n.nodeType===1&&!n.matches(".btn-group,.rdh-url-line")&&!n.querySelector("button,a.btn,.btn-group"));
-  if(nodes.length){attribution.insertBefore(group,nodes[0]);for(const n of nodes)group.append(n)}else{attribution.prepend(group)}
+ // Put the custom source actions in the native action row, before Notify.
+ // This keeps them with the hover controls and lets the row wrap as one unit.
+ const notify=row.querySelector(".qbtn-notify");
+ const nativeRow=notify?.closest(".btn-group")||notify?.parentElement;
+ if(nativeRow){
+  nativeRow.classList.add("rdh-action-row");
+  nativeRow.insertBefore(line,notify);
+ }else{
+  // Older playlist markup has no native action row; keep a safe attribution fallback.
+  const attribution=[...row.querySelectorAll("span,div,small,p")].filter(el=>!el.closest(".btn-group,.rdh-url-line")&&/^\\s*Added by\\s*:/i.test(el.textContent)&&el.textContent.trim().length<130&&el.getClientRects().length).sort((a,b)=>a.textContent.length-b.textContent.length).find(el=>!el.querySelector(".qe_title"));
+  if(attribution){
+   let group=attribution.querySelector(":scope > .rdh-attribution-group");
+   if(!group){
+    group=d.createElement("span");group.className="rdh-attribution-group";
+    const nodes=[...attribution.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()||n.nodeType===1&&!n.matches(".btn-group,.rdh-url-line")&&!n.querySelector("button,a.btn,.btn-group"));
+    if(nodes.length){attribution.insertBefore(group,nodes[0]);for(const n of nodes)group.append(n)}else attribution.prepend(group);
+   }
+   group.append(line);
+  }else{line.classList.add("rdh-url-fallback");row.append(line)}
  }
- group.append(line);
-}
- else{line.classList.add("rdh-url-fallback");row.append(line)}
  return line;
 }
 function targetRow(node){return node?.closest?.("#queue .queue_entry")||null}

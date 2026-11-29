@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 
+const login='buttocks';
 const source=`https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@${process.env.GITHUB_SHA}/tubes/RDH/rdh-custom-only-v1.8.3.js`;
 const previous='https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@cc229cd2e0ede537051e3d71ea4d3b2d3c61f7cf/tubes/RDH/rdh-custom-only-v1.8.js';
 assert.match(process.env.GITHUB_SHA||'',/^[0-9a-f]{40}$/,'GITHUB_SHA is required to pin the deployed script');
@@ -29,7 +30,7 @@ const state=()=>page.evaluate(()=>({
  customReady:!!window.__rdhCustomOnly?.ready
 }));
 const auth=s=>s.connected&&s.loggedIn&&Number(s.rank)>=3&&
- s.channel?.toLowerCase()==='rdh'&&s.user?.toLowerCase()==='buttman-gpt';
+ s.channel?.toLowerCase()==='rdh'&&s.user?.toLowerCase()===login;
 async function ready(){
  await page.waitForFunction(()=>window.socket?.connected&&window.CLIENT?.logged_in&&
   window.CHANNEL?.name?.toLowerCase()==='rdh'&&document.querySelector('#queue .queue_entry'),
@@ -42,7 +43,7 @@ async function setExternal(expected,value,b){
  await page.evaluate(({expected,value,b})=>{
   const c=window.CHANNEL||{},o=c.opts||{};
   if(!window.socket?.connected||!window.CLIENT?.logged_in||Number(window.CLIENT?.rank)<3||
-     window.CLIENT?.name?.toLowerCase()!=='buttman-gpt'||c.name?.toLowerCase()!=='rdh'||
+     window.CLIENT?.name?.toLowerCase()!==login||c.name?.toLowerCase()!=='rdh'||
      (o.externaljs||'')!==expected||c.js!==b.js||c.css!==b.css||c.motd!==b.motd||
      (o.externalcss||'')!==b.externalcss)
     throw Error('Concurrent RDH setting change; refusing external-JS write');
@@ -73,7 +74,7 @@ async function setExternal(expected,value,b){
 try{
  await page.goto('https://baked.live/login',{waitUntil:'domcontentloaded',timeout:45000});
  const form=page.locator('form[action="/login"]').last();
- await form.locator('input[name="name"]').fill('buttman-gpt');
+ await form.locator('input[name="name"]').fill(login);
  await form.locator('input[name="password"]').fill(process.env.BAKED_LIVE_PASSWORD||'');
  await form.locator('button[type="submit"]').click();
  await page.waitForLoadState('domcontentloaded');

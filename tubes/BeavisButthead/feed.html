@@ -144,7 +144,8 @@ function playNext(){
  if(!files.length)return;
  playFile((activeIndex+1)%files.length,0);
 }
-video.addEventListener('playing',()=>{status.hidden=true;reveal(firstFade)});\nvideo.addEventListener('timeupdate',()=>{if(!status.hidden&&video.currentTime>.2){status.hidden=true;reveal(firstFade)}});
+video.addEventListener('playing',()=>{status.hidden=true;reveal(firstFade)});
+video.addEventListener('timeupdate',()=>{if(!status.hidden&&video.currentTime>.2){status.hidden=true;reveal(firstFade)}});
 video.addEventListener('ended',playNext);
 video.addEventListener('error',()=>{
  if(!files.length||activeIndex<0)return;

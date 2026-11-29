@@ -55,16 +55,16 @@ body.overlay-idle .overlay-hotspot{pointer-events:auto}
 <script>
 (()=>{'use strict';
 const ID='beavis-and-butthead-king-turd-collection';
-const START_AT=Date.UTC(2026,10,29,0,0,0);
+const START_AT=Date.UTC(2026,10,29,19,30,7);
 const $=id=>document.getElementById(id),video=$('video'),status=$('status'),statusText=$('status-text'),guideBox=$('guide'),guideList=$('guide-list');
 let files=[],muted=true,activeIndex=-1,bad=new Set(),guideOpen=false,overlayTimer=null,skipTimer=null;
-const firstFade=4200,revealFade=2400;
+const firstFade=3600,revealFade=2200;
 function showStatus(message){statusText.textContent=message;status.hidden=false;reveal()}
 function scheduleFade(delay=revealFade){
  clearTimeout(overlayTimer);
- if(!status.hidden||guideOpen||video.paused||video.ended)return;
+ if(!status.hidden||guideOpen)return;
  overlayTimer=setTimeout(()=>{
-  if(!status.hidden&&!guideOpen&&!video.paused&&!video.ended)document.body.classList.add('overlay-idle');
+  if(!guideOpen&&status.hidden)document.body.classList.add('overlay-idle');
  },delay);
 }
 function reveal(delay=revealFade){document.body.classList.remove('overlay-idle');scheduleFade(delay)}
@@ -128,10 +128,12 @@ function playFile(index,seek=0){
  if(tries>=files.length){showStatus('No playable files are available.');return}
  index=(index+files.length)%files.length;
  const f=files[index];activeIndex=index;updateTitle(index);video.pause();video.src=f.url;video.load();
+ document.body.classList.remove('overlay-idle');
  video.onloadedmetadata=()=>{
   if(activeIndex!==index)return;
   if(Number.isFinite(video.duration)&&seek>0)try{video.currentTime=Math.min(seek,Math.max(0,video.duration-.8))}catch{}
-  video.muted=muted;video.play().catch(()=>showStatus('Playback is waiting to start.'));
+  video.muted=muted;
+  video.play().then(()=>{status.hidden=true;reveal(firstFade)}).catch(()=>showStatus('Playback is waiting to start.'));
  };
 }
 function tune(force=false){
@@ -142,7 +144,7 @@ function playNext(){
  if(!files.length)return;
  playFile((activeIndex+1)%files.length,0);
 }
-video.addEventListener('playing',()=>{status.hidden=true;reveal(firstFade)});
+video.addEventListener('playing',()=>{status.hidden=true;reveal(firstFade)});\nvideo.addEventListener('timeupdate',()=>{if(!status.hidden&&video.currentTime>.2){status.hidden=true;reveal(firstFade)}});
 video.addEventListener('ended',playNext);
 video.addEventListener('error',()=>{
  if(!files.length||activeIndex<0)return;

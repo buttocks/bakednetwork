@@ -1,0 +1,26 @@
+/* MXC Baked Network header and six-rule dropdown */
+#motdwrap{margin:8px 12px 10px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#motd{padding:0!important}
+#motd .mxc-motd{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;gap:8px;margin:2px 0;padding:8px 14px;border:1px solid #815b1e;border-left:4px solid #f4a900;border-radius:6px;background:radial-gradient(ellipse at 20% 0%,#e29a2020,transparent 55%),linear-gradient(110deg,#17120b,#090a0b 60%,#17100a);color:#f2eee2;text-align:left;overflow:visible;box-shadow:0 5px 18px #0008}
+#motd .mxc-logo{display:block;width:min(320px,58vw);height:112px;object-fit:contain;object-position:left center;filter:drop-shadow(0 2px 4px #0009)}
+#motd .mxc-house-rules{position:relative;justify-self:end;width:100%;min-width:0;margin:0;padding:0;text-align:center;z-index:2}
+#motd .mxc-house-rules summary{display:table;margin:0 auto;padding:6px 12px;border:1px solid #bd8a2d;border-radius:5px;background:#21170a;color:#ffe2a0;font:800 12px/1.4 system-ui,Arial,sans-serif;cursor:pointer;list-style:none;white-space:nowrap}
+#motd .mxc-house-rules summary:hover,#motd .mxc-house-rules summary:focus-visible{background:#3b290d;color:#fff2cf;outline:2px solid #eab545;outline-offset:1px}
+#motd .mxc-house-rules summary::-webkit-details-marker{display:none}
+#motd .mxc-house-rules summary:after{content:" ▾"}
+#motd .mxc-house-rules[open] summary:after{content:" ▴"}
+#motd .mxc-house-rules ol{position:absolute;right:0;top:calc(100% + 7px);width:min(390px,calc(100vw - 30px));max-width:calc(100vw - 30px);margin:0;padding:9px 14px 9px 34px;border:1px solid #a87625;border-radius:6px;background:#100d08f5;color:#f4ebda;text-align:left;font:13px/1.55 system-ui,Arial,sans-serif;box-sizing:border-box;box-shadow:0 10px 26px #000c;overflow-wrap:break-word}
+#motd .mxc-house-rules li{padding:2px 0}
+#motd .mxc-house-rules li::marker{color:#f4b323;font-weight:800}
+body.cinemachat #motdwrap:has(.mxc-motd){display:none!important}
+@media(max-width:700px){#motd .mxc-motd{grid-template-columns:minmax(0,1fr);gap:4px;text-align:center;padding:8px 10px}#motd .mxc-logo{width:min(290px,78vw);height:88px;object-position:center;margin-inline:auto}#motd .mxc-house-rules{justify-self:center;width:auto;min-height:28px}#motd .mxc-house-rules ol{position:static;width:min(390px,calc(100vw - 30px));margin:6px auto 0}}
+/* Coordinate the channel chrome with the MXC logo */
+body{background:#080807!important;color:#eee7d8}
+#videowrap{border-color:#815b1e!important;background:#050505!important}
+#videowrap-header{background:#17120b!important;color:#f7e9ca!important;border-bottom-color:#75531c}
+#leftpane,#rightpane,#chatwrap,#messagebuffer{background:#100e0b!important;color:#e7dfd1}
+li.queue_entry{border-color:#493516!important;background:linear-gradient(110deg,#21190d,#100e0b)!important;color:#f2e9d7!important}
+li.queue_entry.queue_active{border-color:#e2a51b!important;box-shadow:inset 3px 0 #f4ad16,0 4px 14px #0008;background:linear-gradient(110deg,#38270d,#17120b)!important}
+li.queue_entry .qe_title{color:#fff0cb!important}
+.btn-default{border-color:#76571f;background:#21180c;color:#f5e6c4}
+.btn-default:hover,.btn-default:focus{border-color:#e6ad35;background:#3a290e;color:#fff5d9}

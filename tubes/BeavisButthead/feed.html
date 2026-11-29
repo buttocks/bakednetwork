@@ -6,47 +6,45 @@
 <meta name="color-scheme" content="dark">
 <title>Beavis &amp; Butt-Head — Baked TV</title>
 <style>
-:root{font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;background:#050505}
-*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}
-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-header{position:absolute;z-index:3;top:8px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;transition:opacity .45s,visibility .45s}
-.controls{display:flex;gap:6px;pointer-events:auto;align-items:center}
-button{font:700 12px system-ui;color:#fff;background:#111e;border:1px solid #e65b36;border-radius:5px;padding:7px 10px;cursor:pointer}
-button:hover,button:focus-visible{background:#482216}
-#status{position:absolute;z-index:2;inset:0;display:grid;place-content:center;text-align:center;gap:10px;padding:20px;background:linear-gradient(130deg,#080808,#39180f 58%,#090909);color:#fff}
+:root{font:16px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;background:#050505}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#050505}
+body{isolation:isolate}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050505}
+.shade{position:absolute;z-index:1;inset:auto 0 0;height:32%;pointer-events:none;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+header{position:absolute;z-index:2;inset:auto 0 0;display:flex;align-items:end;justify-content:space-between;gap:18px;padding:clamp(18px,4vw,38px);transition:opacity .35s,visibility .35s}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.mark{display:grid;place-items:center;width:42px;height:42px;flex:none;border:1px solid #f17a31;border-radius:50%;color:#ffb447;font-weight:950;letter-spacing:-.12em;text-indent:-.1em;background:#1a1008;box-shadow:0 0 22px #d94a2433}
+.copy{min-width:0}
+.eyebrow{margin:0 0 3px;color:#ffad43;font-size:11px;font-weight:850;letter-spacing:.17em;text-transform:uppercase}
+h1{margin:0;font-size:clamp(17px,2.5vw,25px);font-weight:850;line-height:1.18;text-shadow:0 2px 12px #000}
+#details{margin:5px 0 0;color:#e3d7cf;font-size:13px}
+.controls{display:flex;align-items:center;gap:9px;flex:none}
+button{font:700 13px system-ui;color:#fff;background:#171411eF;border:1px solid #795333;border-radius:999px;padding:9px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:#ffad43;background:#392516;outline:2px solid #ffad4380;outline-offset:2px}
+#status{position:absolute;z-index:3;inset:0;display:grid;place-content:center;gap:9px;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 42%,#27180f 0,#0d0c0a 48%,#050505 80%)}
 #status[hidden]{display:none}
-#status strong{font:900 clamp(27px,6vw,58px)/1 Impact,"Arial Black",system-ui;letter-spacing:.025em;color:#ef653c;text-shadow:0 3px 16px #000}
-#status small{max-width:720px;line-height:1.5;color:#eed4cc}
-#now{position:absolute;z-index:2;bottom:0;left:0;right:0;padding:20px 18px 14px;background:linear-gradient(transparent,#000e 65%);pointer-events:none;transition:opacity .45s,visibility .45s}
-#now small{font:800 10px system-ui;letter-spacing:.15em;color:#ff855f}
-#now h1{margin:5px 0 2px;font-size:clamp(15px,2.4vw,28px);font-weight:900;text-shadow:0 2px 4px #000}
-#now p{margin:0;font-size:12px;color:#e5c6bd}
-#guide{position:absolute;z-index:4;left:10px;top:52px;width:min(440px,calc(100vw - 20px));max-height:72vh;overflow:auto;background:#100d0df5;border:1px solid #e65b36;border-radius:7px;box-shadow:0 12px 28px #000c}
-#guide[hidden]{display:none}#guide h2{position:sticky;top:0;margin:0;background:#35170f;padding:12px;border-bottom:1px solid #9f3d24;font-size:14px}
-#guide ol{list-style:none;padding:0;margin:0}#guide li{padding:9px 12px;border-bottom:1px solid #382019;cursor:pointer;font-size:12px}
-#guide li:hover,#guide li.live{background:#4b2217}#guide li.live{color:#ff9b7d}
-#guide li small{display:block;color:#c6aaa2;margin-top:3px}
-#guide footer{padding:10px;font-size:10px;color:#c6aaa2}
-#menu-reveal{position:absolute;z-index:5;top:8px;left:10px;display:none;opacity:.75}
-body.overlay-idle header,body.overlay-idle #now{opacity:0;visibility:hidden;pointer-events:none}
-body.overlay-idle #menu-reveal{display:block}
-body.overlay-idle #menu-reveal:hover,body.overlay-idle #menu-reveal:focus-visible{opacity:1}
-@media(max-width:550px){button{padding:6px 8px;font-size:11px}#now{padding:12px}#now h1{font-size:16px}}
-@media(prefers-reduced-motion:reduce){header,#now{transition:none!important}}
+#status strong{font-size:clamp(25px,6vw,54px);font-weight:950;letter-spacing:-.04em;color:#ffad43}
+#status small{color:#d8c9bd;font-size:14px}
+body.overlay-idle header,body.overlay-idle .shade{opacity:0;visibility:hidden}
+@media(max-width:550px){header{align-items:end;padding:15px}.mark{width:34px;height:34px;font-size:13px}.brand{gap:9px}.eyebrow{font-size:9px}#details{font-size:11px}.controls{gap:6px}button{font-size:12px;padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){header,.shade{transition:none}}
 </style>
 </head>
 <body>
-<video id="video" playsinline autoplay muted preload="auto" controls></video>
-<section id="status" role="status"><strong>BEAVIS &amp; BUTT-HEAD</strong><small id="status-text">Loading the Archive file list…</small></section>
-<header><div class="controls"><button id="guide-toggle" type="button">☰ Files</button><button id="restart" type="button">↻ Restart</button></div><div class="controls"><button id="audio" type="button">🔇 Unmute</button><button id="next" type="button">⏭ Next file</button></div></header>
-<aside id="guide" hidden aria-label="Beavis and Butt-Head file guide"><h2 id="guide-title">Beavis &amp; Butt-Head · King Turd Collection</h2><ol id="guide-list"></ol><footer>Internet Archive MP4 files, sorted by DVD number and numeric track suffix. Includes the disc files and numbered bonus discs.</footer></aside>
-<section id="now" aria-live="polite"><small>BAKED TV · BEAVIS &amp; BUTT-HEAD</small><h1 id="program-name">Tuning…</h1><p id="program-details">King Turd Collection · Internet Archive</p></section>
-<button id="menu-reveal" type="button">☰ BEAVIS &amp; BUTT-HEAD</button>
+<video id="video" playsinline autoplay muted preload="auto" disablepictureinpicture></video>
+<div class="shade" aria-hidden="true"></div>
+<section id="status" role="status"><strong>BEAVIS &amp; BUTT-HEAD</strong><small id="status-text">Loading the scheduled episode list…</small></section>
+<header>
+  <div class="brand"><div class="mark" aria-hidden="true">B&amp;B</div><div class="copy"><p class="eyebrow">Baked TV · Scheduled stream</p><h1 id="program-name">Tuning in…</h1><p id="details">King Turd Collection · Internet Archive</p></div></div>
+  <div class="controls"><button id="audio" type="button" aria-label="Unmute stream">Sound off</button></div>
+</header>
 <script>
 (()=>{'use strict';
 const ID='beavis-and-butthead-king-turd-collection';
-const $=id=>document.getElementById(id),video=$('video'),status=$('status'),statusText=$('status-text'),list=$('guide-list'),guide=$('guide');
-let files=[],index=0,muted=true,fadeTimer,skipTimer;
+const START_AT=Date.UTC(2026,0,1,0,0,0);
+const $=id=>document.getElementById(id),video=$('video'),status=$('status'),statusText=$('status-text');
+let files=[],muted=true,checkTimer,fadeTimer,skipTimer,activeIndex=-1;
 const showStatus=t=>{statusText.textContent=t;status.hidden=false};
 function parseOrder(name){
  let m=name.match(/^BBDVD(\d{2})(\d*)\.mp4$/i);
@@ -55,43 +53,50 @@ function parseOrder(name){
  if(m)return {group:1,disc:Number(m[1]),track:m[2]?Number(m[2]):0};
  return null;
 }
-function updateNow(){
- const f=files[index];if(!f)return;
+function currentSlot(){
+ const cycle=files.reduce((n,f)=>n+f.duration,0);
+ if(!cycle)return null;
+ let elapsed=((Date.now()-START_AT)%cycle+cycle)%cycle;
+ for(let i=0;i<files.length;i++){
+  if(elapsed<files[i].duration)return {index:i,offset:elapsed};
+  elapsed-=files[i].duration;
+ }
+ return {index:0,offset:0};
+}
+function updateTitle(i){
+ const f=files[i];if(!f)return;
  $('program-name').textContent=f.label;
- $('program-details').textContent=f.location+' · '+(f.size?Math.round(Number(f.size)/1048576)+' MB':'Internet Archive');
- for(const li of list.children)li.classList.toggle('live',Number(li.dataset.index)===index);
+ $('details').textContent=f.location+' · '+(i+1)+' of '+files.length;
 }
-function play(i,auto=true){
- if(!files.length)return;
- index=(i+files.length)%files.length;const f=files[index];
- updateNow();clearTimeout(skipTimer);video.src=f.url;video.load();
- if(auto)video.play().catch(()=>showStatus('Press Play to start '+f.label));
- status.hidden=true;
+function playSlot(slot,force=false){
+ if(!slot)return;
+ const {index,offset}=slot,f=files[index];
+ updateTitle(index);
+ if(force||index!==activeIndex){
+  activeIndex=index;video.src=f.url;video.load();
+  video.addEventListener('loadedmetadata',function seekToSlot(){
+   video.removeEventListener('loadedmetadata',seekToSlot);
+   if(activeIndex===index&&Number.isFinite(video.duration))video.currentTime=Math.min(offset,Math.max(0,video.duration-1));
+   video.play().catch(()=>showStatus('Waiting for playback to start…'));
+  });
+ }else if(Number.isFinite(video.duration)){
+  const drift=Math.abs(video.currentTime-offset);
+  if(drift>4)video.currentTime=Math.min(offset,Math.max(0,video.duration-1));
+ }
 }
+function sync(){const slot=currentSlot();if(slot)playSlot(slot)}
 function reveal(){
  document.body.classList.remove('overlay-idle');clearTimeout(fadeTimer);
- if(guide.hidden&&!video.paused)fadeTimer=setTimeout(()=>document.body.classList.add('overlay-idle'),4200);
+ if(!video.paused)fadeTimer=setTimeout(()=>document.body.classList.add('overlay-idle'),4500);
 }
-function buildGuide(){
- list.replaceChildren();
- files.forEach((f,i)=>{
-  const li=document.createElement('li');li.dataset.index=i;
-  li.textContent=f.label;
-  const small=document.createElement('small');small.textContent=f.location+' · '+(f.size?Math.round(Number(f.size)/1048576)+' MB':'MP4');
-  li.append(small);li.addEventListener('click',()=>{play(i);guide.hidden=true;reveal()});list.append(li);
- });
-}
-document.addEventListener('pointermove',reveal,{passive:true});document.addEventListener('keydown',reveal);
-$('menu-reveal').addEventListener('click',()=>{reveal();$('guide-toggle').focus()});
-$('guide-toggle').addEventListener('click',()=>{guide.hidden=!guide.hidden;reveal()});
-$('next').addEventListener('click',()=>play(index+1));
-$('restart').addEventListener('click',()=>play(index));
-$('audio').addEventListener('click',()=>{muted=!muted;video.muted=muted;$('audio').textContent=muted?'🔇 Unmute':'🔊 Mute'});
-video.addEventListener('ended',()=>play(index+1));
+document.addEventListener('pointermove',reveal,{passive:true});
+document.addEventListener('keydown',reveal);
+$('audio').addEventListener('click',()=>{muted=!muted;video.muted=muted;$('audio').textContent=muted?'Sound off':'Sound on';$('audio').setAttribute('aria-label',muted?'Unmute stream':'Mute stream');reveal()});
+video.addEventListener('playing',()=>{status.hidden=true;reveal()});
 video.addEventListener('error',()=>{
  if(!files.length)return;
- showStatus('This Archive file did not load. Skipping to the next file…');
- clearTimeout(skipTimer);skipTimer=setTimeout(()=>play(index+1),1100);
+ showStatus('This file could not load. The scheduled stream will continue…');
+ clearTimeout(skipTimer);skipTimer=setTimeout(()=>{activeIndex=-1;sync()},1800);
 });
 async function load(){
  try{
@@ -100,19 +105,18 @@ async function load(){
   if(!r.ok)throw Error('Archive metadata returned HTTP '+r.status);
   const data=await r.json();
   files=(data.files||[]).filter(f=>f.format==='h.264'&&/\.mp4$/i.test(f.name))
-   .map(f=>{const order=parseOrder(f.name);if(!order)return null;
+   .map(f=>{const order=parseOrder(f.name),duration=Number(f.length);if(!order||!Number.isFinite(duration)||duration<=0)return null;
     const disc=String(order.disc).padStart(2,'0'),track=String(order.track).padStart(2,'0');
-    const location=order.group===0?'DVD '+disc+' · Track '+track:'Bonus DVD '+disc+' · Track '+track;
-    return {...order,name:f.name,size:f.size,label:location+' — '+f.name,
-     url:'https://archive.org/download/'+ID+'/'+encodeURIComponent(f.name),location};
+    const location=order.group===0?'Season collection · Disc '+disc+' · Episode '+track:'Bonus · Disc '+disc+' · Episode '+track;
+    return {...order,name:f.name,size:f.size,duration,label:'Beavis & Butt-Head',url:'https://archive.org/download/'+ID+'/'+encodeURIComponent(f.name),location};
    }).filter(Boolean)
    .sort((a,b)=>a.group-b.group||a.disc-b.disc||a.track-b.track||a.name.localeCompare(b.name));
-  if(!files.length)throw Error('No matching MP4 files were found');
-  buildGuide();index=0;play(0);
- }catch(e){showStatus('Could not load the Archive file list. Use Restart to try again.');console.error(e)}
+  if(!files.length)throw Error('No playable MP4 files with duration data were found');
+  const slot=currentSlot();if(!slot)throw Error('Schedule could not be calculated');
+  status.hidden=true;playSlot(slot,true);checkTimer=setInterval(sync,15000);
+ }catch(e){showStatus('Could not load the scheduled stream. '+e.message);console.error(e)}
 }
 load();
-})();
-</script>
+})();</script>
 </body>
 </html>

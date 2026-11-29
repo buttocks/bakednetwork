@@ -499,7 +499,7 @@ function ensure(row){
   nativeRow.insertBefore(line,notify);
  }else{
   // Older playlist markup has no native action row; keep a safe attribution fallback.
-  const attribution=[...row.querySelectorAll("span,div,small,p")].filter(el=>!el.closest(".btn-group,.rdh-url-line")&&/^\\s*Added by\\s*:/i.test(el.textContent)&&el.textContent.trim().length<130&&el.getClientRects().length).sort((a,b)=>a.textContent.length-b.textContent.length).find(el=>!el.querySelector(".qe_title"));
+  const attribution=[...row.querySelectorAll("span,div,small,p")].filter(el=>!el.closest(".btn-group,.rdh-url-line")&&/^\s*Added by\s*:/i.test(el.textContent)&&el.textContent.trim().length<130&&el.getClientRects().length).sort((a,b)=>a.textContent.length-b.textContent.length).find(el=>!el.querySelector(".qe_title"));
   if(attribution){
    let group=attribution.querySelector(":scope > .rdh-attribution-group");
    if(!group){

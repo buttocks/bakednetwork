@@ -78,5 +78,17 @@ $("#emotelistbtn").text("Macros");
 
 /* click .username and append to chat input line with a colon */ 
 
+/* Keep exactly one site-provided Emoticon List control if legacy and native UI both add it. */
+(function(){
+    var host = document.getElementById("leftcontrols");
+    if (!host) return;
+    function removeDuplicates() {
+        var buttons = host.querySelectorAll("button#ugh");
+        for (var i = 1; i < buttons.length; i++) buttons[i].remove();
+    }
+    removeDuplicates();
+    var observer = new MutationObserver(removeDuplicates);
+    observer.observe(host, {childList:true});
+})();
 window.__BakedMXCBaseLoaded=true;
 })();

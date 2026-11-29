@@ -11,7 +11,7 @@ if(window.__BakedMXCBaseLoaded)return;
 if (!this[CHANNEL.name]) {
     this[CHANNEL.name] = {}
 }
-var branding = window.BakedMXCBrand || {name:$("#navbar-brand").text() || "Baked.live"};
+var branding = window.BakedMXCBrand || {name:$(".navbar-brand").text() || "Baked.live"};
 if (!this[CHANNEL.name].branding) {
     this[CHANNEL.name].branding = $(".navbar-brand").text(branding.name);
 }

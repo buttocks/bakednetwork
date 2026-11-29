@@ -71,6 +71,26 @@ $("#showmediaurl").text("Add");
 $("#clearplaylist").text("Clear");
 $("#mediarefresh").text("Refresh Media");
 $("#emotelistbtn").text("Macros");
+/* Keep one emote sizing control if multiple scripts add it. */
+(function(){
+    var controls = document.getElementById("leftcontrols");
+    if (!controls) return;
+    function keepOne() {
+        var buttons = Array.prototype.filter.call(
+            controls.querySelectorAll("button"),
+            function(button) {
+                return (button.textContent || "").trim() === "Embiggen emote list";
+            }
+        );
+        buttons.slice(1).forEach(function(button) { button.remove(); });
+    }
+    keepOne();
+    new MutationObserver(keepOne).observe(controls, {
+        childList: true,
+        subtree: true,
+        characterData: true
+    });
+})();
 
 
 /* click .channel-emote and append to chat input line */ 

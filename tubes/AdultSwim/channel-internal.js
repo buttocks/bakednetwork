@@ -59,8 +59,8 @@ setInterval(function(){
 USEROPTS.qbtn_hide = "true";
 
 $("#showchansettings").text("Mod Menu");
-$(".server-msg-reconnect").text("Welcome to Adult Swim 24/7! Please add related videos to the playlist!");
-$(".server-msg-disconnect").text("Your Connection Is Bad!");
+$(".server-msg-reconnect").text("Welcome to Adult Swim 24/7! Enjoy the stream.");
+$(".server-msg-disconnect").text("Connection lost. Reconnecting…");
 $("#showsearch").text("Search");
 $("#showmediaurl").text("Add");
 $("#clearplaylist").text("Clear");
@@ -84,39 +84,19 @@ $("#emotelistbtn").text("Macros");
     var observer = new MutationObserver(removeDuplicates);
     observer.observe(host, {childList:true});
 })();
-/* Adult Swim's existing client-side $giphy command, retained from the channel script. */
-({
-    embedCode: '.pic',
-    errorCode: 'ssc:red ',
-    giphyKey: 'dc6zaTOxFJmzC',
-    setupListener: function(){
-        socket.on("chatMsg", this.handleChatMsg.bind(this));
-    },
-    handleChatMsg: function(data){
-        if (CLIENT.name === data.username && data.msg.trim().indexOf('$giphy') > -1) {
-            this.giphySearch(data.msg.trim().split('$giphy').pop());
+/* House-rules dropdown: close other open panels and support Escape. */
+(function(){
+    var selector="#motd .adult-swim-rules";
+    document.addEventListener("click",function(event){
+        var open=document.querySelector(selector+"[open]");
+        if(open&&!open.contains(event.target))open.open=false;
+    });
+    document.addEventListener("keydown",function(event){
+        if(event.key==="Escape"){
+            var open=document.querySelector(selector+"[open]");
+            if(open){open.open=false;var summary=open.querySelector("summary");if(summary)summary.focus();}
         }
-    },
-    giphySearch: function(query){
-        $.getJSON('https://api.giphy.com/v1/gifs/search?api_key='+this.giphyKey+'&q='+encodeURIComponent(query))
-            .done(function(data){
-                if (data.data.length > 0) {
-                    var image = data.data[Math.floor(Math.random()*data.data.length)].images.original.url;
-                    socket.emit("chatMsg", {msg:image + this.embedCode, meta:{}});
-                } else {
-                    socket.emit("chatMsg", {msg:this.errorCode + " No gif found for " + query, meta:{}});
-                }
-            }.bind(this))
-            .fail(function(data){
-                console.error("Giphy error: " + data);
-            });
-    },
-    start: function(){
-        if (CLIENT.giphy) return;
-        CLIENT.giphy = this;
-        this.setupListener();
-    }
-}).start();
-
+    });
+})();
 window.__BakedAdultSwimBaseLoaded=true;
 })();

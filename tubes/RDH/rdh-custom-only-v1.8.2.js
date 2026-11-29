@@ -480,7 +480,7 @@ function ensure(row){
  let line=row.querySelector(".rdh-url-line");
  if(line&&line.dataset.url===url)return line;
  if(line)line.remove();
- line=d.createElement("span");line.className="rdh-url-line";line.dataset.url=url;
+ line=d.createElement("span");line.className="rdh-url-line";line.dataset.url=url;line.style.setProperty("margin-left","0","important");
  const btn=d.createElement("button");btn.type="button";btn.className="rdh-video-url-pill";btn.textContent="Copy video URL";btn.title=url;
  btn.setAttribute("aria-label","Copy original video URL");
  btn.addEventListener("click",async e=>{

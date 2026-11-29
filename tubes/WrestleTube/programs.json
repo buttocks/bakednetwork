@@ -8,24 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "FULL MATCH: Harley Cameron & Kris Statlander vs Sisters of Sin | AEW All In: London Buy In",
-          "episode": "All Elite Wrestling · official full match",
-          "url": "https://www.youtube.com/watch?v=0xnWssWR5b4",
-          "youtube_id": "0xnWssWR5b4",
-          "duration": 844,
-          "source": "YouTube",
-          "source_channel": "All Elite Wrestling"
-        },
-        {
-          "title": "FULL MATCH: Willow vs Lena Kross - TBS Championship | AEW Revolution 2026 Zero Hour",
-          "episode": "All Elite Wrestling · official full match",
-          "url": "https://www.youtube.com/watch?v=ydvParU0JIc",
-          "youtube_id": "ydvParU0JIc",
-          "duration": 727,
-          "source": "YouTube",
-          "source_channel": "All Elite Wrestling"
-        },
-        {
           "title": "FULL MATCH: PAC vs Orange Cassidy | AEW Revolution 2020",
           "episode": "All Elite Wrestling · official full match",
           "url": "https://www.youtube.com/watch?v=7W63y_mCcg0",
@@ -1075,6 +1057,22 @@
           "duration": 10321,
           "source": "Internet Archive",
           "source_channel": "NJPW World Tag League 2026 Day 5 28-11-26"
+        },
+        {
+          "title": "WWE.30.Years.of.Summerslam.2018.DVDRip.x264-BURKI/WWE.30.Years.of.Summerslam.2018.Disc1.DVDRip.x264-BURKI",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wwe.-30.-years.of.-summerslam.-2018.-disc-1.-dvdrip.x-264-burki/WWE.30.Years.of.Summerslam.2018.DVDRip.x264-BURKI/WWE.30.Years.of.Summerslam.2018.Disc1.DVDRip.x264-BURKI.mp4",
+          "duration": 10516,
+          "source": "Internet Archive",
+          "source_channel": "WWE 30 Years of Summerslam Released During the Year of  2018.DVDRip"
+        },
+        {
+          "title": "WWE.30.Years.of.Summerslam.2018.DVDRip.x264-BURKI/WWE.30.Years.of.Summerslam.2018.Disc2.DVDRip.x264-BURKI",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wwe.-30.-years.of.-summerslam.-2018.-disc-1.-dvdrip.x-264-burki/WWE.30.Years.of.Summerslam.2018.DVDRip.x264-BURKI/WWE.30.Years.of.Summerslam.2018.Disc2.DVDRip.x264-BURKI.mp4",
+          "duration": 10183,
+          "source": "Internet Archive",
+          "source_channel": "WWE 30 Years of Summerslam Released During the Year of  2018.DVDRip"
         }
       ]
     }

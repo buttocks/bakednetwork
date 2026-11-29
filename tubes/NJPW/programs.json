@@ -72,22 +72,6 @@
           "source_channel": "NJPW World Pro-Wrestling"
         },
         {
-          "title": "1990.06.18a-NJPW-WPW-OP-6.23OA-Kantaro Hoshino, Shiro Koshinaka, Kuniaki Kobayashi, Takayuki Iizuka VS BLOND OUTLAWS",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/njpw-crush-the-super-heavy-burning-wave-series-wrestling-scramble-wpw/1990.06.18a-NJPW-WPW-OP-6.23OA-Kantaro%20Hoshino%2C%20Shiro%20Koshinaka%2C%20Kuniaki%20Kobayashi%2C%20Takayuki%20Iizuka%20VS%20BLOND%20OUTLAWS.mp4",
-          "duration": 465,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Crush The Super Heavy, Burning Wave Series, Wrestling Scramble, Summer Festival in Gr"
-        },
-        {
-          "title": "1990.06.18b-NJPW-Keiji Muto, Masahiro Chono VS Shinya Hashimoto, Kensuke Sasaki",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/njpw-crush-the-super-heavy-burning-wave-series-wrestling-scramble-wpw/1990.06.18b-NJPW-Keiji%20Muto%2C%20Masahiro%20Chono%20VS%20Shinya%20Hashimoto%2C%20Kensuke%20Sasaki.mp4",
-          "duration": 975,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Crush The Super Heavy, Burning Wave Series, Wrestling Scramble, Summer Festival in Gr"
-        },
-        {
           "title": "1998.02.04b-NJPW-Jyushin Thunder Liger, El Samurai, Kendo Kashin VS Shinjiro Otani, Koji Kanemoto, Tatsuhito Takaiwa",
           "episode": "Archived match",
           "url": "https://archive.org/download/fighting-spirit-98-hyper-battle-98-and-antonio-inoki-retirement-match-world-pro-wrestling/1998.02.04b-NJPW-Jyushin%20Thunder%20Liger%2C%20El%20Samurai%2C%20Kendo%20Kashin%20VS%20Shinjiro%20Otani%2C%20Koji%20Kanemoto%2C%20Tatsuhito%20Takaiwa.mp4",
@@ -758,6 +742,22 @@
           "duration": 480,
           "source": "Internet Archive",
           "source_channel": "NJPW Fighting Spirit '98, Hyper Battle '98 & Antonio Inoki Retirement Match ~ World Pro-Wr"
+        },
+        {
+          "title": "1982.02.19b-NJPW-Tatsumi Fujinami, Tiger Mask, Kengo Kimura VS Dynamite Kid, Baby Face, Bret Hart",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.02.19b-NJPW-Tatsumi%20Fujinami%2C%20Tiger%20Mask%2C%20Kengo%20Kimura%20VS%20Dynamite%20Kid%2C%20Baby%20Face%2C%20Bret%20Hart.mp4",
+          "duration": 1839,
+          "source": "Internet Archive",
+          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
+        },
+        {
+          "title": "1982.02.19c-NJPW-Antonio Inoki VS Wahoo McDaniel",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.02.19c-NJPW-Antonio%20Inoki%20VS%20Wahoo%20McDaniel.mp4",
+          "duration": 729,
+          "source": "Internet Archive",
+          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
         }
       ]
     },

@@ -177,6 +177,38 @@
           "duration": 2277,
           "source": "YouTube",
           "source_channel": "MTV"
+        },
+        {
+          "title": "01. Skank - MTV Ao Vivo • Ouro Preto (2001)",
+          "episode": "Classic television archive",
+          "url": "https://archive.org/download/01.-skank-mtv-ao-vivo-o-ouro-preto-2001/01.%20Skank%20-%20MTV%20Ao%20Vivo%20%E2%80%A2%20Ouro%20Preto%20%282001%29.mp4",
+          "duration": 7068,
+          "source": "Internet Archive",
+          "source_channel": "Skank - MTV Ao Vivo: Ouro Preto • DVD Completo em 60 FPS (2001)"
+        },
+        {
+          "title": "02. Entrevistas (2001)",
+          "episode": "Classic television archive",
+          "url": "https://archive.org/download/01.-skank-mtv-ao-vivo-o-ouro-preto-2001/02.%20Entrevistas%20%282001%29.mp4",
+          "duration": 566,
+          "source": "Internet Archive",
+          "source_channel": "Skank - MTV Ao Vivo: Ouro Preto • DVD Completo em 60 FPS (2001)"
+        },
+        {
+          "title": "03. Comentários Faixa a Faixa (2001)",
+          "episode": "Classic television archive",
+          "url": "https://archive.org/download/01.-skank-mtv-ao-vivo-o-ouro-preto-2001/03.%20Coment%C3%A1rios%20Faixa%20a%20Faixa%20%282001%29.mp4",
+          "duration": 1463,
+          "source": "Internet Archive",
+          "source_channel": "Skank - MTV Ao Vivo: Ouro Preto • DVD Completo em 60 FPS (2001)"
+        },
+        {
+          "title": "04. Galeria de Fotos (2001)",
+          "episode": "Classic television archive",
+          "url": "https://archive.org/download/01.-skank-mtv-ao-vivo-o-ouro-preto-2001/04.%20Galeria%20de%20Fotos%20%282001%29.mp4",
+          "duration": 92,
+          "source": "Internet Archive",
+          "source_channel": "Skank - MTV Ao Vivo: Ouro Preto • DVD Completo em 60 FPS (2001)"
         }
       ]
     }

@@ -577,6 +577,24 @@
           "duration": 5642,
           "source": "Internet Archive",
           "source_channel": "TNA Impact Wrestling 19-11-26"
+        },
+        {
+          "title": "TNA Destination X 2007 (FULL EVENT) | Christian vs. Joe, Steiner vs. Angle, Last Rites",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=wAjizvNYqsY",
+          "youtube_id": "wAjizvNYqsY",
+          "duration": 10609,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "Shotzi Blackheart vs. Allie (FULL MATCH) | TNA iMPACT! July 12, 2018",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=ew8GU5dExok",
+          "youtube_id": "ew8GU5dExok",
+          "duration": 560,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
         }
       ]
     }

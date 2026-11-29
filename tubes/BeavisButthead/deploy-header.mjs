@@ -12,8 +12,7 @@ const layer=(await fs.readFile('tubes/BeavisButthead/header.css','utf8')).trim()
 const begin='/* BEGIN BEAVIS & BUTT-HEAD CHANNEL SKIN */';
 const end='/* END BEAVIS & BUTT-HEAD CHANNEL SKIN */';
 assert.ok(layer.includes(begin)&&layer.includes(end),'Managed CSS markers missing');
-const replaceLayer=(css)=>css.replace(new RegExp(escapeRegExp(begin)+'[\\s\\S]*?'+escapeRegExp(end),'g'),'').trimEnd()+'\\n\\n'+layer;
-function escapeRegExp(s){return s.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\$&')}
+const replaceLayer=(css)=>css.replace(/\\/\\* BEGIN BEAVIS & BUTT-HEAD CHANNEL SKIN \\*\\/[\\s\\S]*?\\/\\* END BEAVIS & BUTT-HEAD CHANNEL SKIN \\*\\//g,'').trimEnd()+'\\n\\n'+layer;
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const p=await browser.newPage({viewport:{width:1440,height:980}});
 let before,after,targetCss,targetMotd,cssWritten=false,motdWritten=false;

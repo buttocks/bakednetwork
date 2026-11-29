@@ -1,13 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 160" role="img" aria-labelledby="title desc">
   <title id="title">Adult Swim</title>
-  <desc id="desc">Adult Swim Baked TV channel wordmark</desc>
-  <g fill="none" stroke="#33e4ff" stroke-width="5">
-    <path d="M18 40h724v170H18z" rx="24"/>
-    <path d="M40 125h680" opacity=".45"/>
+  <desc id="desc">Adult Swim wordmark</desc>
+  <g fill="#f5fbff" font-family="Arial, Helvetica, sans-serif" font-weight="900" text-anchor="middle" letter-spacing="-5">
+    <text x="230" y="76" font-size="78">adult</text>
+    <text x="230" y="151" font-size="78">swim</text>
   </g>
-  <g fill="#f5fbff" font-family="Arial, Helvetica, sans-serif" font-weight="900" text-anchor="middle">
-    <text x="380" y="117" font-size="96" letter-spacing="-3">adult</text>
-    <text x="380" y="198" font-size="86" letter-spacing="1">swim</text>
-  </g>
-  <circle cx="685" cy="69" r="8" fill="#33e4ff"/>
 </svg>

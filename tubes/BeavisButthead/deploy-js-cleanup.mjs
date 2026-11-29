@@ -30,7 +30,7 @@ const state=()=>page.evaluate(()=>{
 });
 const authorized=x=>x.connected&&x.loggedIn&&x.rank>=3&&
  x.user.toLowerCase()==='buttman-gpt'&&x.name.toLowerCase()===channel;
-let before,changed=false;
+let before,saved,changed=false;
 try{
  await page.goto('https://baked.live/login',{waitUntil:'domcontentloaded',timeout:45000});
  const form=page.locator('form[action="/login"]').last();
@@ -70,11 +70,7 @@ try{
   window.CHANNEL?.name?.toLowerCase()===c,channel,{timeout:45000});
  saved=await state();
  if(saved.js!==target)throw Error('Updated JavaScript did not persist after reload');
-
-
- // Reload only this admin preview, then confirm preserved modules and command are initialized.
- await page.reload({waitUntil:'domcontentloaded',timeout:45000});
- await page.waitForFunction(c=>window.socket?.connected&&window.CLIENT?.logged_in&&
+ await page.waitForFunction(c=>window.CLIENT?.logged_in&&window.CLIENT?.rank>=3&&
   window.CHANNEL?.name?.toLowerCase()===c&&window.CHANNEL?.js?.includes('sequencerLoader')&&
   window.CLIENT?.modules&&window.CLIENT?.giphy,channel,{timeout:45000});
  await page.waitForTimeout(2500);

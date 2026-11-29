@@ -57,23 +57,24 @@ try{
  const backup=await backupCurrentSkin({page,request,initial:{rank:before.rank}});
  if(backup.status!=='skin-backed-up')throw Error('Complete private pre-change backup failed');
  assert.ok(Buffer.byteLength(target)<20000,'Channel JS limit would be exceeded');
- await page.evaluate(({channel,expected,next,css,motd,externalCss,externalJs})=>{
+ const saveEvent=await page.evaluate(({channel,expected,next,css,motd,externalCss,externalJs})=>new Promise((resolve,reject)=>{
   const c=window.CHANNEL,o=c?.opts||{};
   if(!window.socket?.connected||!window.CLIENT?.logged_in||window.CLIENT?.rank<3||
    window.CLIENT?.name?.toLowerCase()!=='buttman-gpt'||c?.name?.toLowerCase()!==channel||
    c.js!==expected||c.css!==css||c.motd!==motd||
    (o.externalcss||'')!==externalCss||(o.externaljs||'')!==externalJs)
-   throw Error('Channel settings changed after backup; refusing JS update');
-  window.socket.emit('setChannelCSSJS',{css,js:next});
- },{channel,expected:before.js,next:target,css:before.css,motd:before.motd,
+   return reject(Error('Channel settings changed after backup; refusing JS update'));
+  const timer=setTimeout(()=>reject(Error('Timed out waiting for the JS save event')),10000);
+  window.socket.once('channelCSSJS',data=>{
+   clearTimeout(timer);
+   resolve({jsMatches:data?.js===next,cssMatches:data?.css===css,
+    jsBytes:String(data?.js||'').length});
+  });
+  window.socket.emit('setChannelJS',{js:next});
+ }),{channel,expected:before.js,next:target,css:before.css,motd:before.motd,
   externalCss:before.externalCss,externalJs:before.externalJs});
- let saved;
- for(let i=0;i<100;i++){
-  saved=await state();
-  if(saved.js===target)break;
-  await page.waitForTimeout(250);
- }
- if(saved?.js!==target)throw Error('Channel JavaScript update was not confirmed');
+ console.log('BEAVIS_JS_SAVE_ACK '+JSON.stringify(saveEvent));
+ if(!saveEvent.jsMatches||!saveEvent.cssMatches)throw Error('Channel JS save was not confirmed');
  changed=true;
 
  // Reload only this admin preview, then confirm preserved modules and command are initialized.
@@ -116,7 +117,7 @@ try{
    await page.evaluate(({channel,expected,next,css})=>{
     const c=window.CHANNEL;
     if(c?.name?.toLowerCase()!==channel||c.js!==expected)throw Error('Changed channel script; safe rollback blocked');
-    window.socket.emit('setChannelCSSJS',{css:before.css,js:next});
+    window.socket.emit('setChannelJS',{js:next});
    },{channel,expected:target,next:before.js,css:before.css});
   }catch(rollback){console.error('JS_ROLLBACK_FAILED '+rollback.message)}
  }

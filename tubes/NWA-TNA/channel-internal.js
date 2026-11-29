@@ -72,6 +72,27 @@ $("#clearplaylist").text("Clear");
 $("#mediarefresh").text("Refresh Media");
 $("#emotelistbtn").text("Macros");
 
+/* Keep one legacy Embiggen control if more than one script adds it. */
+(function(){
+    var controls = document.getElementById("leftcontrols");
+    if (!controls) return;
+    function keepOneEmbiggenButton() {
+        var matches = Array.prototype.filter.call(
+            controls.querySelectorAll("button"),
+            function(button) {
+                return (button.textContent || "").trim() === "Embiggen emote list";
+            }
+        );
+        matches.slice(1).forEach(function(button) { button.remove(); });
+    }
+    keepOneEmbiggenButton();
+    new MutationObserver(keepOneEmbiggenButton).observe(controls, {
+        childList: true,
+        subtree: true,
+        characterData: true
+    });
+})();
+
 /* click .channel-emote and append to chat input line */ 
 
 

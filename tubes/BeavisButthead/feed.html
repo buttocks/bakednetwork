@@ -57,23 +57,27 @@ body.overlay-idle .overlay-hotspot{pointer-events:auto}
 const ID='beavis-and-butthead-king-turd-collection';
 const START_AT=Date.UTC(2026,10,29,0,0,0);
 const $=id=>document.getElementById(id),video=$('video'),status=$('status'),statusText=$('status-text'),guideBox=$('guide'),guideList=$('guide-list');
-let files=[],muted=true,activeIndex=-1,bad=new Set(),guideOpen=false,hoveringControls=false,keyboardNavigation=false,overlayTimer=null,skipTimer=null;
-const firstFade=5500,revealFade=3200;
+let files=[],muted=true,activeIndex=-1,bad=new Set(),guideOpen=false,overlayTimer=null,skipTimer=null;
+const firstFade=4200,revealFade=2400;
 function showStatus(message){statusText.textContent=message;status.hidden=false;reveal()}
 function scheduleFade(delay=revealFade){
  clearTimeout(overlayTimer);
- if(!status.hidden||guideOpen||video.paused)return;
- overlayTimer=setTimeout(()=>{if(!status.hidden&&!guideOpen&&!video.paused&&!hoveringControls&&!(keyboardNavigation&&document.activeElement?.closest('header,#guide')))document.body.classList.add('overlay-idle')},delay);
+ if(!status.hidden||guideOpen||video.paused||video.ended)return;
+ overlayTimer=setTimeout(()=>{
+  if(!status.hidden&&!guideOpen&&!video.paused&&!video.ended)document.body.classList.add('overlay-idle');
+ },delay);
 }
 function reveal(delay=revealFade){document.body.classList.remove('overlay-idle');scheduleFade(delay)}
 for(const selector of ['header','#hotspot-top','#hotspot-bottom']){
- const el=document.querySelector(selector);el.addEventListener('pointerenter',()=>{hoveringControls=selector==='header';keyboardNavigation=false;reveal()});el.addEventListener('pointerleave',()=>{hoveringControls=false;scheduleFade(1200)});
+ const el=document.querySelector(selector);
+ el.addEventListener('pointerenter',()=>reveal());
+ el.addEventListener('pointerleave',()=>scheduleFade(revealFade));
 }
-document.addEventListener('pointermove',()=>{keyboardNavigation=false;reveal()},{passive:true});
-document.addEventListener('pointerdown',()=>{keyboardNavigation=false;reveal()},{passive:true});
-document.addEventListener('touchstart',()=>{keyboardNavigation=false;reveal()},{passive:true});
-document.addEventListener('keydown',()=>{keyboardNavigation=true;reveal()});
-document.addEventListener('focusin',reveal);
+document.addEventListener('pointermove',()=>reveal(),{passive:true});
+document.addEventListener('pointerdown',()=>reveal(),{passive:true});
+document.addEventListener('touchstart',()=>reveal(),{passive:true});
+document.addEventListener('keydown',()=>reveal());
+document.addEventListener('focusin',()=>reveal());
 function parseOrder(name){
  let m=name.match(/^BBDVD(\d{2})(\d+)\.mp4$/i);
  if(m)return {group:0,disc:Number(m[1]),track:Number(m[2])};

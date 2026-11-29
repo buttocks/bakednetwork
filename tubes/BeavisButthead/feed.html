@@ -95,45 +95,55 @@ function slotAt(now=Date.now()){
 }
 function describe(f){return 'Disc '+String(f.disc).padStart(2,'0')+' · File '+String(f.track).padStart(2,'0')}
 function renderGuide(now=Date.now()){
- const slot=slotAt(now);if(!slot)return;
+ if(!files.length)return;
+ let index=activeIndex,remaining=0;
+ if(index<0){const slot=slotAt(now);if(!slot)return;index=slot.index;remaining=files[index].duration-slot.offset}
+ else remaining=Math.max(0,(Number.isFinite(video.duration)?video.duration:files[index].duration)-(Number(video.currentTime)||0));
  guideList.replaceChildren();
- let time=now-slot.offset*1000;
- for(let n=0;n<Math.min(12,files.length);n++){
-  const i=(slot.index+n)%files.length,f=files[i];if(bad.has(f.url))continue;
+ let time=now;
+ for(let n=0,shown=0;n<files.length&&shown<12;n++){
+  const i=(index+n)%files.length,f=files[i];if(bad.has(f.url))continue;
   const li=document.createElement('li');if(n===0)li.className='live';
   const clock=document.createElement('time');clock.textContent=n===0?'● NOW':new Date(time).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
   const info=document.createElement('div'),title=document.createElement('b'),detail=document.createElement('small');
   title.textContent='Beavis & Butt-Head';detail.textContent=describe(f);
-  info.append(title,detail);li.append(clock,info);guideList.append(li);
-  time+=f.duration*1000;
+  info.append(title,detail);li.append(clock,info);guideList.append(li);shown++;
+  time+=(n===0?remaining:f.duration)*1000;
  }
 }
-function updateTitle(slot){
- const f=files[slot.index];if(!f)return;
+function updateTitle(index){
+ const f=files[index];if(!f)return;
  $('program-name').textContent='Beavis & Butt-Head';
  $('program-details').textContent=describe(f);
  if(guideOpen)renderGuide();
 }
+function playFile(index,seek=0){
+ if(!files.length)return;
+ let tries=0;
+ while(tries<files.length&&bad.has(files[(index+files.length)%files.length].url)){index++;tries++}
+ if(tries>=files.length){showStatus('No playable files are available.');return}
+ index=(index+files.length)%files.length;
+ const f=files[index];activeIndex=index;updateTitle(index);video.pause();video.src=f.url;video.load();
+ video.onloadedmetadata=()=>{
+  if(activeIndex!==index)return;
+  if(Number.isFinite(video.duration)&&seek>0)try{video.currentTime=Math.min(seek,Math.max(0,video.duration-.8))}catch{}
+  video.muted=muted;video.play().catch(()=>showStatus('Playback is waiting to start.'));
+ };
+}
 function tune(force=false){
- const slot=slotAt();if(!slot)return;
- const f=files[slot.index];updateTitle(slot);
- if(force||slot.index!==activeIndex){
-  activeIndex=slot.index;video.pause();video.src=f.url;video.load();
-  video.onloadedmetadata=()=>{
-   if(activeIndex!==slot.index)return;
-   if(Number.isFinite(video.duration))try{video.currentTime=Math.min(slot.offset,Math.max(0,video.duration-.8))}catch{}
-   video.muted=muted;video.play().catch(()=>showStatus('Playback is waiting to start.'));
-  };
- }else if(Number.isFinite(video.duration)&&Math.abs(video.currentTime-slot.offset)>5){
-  try{video.currentTime=Math.min(slot.offset,Math.max(0,video.duration-.8))}catch{}
- }
+ if(activeIndex>=0&&!force)return;
+ const slot=slotAt();if(slot)playFile(slot.index,slot.offset);
+}
+function playNext(){
+ if(!files.length)return;
+ playFile((activeIndex+1)%files.length,0);
 }
 video.addEventListener('playing',()=>{status.hidden=true;reveal(firstFade)});
-video.addEventListener('ended',()=>{activeIndex=-1;tune(true)});
+video.addEventListener('ended',playNext);
 video.addEventListener('error',()=>{
  if(!files.length||activeIndex<0)return;
- bad.add(files[activeIndex].url);showStatus('Skipping an unavailable file…');activeIndex=-1;
- clearTimeout(skipTimer);skipTimer=setTimeout(()=>tune(true),700);
+ bad.add(files[activeIndex].url);showStatus('Skipping an unavailable file…');
+ clearTimeout(skipTimer);skipTimer=setTimeout(playNext,700);
 });
 $('guide-toggle').addEventListener('click',()=>{
  guideOpen=!guideOpen;guideBox.hidden=!guideOpen;$('guide-toggle').setAttribute('aria-expanded',String(guideOpen));
@@ -157,7 +167,7 @@ async function load(){
    .sort((a,b)=>a.group-b.group||a.disc-b.disc||a.track-b.track||a.name.localeCompare(b.name));
   if(!files.length)throw Error('No numbered episode files found');
   renderGuide();tune(true);
-  setInterval(()=>{tune();if(guideOpen)renderGuide()},15000);
+  setInterval(()=>{if(guideOpen)renderGuide()},30000);
  }catch(error){showStatus('Could not load Beavis & Butt-Head files.');console.error(error)}
 }
 load();

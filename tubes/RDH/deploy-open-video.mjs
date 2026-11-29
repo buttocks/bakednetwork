@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 
-const source='https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@6aa9aa2bb9c99d0a70100cb1554eb7db6274cc1e/tubes/RDH/rdh-custom-only-v1.8.2.js';
+const source='https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@0c34a6f6667f8310f6e279a52c1a39be43b8adf9/tubes/RDH/rdh-custom-only-v1.8.2.js';
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const page=await browser.newPage({viewport:{width:1440,height:1000}});
 const state=()=>page.evaluate(()=>({
@@ -80,9 +80,11 @@ try{
  console.log('RDH_OPEN_VIDEO_BEFORE '+JSON.stringify({...before,jsBytes:String(before.js||'').length}));
  assert.ok(auth(before),'RDH admin session not confirmed');
  assert.equal(typeof before.js,'string');
- assert.equal(before.js,'','Refusing to overwrite inline channel JavaScript');
- assert.ok(/rdh-custom-only-v1\.8\.js(?:$|[?#])/.test(before.externaljs),
+ // Preserve the existing inline Open-video shim and all channel settings.
+ assert.equal(before.externaljs,'https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@cc229cd2e0ede537051e3d71ea4d3b2d3c61f7cf/tubes/RDH/rdh-custom-only-v1.8.js',
   'Unexpected current external script; refusing to replace');
+ assert.ok(before.js.includes('__rdhOpenVideoPatch'),
+  'Expected inline Open-video compatibility shim missing; preserving existing channel JS');
  const response=await page.request.get(source,{timeout:25000});
  assert.ok(response.ok(),'Candidate external script is unavailable');
  const code=await response.text();

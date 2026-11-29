@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 
-const source='https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@0c34a6f6667f8310f6e279a52c1a39be43b8adf9/tubes/RDH/rdh-custom-only-v1.8.2.js';
+const source=`https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@${process.env.GITHUB_SHA}/tubes/RDH/rdh-custom-only-v1.8.3.js`;
+const previous='https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@0c34a6f6667f8310f6e279a52c1a39be43b8adf9/tubes/RDH/rdh-custom-only-v1.8.2.js';
+assert.match(process.env.GITHUB_SHA||'',/^[0-9a-f]{40}$/,'GITHUB_SHA is required to pin the deployed script');
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const page=await browser.newPage({viewport:{width:1440,height:1000}});
 const state=()=>page.evaluate(()=>({
@@ -19,6 +21,7 @@ const state=()=>page.evaluate(()=>({
  motd:window.CHANNEL?.motd,
  rows:document.querySelectorAll('#queue .queue_entry').length,
  openButtons:document.querySelectorAll('#queue .rdh-open-video-pill').length,
+ openAnchors:document.querySelectorAll('#queue a.rdh-open-video-pill[href]').length,
  orderedRows:[...document.querySelectorAll('#queue .queue_entry.rdh-featured')].filter(row=>{
   const line=row.querySelector('.rdh-url-line'),notify=row.querySelector('.qbtn-notify');
   return line&&notify&&(line.compareDocumentPosition(notify)&Node.DOCUMENT_POSITION_FOLLOWING)!==0;
@@ -81,7 +84,7 @@ try{
  assert.ok(auth(before),'RDH admin session not confirmed');
  assert.equal(typeof before.js,'string');
  // Preserve the existing inline Open-video shim and all channel settings.
- assert.equal(before.externaljs,'https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@cc229cd2e0ede537051e3d71ea4d3b2d3c61f7cf/tubes/RDH/rdh-custom-only-v1.8.js',
+ assert.equal(before.externaljs,previous,
   'Unexpected current external script; refusing to replace');
  assert.ok(before.js.includes('__rdhOpenVideoPatch'),
   'Expected inline Open-video compatibility shim missing; preserving existing channel JS');
@@ -94,17 +97,25 @@ try{
   'Candidate script does not contain the expected RDH player and button');
  await setExternal(before.externaljs,source,before);
  await page.waitForFunction(()=>document.querySelector('#queue .rdh-open-video-pill'),null,{timeout:20000});
+ await page.setViewportSize({width:390,height:844});
+ await page.waitForTimeout(200);
  const after=await state();
  assert.ok(auth(after));
  assert.ok(after.externaljs===source||/^\/js\/channel-loaders\/[a-f0-9]{64}\.js$/.test(after.externaljs));
  assert.equal(after.js,before.js);
  for(const k of ['css','motd','externalcss'])assert.equal(after[k],before[k]);
  assert.ok(after.openButtons>0,'Open video button was not added to tagged queue rows');
+ assert.ok(after.openAnchors>0,'Open video is not a direct link');
+ const mobileLink=await page.locator('#queue a.rdh-open-video-pill[href]').first().evaluate(el=>({href:el.href,target:el.target,height:el.getBoundingClientRect().height}));
+ assert.ok(/^https?:$/.test(new URL(mobileLink.href).protocol),'Open video link has an invalid URL');
+ assert.equal(mobileLink.target,'_blank');
+ assert.ok(mobileLink.height>=44,'Open video tap target is smaller than 44px at mobile width');
  assert.ok(after.orderedRows>0,'Copy/Open controls were not placed before Notify in the native action row');
  console.log('RDH_OPEN_VIDEO_RESULT '+JSON.stringify({
   status:'deployed-and-verified',
   rank:after.rank,
   openButtons:after.openButtons,
+  mobileTapTarget:mobileLink.height,
   channelJsUnchanged:true,
   externalCssPreserved:true,
   cssPreserved:true,

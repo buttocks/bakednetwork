@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>MXC — Baked TV</title>
+<style>
+:root{font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#dffaff;background:#02090c}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+header{position:absolute;z-index:3;top:8px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;transition:opacity .5s,visibility .5s}
+.controls{display:flex;gap:6px;pointer-events:auto}
+button,select{font:700 12px system-ui;color:#dffaff;background:#061f25ed;border:1px solid #15b6c8;border-radius:5px;padding:7px 10px;cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible{background:#0b3d49}
+#status{position:absolute;z-index:2;inset:0;display:grid;place-content:center;text-align:center;gap:10px;padding:20px;background:linear-gradient(130deg,#031015,#06323b 55%,#07131e);color:#e6fcff}
+#status[hidden]{display:none}
+#status strong{font:900 clamp(28px,6vw,56px)/1 Impact,"Arial Black",system-ui;letter-spacing:.06em;color:#23d7e7;text-shadow:0 3px 16px #000}
+#status small{max-width:680px;line-height:1.5;color:#b2e5eb}
+#now{position:absolute;z-index:2;bottom:0;left:0;right:0;padding:20px 18px 14px;background:linear-gradient(transparent,#02090ce8 65%);pointer-events:none;transition:opacity .5s,visibility .5s}
+#now small{font:800 10px system-ui;letter-spacing:.15em;color:#58e5f1}
+#now h1{margin:5px 0 2px;font-size:clamp(15px,2.4vw,28px);font-weight:900;text-shadow:0 2px 4px #000}
+#now p{margin:0;font-size:12px;color:#b8e4e9}
+#guide{position:absolute;z-index:4;left:10px;top:50px;width:min(420px,calc(100vw - 20px));max-height:72vh;overflow:auto;background:#06171bf5;border:1px solid #15b6c8;border-radius:7px;box-shadow:0 12px 28px #000c}
+#guide[hidden]{display:none}#guide h2{position:sticky;top:0;margin:0;background:#082b32;padding:12px;border-bottom:1px solid #117986;font-size:14px}
+#guide ol{list-style:none;padding:0;margin:0}#guide li{padding:10px 12px;border-bottom:1px solid #16444a;cursor:pointer;font-size:12px}
+#guide li:hover,#guide li.live{background:#0e424b}#guide li.live{color:#6cf2ff}
+#guide li small{display:block;color:#91c4cb;margin-top:3px}
+#guide footer{padding:10px;font-size:10px;color:#9cc8ce}
+#menu-reveal{position:absolute;z-index:5;top:8px;left:10px;display:none;opacity:.75}
+body.overlay-idle header,body.overlay-idle #now{opacity:0;visibility:hidden;pointer-events:none}
+body.overlay-idle #menu-reveal{display:block}
+body.overlay-idle #menu-reveal:hover,body.overlay-idle #menu-reveal:focus-visible{opacity:1}
+@media(max-width:550px){button,select{padding:6px 8px;font-size:11px}#now{padding:12px}#now h1{font-size:16px}}
+@media(prefers-reduced-motion:reduce){header,#now{transition:none!important}}
+</style>
+</head>
+<body>
+<video id="video" playsinline autoplay muted preload="auto" controls></video>
+<section id="status" role="status"><strong>MXC</strong><small id="status-text">Loading the episode guide…</small></section>
+<header><div class="controls"><button id="guide-toggle" type="button">☰ Episodes</button><select id="season" aria-label="Season"><option>Loading seasons…</option></select></div><div class="controls"><button id="audio" type="button">🔇 Unmute</button><button id="next" type="button">⏭ Next episode</button></div></header>
+<aside id="guide" hidden aria-label="MXC episode guide"><h2 id="guide-title">MXC Episode Guide</h2><ol id="guide-list"></ol><footer>Direct episode files from Internet Archive. Episodes play in season and episode order.</footer></aside>
+<section id="now" aria-live="polite"><small>BAKED TV · MXC</small><h1 id="program-name">Tuning…</h1><p id="program-details">Episode stream</p></section>
+<button id="menu-reveal" type="button">☰ MXC TV</button>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),video=$('video'),status=$('status'),statusText=$('status-text');
+const seasonSelect=$('season'),guide=$('guide'),list=$('guide-list');
+const IDs=[1,2,3,4,5].map(n=>'MostExtremeEliminationChallengeMXCSeason'+n);
+let seasons=new Map(),activeSeason=1,index=0,muted=true,fadeTimer;
+const showStatus=t=>{statusText.textContent=t;status.hidden=false};
+function updateNow(){const eps=seasons.get(activeSeason)||[],p=eps[index];if(!p)return;$('program-name').textContent=p.title;$('program-details').textContent='Season '+activeSeason+' · Episode '+p.number+' · Internet Archive';for(const li of list.children)li.classList.toggle('live',Number(li.dataset.index)===index);}
+function play(i,auto=true){const eps=seasons.get(activeSeason)||[];if(!eps.length)return;index=(i+eps.length)%eps.length;const p=eps[index];updateNow();video.src=p.url;video.load();if(auto)video.play().catch(()=>showStatus('Press Play to start '+p.title));status.hidden=true;}
+function setSeason(n){activeSeason=Number(n);index=0;fillGuide();play(0);}
+function fillGuide(){const eps=seasons.get(activeSeason)||[];list.replaceChildren();$('guide-title').textContent='MXC · Season '+activeSeason+' Episodes';eps.forEach((p,i)=>{const li=document.createElement('li');li.dataset.index=i;li.textContent=p.title;li.addEventListener('click',()=>{play(i);guide.hidden=true;reveal()});list.append(li)});updateNow();}
+function reveal(){document.body.classList.remove('overlay-idle');clearTimeout(fadeTimer);if(guide.hidden&&!video.paused)fadeTimer=setTimeout(()=>document.body.classList.add('overlay-idle'),4200);}
+document.addEventListener('pointermove',reveal,{passive:true});document.addEventListener('keydown',reveal);
+$('menu-reveal').addEventListener('click',()=>{reveal();$('guide-toggle').focus()});
+$('guide-toggle').addEventListener('click',()=>{guide.hidden=!guide.hidden;reveal()});
+$('next').addEventListener('click',()=>play(index+1));
+seasonSelect.addEventListener('change',()=>setSeason(seasonSelect.value));
+$('audio').addEventListener('click',()=>{muted=!muted;video.muted=muted;$('audio').textContent=muted?'🔇 Unmute':'🔊 Mute'});
+video.addEventListener('ended',()=>play(index+1));
+video.addEventListener('error',()=>{const p=(seasons.get(activeSeason)||[])[index];if(!p)return;showStatus('That Archive file is unavailable. Skipping to the next episode…');setTimeout(()=>play(index+1),900)});
+async function load(){try{showStatus('Loading MXC episodes from Internet Archive…');for(const n of [1,2,3,4,5]){const id=IDs[n-1],res=await fetch('https://archive.org/metadata/'+id);if(!res.ok)continue;const data=await res.json();const eps=data.files.filter(f=>f.source==='original'&&/\.mp4$/i.test(f.name)&&/MXC\s+\d{3}/i.test(f.name)).map(f=>({number:f.name.match(/MXC\s+(\d{3})/i)[1],title:f.name.replace(/\s*\([^)]*\)\.mp4$/i,''),url:'https://archive.org/download/'+id+'/'+encodeURIComponent(f.name),duration:Number(f.length)||0})).sort((a,b)=>a.number.localeCompare(b.number));if(eps.length)seasons.set(n,eps);}
+if(!seasons.size)throw Error('No playable episodes returned');
+seasonSelect.replaceChildren();for(const n of seasons.keys()){const o=document.createElement('option');o.value=n;o.textContent='Season '+n;seasonSelect.append(o)}
+seasonSelect.value='1';activeSeason=seasons.has(1)?1:seasons.keys().next().value;seasonSelect.value=String(activeSeason);fillGuide();play(0);
+}catch(e){showStatus('Could not load the MXC episode guide. Use Retune to try again.');console.error(e)}}
+load();
+})();
+</script>
+</body>
+</html>

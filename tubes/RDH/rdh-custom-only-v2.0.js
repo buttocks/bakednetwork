@@ -459,7 +459,7 @@ style.textContent=
 "#queue .rdh-video-url-pill,#queue .rdh-open-video-pill{display:inline-flex!important;align-items:center;justify-content:center;padding:2px 7px;margin:0;max-width:100%;border:1px solid #397f90;border-radius:5px;background:#102c35;color:#b6f7ff;font-size:11px;line-height:16px;cursor:pointer;pointer-events:auto!important;vertical-align:middle;position:relative;z-index:2;text-decoration:none!important}"+
 "#queue .rdh-video-url-pill:hover,#queue .rdh-video-url-pill:focus-visible,#queue .rdh-open-video-pill:hover,#queue .rdh-open-video-pill:focus-visible{border-color:#7df3ff;color:white;background:#194653}"+
 "#queue .rdh-attribution-group{display:inline-flex!important;align-items:center;justify-content:flex-start;gap:0;flex-wrap:wrap;flex:0 1 auto;max-width:100%;text-align:left}"+
-"#queue .native-queue-details{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;flex-wrap:wrap!important;max-width:100%!important}"+
+
 "#queue .rdh-url-line{display:none;align-items:center;gap:4px;margin:0 4px 0 0;vertical-align:middle;text-align:left;white-space:normal;flex:0 1 auto;max-width:100%}"+
 "#queue .queue_entry.rdh-featured:hover .rdh-url-line,#queue .queue_entry.rdh-featured:focus-within .rdh-url-line{display:inline-flex}"+
 "#queue .rdh-url-line.rdh-url-fallback{margin-left:0;clear:both}"+

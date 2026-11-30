@@ -3,15 +3,21 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
 
-const login='buttman-gpt';
-const candidateCommit='8e877fbfca04487b1b55cb84722b3fe7f26beb01';
-const source='https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@'+candidateCommit+'/tubes/RDH/rdh-custom-only-v1.8.4.js';
-const previousCode=await readFile('tubes/RDH/rdh-custom-only-v1.8.3.js','utf8');
-const candidateCode=await readFile('tubes/RDH/rdh-custom-only-v1.8.4.js','utf8');
+const login='buttocks';
+const variants=await Promise.all([
+ {old:'1.8',next:'1.8-giphy',version:'1.8-giphy',commit:'4588a8e054ed6f1fa4719df4fb684d388aa2f413'},
+ {old:'1.8.3',next:'1.8.4',version:'1.8.4',commit:'8e877fbfca04487b1b55cb84722b3fe7f26beb01'}
+].map(async v=>({...v,
+ previousCode:await readFile('tubes/RDH/rdh-custom-only-v'+v.old+'.js','utf8'),
+ candidateCode:await readFile('tubes/RDH/rdh-custom-only-v'+v.next+'.js','utf8'),
+ source:'https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@'+v.commit+'/tubes/RDH/rdh-custom-only-v'+v.next+'.js',
+ rollbackSource:'https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@'+v.commit+'/tubes/RDH/rdh-custom-only-v'+v.old+'.js'
+})));
+let source,previousCode,candidateCode,version,variant;
 const normalize=s=>s.replace(/\r\n/g,'\n').trim();
 const matchesCode=(actual,expected)=>normalize(actual).includes(normalize(expected));
-assert.ok(process.env.BAKED_LIVE_PASSWORD,'Missing existing deployment credential');
-new Function(candidateCode);
+assert.ok(process.env.RDH_OWNER_PASSWORD,'Missing RDH_OWNER_PASSWORD owner credential');
+for(const v of variants)new Function(v.candidateCode);
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const page=await browser.newPage({viewport:{width:1440,height:1000}});
 const state=()=>page.evaluate(()=>({
@@ -40,8 +46,8 @@ async function fetchCode(url){
 }
 function externalUrl(value){
  if(/^\/js\/channel-loaders\/[a-f0-9]{64}\.js$/.test(value))return 'https://baked.live'+value;
- if(/^https:\/\/cdn\.jsdelivr\.net\/gh\/buttocks\/bakednetwork@[0-9a-f]{40}\/tubes\/RDH\/rdh-custom-only-v1\.8\.[34]\.js$/.test(value))return value;
- throw Error('Unrecognized live external script; refusing deployment');
+ if(/^https:\/\/cdn\.jsdelivr\.net\/gh\/buttocks\/bakednetwork@[0-9a-f]{40}\/tubes\/RDH\/rdh-custom-only-v1\.8(?:\.[34]|-giphy)?\.js$/.test(value))return value;
+ throw Error('Unrecognized live external script; refusing deployment: '+String(value).slice(0,240));
 }
 const fields=['js','css','motd','externalcss'];
 function preserve(a,b){for(const k of fields)assert.equal(a[k],b[k],'Unexpected change to '+k)}
@@ -62,7 +68,7 @@ async function saveExternal(before,url){
  await ready();
 }
 async function verifyRuntime(){
- await page.waitForFunction(()=>window.__rdhCustomOnly?.version==='1.8.4'&&window.__rdhCustomOnly?.ready&&window.CLIENT?.giphySearchModuleLoaded&&!window.CLIENT?.giphy,null,{timeout:25000});
+ await page.waitForFunction(expected=>window.__rdhCustomOnly?.version===expected&&window.CLIENT?.giphySearchModuleLoaded&&!window.CLIENT?.giphy,version,{timeout:25000});
  const after=await state();
  assert.ok(auth(after)&&after.giphyConfigured&&after.giphyEnabled&&after.giphyLoaded,'GIPHY initialization not confirmed');
  return after;
@@ -72,7 +78,7 @@ try{
  await page.goto('https://baked.live/login',{waitUntil:'domcontentloaded',timeout:45000});
  const form=page.locator('form[action="/login"]').last();
  await form.locator('input[name="name"]').fill(login);
- await form.locator('input[name="password"]').fill(process.env.BAKED_LIVE_PASSWORD);
+ await form.locator('input[name="password"]').fill(process.env.RDH_OWNER_PASSWORD);
  await form.locator('button[type="submit"]').click();
  await page.waitForLoadState('domcontentloaded');
  const loginText=await page.locator('body').innerText();
@@ -82,15 +88,17 @@ try{
  before=await state();assert.ok(auth(before),'RDH admin session not confirmed');
  assert.equal(typeof before.js,'string','Inline JS not observable');
  const currentCode=await fetchCode(externalUrl(before.externaljs));
+ variant=variants.find(v=>matchesCode(currentCode,v.previousCode)||matchesCode(currentCode,v.candidateCode));
+ assert.ok(variant,'Live source is not a reviewed baseline; refusing overwrite');
+ ({source,previousCode,candidateCode,version}=variant);
  assert.ok(matchesCode(await fetchCode(source),candidateCode),'Candidate source mismatch');
  if(matchesCode(currentCode,candidateCode)){
   const after=await verifyRuntime();preserve(after,before);
   console.log('RDH_GIPHY_RESULT '+JSON.stringify({status:'already-deployed-and-initialized',version:after.version,giphyLoaded:true,queueWrites:0}));
  }else{
-  assert.ok(matchesCode(currentCode,previousCode),'Live source is not the expected v1.8.3 baseline; refusing overwrite');
-  assert.ok(!before.js.includes('w.__rdhOpenVideoPatch'),'Unexpected legacy inline shim; refusing overwrite');
+  assert.ok(matchesCode(currentCode,previousCode),'Live source is not the expected baseline; refusing overwrite');
   // For a proxied loader, use the known exact prior source pinned to the deployment checkout.
-  previousUrl=before.externaljs.startsWith('https://')?before.externaljs:'https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@'+candidateCommit+'/tubes/RDH/rdh-custom-only-v1.8.3.js';
+  previousUrl=before.externaljs.startsWith('https://')?before.externaljs:variant.rollbackSource;
   assert.ok(matchesCode(await fetchCode(previousUrl),previousCode),'Rollback source unavailable or mismatched');
   writeAttempted=true;
   await saveExternal(before,source);

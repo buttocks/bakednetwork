@@ -6,6 +6,8 @@
 **|
 **@preserve
 */
+if(!this[CHANNEL.name]){this[CHANNEL.name]={}}
+if(!this[CHANNEL.name].branding){this[CHANNEL.name].branding=$(".navbar-brand").html("").css({"background-image":'url("https://www.abajournal.com/images/main_images/673px-MTV-Logo.svg_.png")',"background-size":"100%","min-width":"60px","background-repeat":"no-repeat","background-position":"center center"})}
 /*!
 **|   Xaekai's Sequenced Module Loader
 **|

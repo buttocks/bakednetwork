@@ -665,6 +665,22 @@
           "duration": 2698,
           "source": "Internet Archive",
           "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "WCW Backstage Assault (PS1) - Overpowered Hardcore Gauntlet Playthrough",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-backstage-assault-ps-1-overpowered-hardcore-gauntlet-playthrough/WCW%20Backstage%20Assault%20%28PS1%29%20-%20Overpowered%20Hardcore%20Gauntlet%20Playthrough.mp4",
+          "duration": 1354,
+          "source": "Internet Archive",
+          "source_channel": "WCW Backstage Assault (PS1) Overpowered Hardcore Gauntlet Playthrough"
+        },
+        {
+          "title": "WCW Monday Nitro Pre-Show - Denver, CO - 8 3 98",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Denver%2C%20CO%20-%208_3_98.mp4",
+          "duration": 2678,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
         }
       ]
     }

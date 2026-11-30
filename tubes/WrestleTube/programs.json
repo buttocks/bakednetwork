@@ -8,24 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "FULL MATCH: PAC vs Orange Cassidy | AEW Revolution 2020",
-          "episode": "All Elite Wrestling · official full match",
-          "url": "https://www.youtube.com/watch?v=7W63y_mCcg0",
-          "youtube_id": "7W63y_mCcg0",
-          "duration": 758,
-          "source": "YouTube",
-          "source_channel": "All Elite Wrestling"
-        },
-        {
-          "title": "FULL MATCH: Will Ospreay vs. Orange Cassidy – No Commentary | AEW x NJPW Forbidden Door 2022",
-          "episode": "All Elite Wrestling · official full match",
-          "url": "https://www.youtube.com/watch?v=Hz48Ce4QXNc",
-          "youtube_id": "Hz48Ce4QXNc",
-          "duration": 1010,
-          "source": "YouTube",
-          "source_channel": "All Elite Wrestling"
-        },
-        {
           "title": "FULL MATCH: Will Ospreay vs Bryan Danielson | AEW Dynasty 2024",
           "episode": "All Elite Wrestling · official full match",
           "url": "https://www.youtube.com/watch?v=6O86F7-_14o",
@@ -1071,6 +1053,22 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wwe.-30.-years.of.-summerslam.-2018.-disc-1.-dvdrip.x-264-burki/WWE.30.Years.of.Summerslam.2018.DVDRip.x264-BURKI/WWE.30.Years.of.Summerslam.2018.Disc2.DVDRip.x264-BURKI.mp4",
           "duration": 10183,
+          "source": "Internet Archive",
+          "source_channel": "WWE 30 Years of Summerslam Released During the Year of  2018.DVDRip"
+        },
+        {
+          "title": "WCW Backstage Assault (PS1) - Overpowered Hardcore Gauntlet Playthrough",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-backstage-assault-ps-1-overpowered-hardcore-gauntlet-playthrough/WCW%20Backstage%20Assault%20%28PS1%29%20-%20Overpowered%20Hardcore%20Gauntlet%20Playthrough.mp4",
+          "duration": 1354,
+          "source": "Internet Archive",
+          "source_channel": "WCW Backstage Assault (PS1) Overpowered Hardcore Gauntlet Playthrough"
+        },
+        {
+          "title": "WWE.30.Years.of.Summerslam.2018.DVDRip.x264-BURKI/WWE.30.Years.of.Summerslam.2018.Disc3.DVDRip.x264-BURKI",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wwe.-30.-years.of.-summerslam.-2018.-disc-1.-dvdrip.x-264-burki/WWE.30.Years.of.Summerslam.2018.DVDRip.x264-BURKI/WWE.30.Years.of.Summerslam.2018.Disc3.DVDRip.x264-BURKI.mp4",
+          "duration": 10331,
           "source": "Internet Archive",
           "source_channel": "WWE 30 Years of Summerslam Released During the Year of  2018.DVDRip"
         }

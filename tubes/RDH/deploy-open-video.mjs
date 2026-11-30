@@ -39,6 +39,9 @@ async function ready(){
  // Use the site's normal permission prompt if present in this test session.
  const allow=page.getByRole('button',{name:'Allow',exact:true});
  if(await allow.count()===1&&await allow.isVisible())await allow.click();
+ // Login identity can arrive before channel options and CSS/JS events.
+ await page.waitForFunction(()=>window.CHANNEL?.opts&&typeof window.CHANNEL?.js==='string'&&typeof window.CHANNEL?.css==='string',null,{timeout:20000});
+ await page.waitForTimeout(4000);
 }
 async function fetchCode(url){
  const res=await page.request.get(url,{timeout:25000});
@@ -67,13 +70,35 @@ async function saveExternal(before,url){
  await page.reload({waitUntil:'domcontentloaded',timeout:45000});
  await ready();
 }
+async function saveInline(expected,js){
+ await page.evaluate(({expected,js,login})=>{
+  const c=window.CHANNEL||{},o=c.opts||{},u=window.CLIENT||{};
+  if(!window.socket?.connected||!u.logged_in||u.name?.toLowerCase()!==login||c.name?.toLowerCase()!=='rdh'||
+     (o.externaljs||'')!==expected.externaljs||c.js!==expected.js||c.css!==expected.css||c.motd!==expected.motd||(o.externalcss||'')!==expected.externalcss)
+    throw Error('Concurrent settings change; no inline write');
+  window.__rdhGiphyDeployRejected=false;
+  window.socket.once('validationError',()=>{window.__rdhGiphyDeployRejected=true});
+  window.socket.emit('setChannelJS',{js});
+ },{expected,js,login});
+ await page.waitForTimeout(1200);
+ assert.ok(!await page.evaluate(()=>window.__rdhGiphyDeployRejected),'Server rejected inline JS');
+ await page.reload({waitUntil:'domcontentloaded',timeout:45000});
+ await ready();
+}
+function giphyBlock(code,modern){
+ const start=code.indexOf(modern?' // Optional shared GIPHY module;':' try{\n     const giphy = {');
+ const close=' }catch(e){console.error("[RDH] Giphy",e)}';
+ const end=code.indexOf(close,start);
+ assert.ok(start>=0&&end>start,'Expected GIPHY block not found');
+ return code.slice(start,end+close.length);
+}
 async function verifyRuntime(){
  await page.waitForFunction(expected=>window.__rdhCustomOnly?.version===expected&&window.CLIENT?.giphySearchModuleLoaded&&!window.CLIENT?.giphy,version,{timeout:25000});
  const after=await state();
  assert.ok(auth(after)&&after.giphyConfigured&&after.giphyEnabled&&after.giphyLoaded,'GIPHY initialization not confirmed');
  return after;
 }
-let before,writeAttempted=false,previousUrl;
+let before,writeAttempted=false,previousUrl,inlineAttempted=false,nextInline;
 try{
  await page.goto('https://baked.live/login',{waitUntil:'domcontentloaded',timeout:45000});
  const form=page.locator('form[action="/login"]').last();
@@ -87,6 +112,27 @@ try{
  await ready();
  before=await state();assert.ok(auth(before),'RDH admin session not confirmed');
  assert.equal(typeof before.js,'string','Inline JS not observable');
+ console.log('RDH_LIVE_BASELINE '+JSON.stringify({externaljs:before.externaljs,inlineBytes:before.js.length,version:before.version,legacyGiphy:before.legacyGiphy,giphyLoaded:before.giphyLoaded,rank:before.rank}));
+ if(!before.externaljs){
+  const oldBlock=giphyBlock(variants[0].previousCode,false);
+  const fixedBlock=giphyBlock(variants[0].candidateCode,true);
+  if(before.js.includes(fixedBlock)){
+   await page.waitForFunction(()=>window.CLIENT?.giphySearchModuleLoaded&&!window.CLIENT?.giphy,null,{timeout:25000});
+   console.log('RDH_GIPHY_RESULT '+JSON.stringify({status:'already-deployed-inline',queueWrites:0}));
+  }else{
+   assert.equal(before.js.split(oldBlock).length,2,'No unique exact legacy GIPHY block in inline JS; no write');
+   nextInline=before.js.replace(oldBlock,fixedBlock);
+   new Function(nextInline);
+   inlineAttempted=true;
+   await saveInline(before,nextInline);
+   await page.waitForFunction(()=>window.CLIENT?.giphySearchModuleLoaded&&!window.CLIENT?.giphy,null,{timeout:25000});
+   const after=await state();
+   assert.ok(auth(after)&&after.giphyConfigured&&after.giphyEnabled&&after.giphyLoaded,'Inline GIPHY not confirmed');
+   assert.equal(after.js,nextInline);
+   for(const k of ['css','motd','externalcss','externaljs'])assert.equal(after[k],before[k]);
+   console.log('RDH_GIPHY_RESULT '+JSON.stringify({status:'deployed-inline-and-initialized',queueWrites:0}));
+  }
+ }else{
  const currentCode=await fetchCode(externalUrl(before.externaljs));
  variant=variants.find(v=>matchesCode(currentCode,v.previousCode)||matchesCode(currentCode,v.candidateCode));
  assert.ok(variant,'Live source is not a reviewed baseline; refusing overwrite');
@@ -107,8 +153,21 @@ try{
   if(before.openButtons>0)assert.ok(after.openButtons>0,'Open-video controls missing');
   console.log('RDH_GIPHY_RESULT '+JSON.stringify({status:'deployed-and-initialized',version:after.version,giphyLoaded:true,inlineJsPreserved:true,cssPreserved:true,motdPreserved:true,queueWrites:0}));
  }
+ }
 }catch(e){
  console.error('RDH_GIPHY_ERROR '+e.message);
+ if(inlineAttempted&&before&&nextInline){
+  try{
+   const now=await state();assert.ok(auth(now));
+   for(const k of ['css','motd','externalcss','externaljs'])assert.equal(now[k],before[k]);
+   if(now.js===nextInline){
+    await saveInline(now,before.js);
+    assert.equal((await state()).js,before.js);
+    console.log('RDH_GIPHY_ROLLBACK inline confirmed');
+   }else if(now.js===before.js)console.log('RDH_GIPHY_ROLLBACK original inline still active');
+   else console.error('RDH_GIPHY_ROLLBACK refused: unexpected inline changes');
+  }catch(err){console.error('RDH_GIPHY_ROLLBACK unconfirmed: '+err.message)}
+ }
  if(writeAttempted&&before&&previousUrl){
   try{
    const now=await state();assert.ok(auth(now));preserve(now,before);

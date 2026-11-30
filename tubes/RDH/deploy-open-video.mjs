@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
 
-const login='buttocks';
+const login='buttman-gpt';
 const candidateCommit='8e877fbfca04487b1b55cb84722b3fe7f26beb01';
 const source='https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@'+candidateCommit+'/tubes/RDH/rdh-custom-only-v1.8.4.js';
 const previousCode=await readFile('tubes/RDH/rdh-custom-only-v1.8.3.js','utf8');
@@ -29,7 +29,7 @@ const state=()=>page.evaluate(()=>({
 }));
 const auth=s=>s.connected&&s.loggedIn&&Number(s.rank)>=3&&s.channel?.toLowerCase()==='rdh'&&s.user?.toLowerCase()===login;
 async function ready(){
- await page.waitForFunction(()=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CHANNEL?.name?.toLowerCase()==='rdh'&&Number(window.CLIENT?.rank)>=3,null,{timeout:45000});
+ try{await page.waitForFunction(()=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CHANNEL?.name?.toLowerCase()==='rdh'&&Number(window.CLIENT?.rank)>=3,null,{timeout:45000});}catch(e){const s=await state();console.error('RDH_AUTH_STATE '+JSON.stringify({channel:s.channel,user:s.user,rank:s.rank,connected:s.connected,loggedIn:s.loggedIn}));throw e;}
  // Use the site's normal permission prompt if present in this test session.
  const allow=page.getByRole('button',{name:'Allow',exact:true});
  if(await allow.count()===1&&await allow.isVisible())await allow.click();
@@ -75,6 +75,8 @@ try{
  await form.locator('input[name="password"]').fill(process.env.BAKED_LIVE_PASSWORD);
  await form.locator('button[type="submit"]').click();
  await page.waitForLoadState('domcontentloaded');
+ const loginText=await page.locator('body').innerText();
+ if(/Login Failed|Invalid username\/password/i.test(loginText))throw Error('Baked.live deployment-account login failed');
  await page.goto('https://baked.live/tv/rdh',{waitUntil:'domcontentloaded',timeout:45000});
  await ready();
  before=await state();assert.ok(auth(before),'RDH admin session not confirmed');

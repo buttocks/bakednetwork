@@ -57,12 +57,15 @@ try{
  const backup=await backupCurrentSkin({page,request,initial:{rank:before.rank}});
  if(backup.status!=='skin-backed-up')throw Error('Complete private pre-change backup failed');
  assert.ok(Buffer.byteLength(target)<20000,'Channel JS limit would be exceeded');
- await page.evaluate(({channel,target})=>{
-  const c=window.CHANNEL;
-  if(c?.name?.toLowerCase()!==channel||!window.socket?.connected||window.CLIENT?.rank<3)
-   throw Error('Admin channel state changed before save');
-  window.socket.emit('setChannelJS',{js:target});
- },{channel,target});
+ await page.locator('#showchansettings').click();
+ await page.locator('#cs-edit-dd-toggle').click();
+ await page.locator('#cs-jseditor').click();
+ const editor=page.locator('#cs-jstext');
+ await editor.waitFor({state:'visible',timeout:10000});
+ assert.equal(await editor.inputValue(),before.js,'JS editor does not match the backed-up script');
+ await editor.fill(target);
+ assert.equal(await editor.inputValue(),target,'JS editor did not accept the cleaned script');
+ await page.locator('#cs-jssubmit').click();
  changed=true;
  await page.waitForTimeout(1200);
  await page.reload({waitUntil:'domcontentloaded',timeout:45000});
@@ -105,11 +108,16 @@ try{
 }catch(error){
  if(changed){
   try{
-   await page.evaluate(({channel,expected,next,css})=>{
-    const c=window.CHANNEL;
-    if(c?.name?.toLowerCase()!==channel||c.js!==expected)throw Error('Changed channel script; safe rollback blocked');
-    window.socket.emit('setChannelJS',{js:next});
-   },{channel,expected:target,next:before.js,css:before.css});
+   await page.locator('#showchansettings').click();
+   await page.locator('#cs-edit-dd-toggle').click();
+   await page.locator('#cs-jseditor').click();
+   const editor=page.locator('#cs-jstext');
+   await editor.waitFor({state:'visible',timeout:10000});
+   const current=await editor.inputValue();
+   if(current!==target)throw Error('Changed channel script differs from expected; safe rollback blocked');
+   await editor.fill(before.js);
+   await page.locator('#cs-jssubmit').click();
+   console.error('JS_ROLLBACK_SUBMITTED');
   }catch(rollback){console.error('JS_ROLLBACK_FAILED '+rollback.message)}
  }
  throw error;

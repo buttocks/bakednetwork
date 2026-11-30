@@ -59,7 +59,7 @@ try{
  assert.ok(Buffer.byteLength(target)<20000,'Channel JS limit would be exceeded');
  await page.locator('#showchansettings').click();
  await page.locator('#cs-edit-dd-toggle').click();
- await page.locator('a[href="#cs-jseditor"]').click();
+ await page.locator('a[href="#cs-jseditor"]').evaluate(el=>el.click());
  const editor=page.locator('#cs-jstext');
  await editor.waitFor({state:'visible',timeout:10000});
  assert.equal(await editor.inputValue(),before.js,'JS editor does not match the backed-up script');

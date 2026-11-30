@@ -41,34 +41,57 @@ modules:
 ({
     embedCode: '.pic',
     errorCode: 'ssc:red ',
-    giphyKey: 'dc6zaTOxFJmzC',
+    apiKey: 'dc6zaTOxFJmzC',
     setupListener: function(){
-        socket.on("chatMsg", this.handleChatMsg.bind(this)); 
+        socket.on("chatMsg", this.handleChatMsg.bind(this));
     },
     handleChatMsg: function(data){
-        if (CLIENT.name === data.username && data.msg.trim().indexOf('$giphy') > -1){
-            var search = data.msg.trim().split('$giphy').pop();
-            this.giphySearch(search);
+        if (!data || CLIENT.name !== data.username){ return; }
+
+        var message = String(data.msg || '').trim();
+        var command = message.match(/^\$giphy(?:\s+([\s\S]*))?$/i);
+        if (!command){ return; }
+
+        var query = (command[1] || '').trim();
+        if (!query){
+            socket.emit("chatMsg", { msg: this.errorCode + " Usage: $giphy search terms", meta: {} });
+            return;
         }
+
+        if (query.length > 50){
+            socket.emit("chatMsg", { msg: this.errorCode + " Search terms must be 50 characters or fewer.", meta: {} });
+            return;
+        }
+
+        this.giphySearch(query);
     },
     giphySearch: function(query){
-        $.getJSON(`https://api.giphy.com/v1/gifs/search?api_key=${this.giphyKey}&q=${encodeURIComponent(query)}`)
+        $.getJSON("https://api.giphy.com/v1/gifs/search", {
+            api_key: this.apiKey,
+            q: query,
+            limit: 25,
+            rating: "r"
+        })
             .done((data)=>{
-                if(data.data.length > 0){ 
-                    var index = Math.floor(Math.random()*data.data.length); 
-                    var image = data.data[index].images.original.url; 
-                    //console.log(image); 
-                    socket.emit("chatMsg", { msg: image + this.embedCode, meta: {} });
-                    }
-                else {
-                    //console.log("No gif found for " + search); 
-                    socket.emit("chatMsg", { msg: this.errorCode + " No gif found for " + search }); 
-                    }     
+                var results = data && Array.isArray(data.data) ? data.data : [];
+                if(!results.length){
+                    socket.emit("chatMsg", { msg: this.errorCode + " No GIF found for " + query, meta: {} });
+                    return;
+                }
+
+                var result = results[Math.floor(Math.random() * results.length)];
+                var image = result && result.images && result.images.original && result.images.original.url;
+                if(!image){
+                    socket.emit("chatMsg", { msg: this.errorCode + " No usable GIF found for " + query, meta: {} });
+                    return;
+                }
+
+                socket.emit("chatMsg", { msg: image + this.embedCode, meta: {} });
             })
-            .error(function(data) { 
-                console.error("Giphy error: " + data);
-            })
-            ;
+            .fail((xhr, status, error)=>{
+                console.error("[Beavis & Butt-Head Giphy]", status, error, xhr && xhr.responseText);
+                socket.emit("chatMsg", { msg: this.errorCode + " Giphy search failed. Try again later.", meta: {} });
+            });
     },
     start: function(){
         if(CLIENT.giphy){ return }else{ CLIENT.giphy = this }

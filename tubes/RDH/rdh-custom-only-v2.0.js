@@ -459,7 +459,7 @@ style.textContent=
 "#queue .rdh-video-url-pill,#queue .rdh-open-video-pill{display:inline-flex!important;align-items:center;justify-content:center;padding:2px 7px;margin:0;max-width:100%;border:1px solid #397f90;border-radius:5px;background:#102c35;color:#b6f7ff;font-size:11px;line-height:16px;cursor:pointer;pointer-events:auto!important;vertical-align:middle;position:relative;z-index:2;text-decoration:none!important}"+
 "#queue .rdh-video-url-pill:hover,#queue .rdh-video-url-pill:focus-visible,#queue .rdh-open-video-pill:hover,#queue .rdh-open-video-pill:focus-visible{border-color:#7df3ff;color:white;background:#194653}"+
 "#queue .rdh-attribution-group{display:inline-flex!important;align-items:center;justify-content:flex-start;gap:0;flex-wrap:wrap;flex:0 1 auto;max-width:100%;text-align:left}"+
-"#queue .rdh-action-row{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px!important;max-width:100%!important}"+
+"#queue .native-queue-details{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;flex-wrap:wrap!important;max-width:100%!important}"+
 "#queue .rdh-url-line{display:none;align-items:center;gap:4px;margin:0 4px 0 0;vertical-align:middle;text-align:left;white-space:normal;flex:0 1 auto;max-width:100%}"+
 "#queue .queue_entry.rdh-featured:hover .rdh-url-line,#queue .queue_entry.rdh-featured:focus-within .rdh-url-line{display:inline-flex}"+
 "#queue .rdh-url-line.rdh-url-fallback{margin-left:0;clear:both}"+
@@ -490,13 +490,11 @@ function ensure(row){
  });
  const open=d.createElement("a");open.className="rdh-open-video-pill";open.href=url;open.target="_blank";open.rel="noopener noreferrer";open.textContent="Open";open.title="Open source video in a new tab";open.setAttribute("aria-label","Open source video in a new tab");open.addEventListener("click",e=>e.stopPropagation());
  line.append(btn,open);
- // Put the custom source actions in the native action row, before Notify.
- // This keeps them with the hover controls and lets the row wrap as one unit.
- const notify=row.querySelector(".qbtn-notify");
- const nativeRow=notify?.closest(".btn-group")||notify?.parentElement;
- if(nativeRow){
-  nativeRow.classList.add("rdh-action-row");
-  nativeRow.insertBefore(line,notify);
+ // Keep source links beside the uploader, separate from native playback controls.
+ const details=row.querySelector(".native-queue-details");
+ const uploader=details?.querySelector(".rdh-attribution-group,.native-queue-uploader")||details;
+ if(details){
+  if(uploader===details)details.append(line);else uploader.after(line);
  }else{
   // Older playlist markup has no native action row; keep a safe attribution fallback.
   const attribution=[...row.querySelectorAll("span,div,small,p")].filter(el=>!el.closest(".btn-group,.rdh-url-line")&&/^\s*Added by\s*:/i.test(el.textContent)&&el.textContent.trim().length<130&&el.getClientRects().length).sort((a,b)=>a.textContent.length-b.textContent.length).find(el=>!el.querySelector(".qe_title"));

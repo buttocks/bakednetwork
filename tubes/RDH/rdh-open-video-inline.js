@@ -5,7 +5,7 @@ w.__rdhOpenVideoPatch={version:"1.1"};
 const style=d.createElement("style");
 style.id="rdh-open-video-inline-style";
 style.textContent=
-"#queue .rdh-open-video-pill{display:inline-flex!important;align-items:center;justify-content:center;padding:2px 8px;margin:0;border:1px solid #397f90;border-radius:5px;background:#102c35;color:#b6f7ff;font-size:11px;line-height:16px;cursor:pointer;pointer-events:auto!important;vertical-align:middle;position:relative;z-index:3;text-decoration:none!important}"+
+"#queue .rdh-open-video-pill{display:inline-flex!important;align-items:center;justify-content:center;padding:2px 8px;margin:0;border:1px solid #397f90;border-radius:5px;background:#102c35;color:#b6f7ff;font-size:11px;line-height:16px;cursor:pointer;pointer-events:auto!important;vertical-align:middle;position:relative;z-index:20;text-decoration:none!important;-webkit-tap-highlight-color:transparent}"+
 "#queue .rdh-open-video-pill:hover,#queue .rdh-open-video-pill:focus-visible{border-color:#7df3ff;color:white;background:#194653}"+
 "#queue .rdh-action-row{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px!important;max-width:100%!important}"+
 "#queue .rdh-url-line{margin-left:0!important;gap:4px!important;align-items:center!important;max-width:100%!important}"+
@@ -18,7 +18,7 @@ function attach(row){
  const raw=line.dataset.url||copy?.title||"";
  let url;try{url=new URL(raw,w.location.href)}catch{return}
  if(!/^https?:$/.test(url.protocol)||url.username||url.password)return;
- const notify=row.querySelector(".qbtn-notify");
+ const notify=row.querySelector(".qbtn-mark,.qbtn-notify");
  const nativeRow=notify?.closest(".btn-group")||notify?.parentElement;
  if(nativeRow){
   nativeRow.classList.add("rdh-action-row");
@@ -30,10 +30,10 @@ function attach(row){
  }
  line.style.setProperty("gap","4px","important");
  if(line.querySelector(".rdh-open-video-pill"))return;
- const button=d.createElement("button");button.type="button";button.className="rdh-open-video-pill";
+ const button=d.createElement("a");button.className="rdh-open-video-pill";button.href=url.href;button.target="_blank";button.rel="noopener noreferrer";
  button.textContent="Open video";button.title="Open source video in a new tab";
  button.setAttribute("aria-label","Open source video in a new tab");
- button.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();let target;try{target=new URL(line.dataset.url||copy?.title||url.href,w.location.href)}catch{return};if(/^https?:$/.test(target.protocol)&&!target.username&&!target.password)w.open(target.href,"_blank","noopener,noreferrer")});
+ button.addEventListener("click",event=>event.stopPropagation());
  line.append(button);
 }
 function scan(){d.querySelectorAll("#queue .queue_entry.rdh-featured").forEach(attach)}

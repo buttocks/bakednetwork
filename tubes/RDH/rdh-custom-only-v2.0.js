@@ -474,11 +474,27 @@ function urlFor(row){
  if(!raw||raw==="#")return null;
  try{const url=new URL(raw);return /^(https?):$/.test(url.protocol)&&!url.username&&!url.password?url.href:null}catch(e){return null}
 }
+function placeSourceLinks(row,line){
+ // Keep source links in the uploader details, separate from native actions.
+ const details=row.querySelector(".native-queue-details");
+ const uploader=details?.querySelector(".rdh-attribution-group,.native-queue-uploader")||details;
+ if(details){if(uploader===details)details.append(line);else uploader.after(line);return}
+ // Older playlist markup has no details row; use the attribution fallback.
+ const attribution=[...row.querySelectorAll("span,div,small,p")].filter(el=>!el.closest(".btn-group,.rdh-url-line")&&/^\s*Added by\s*:/i.test(el.textContent)&&el.textContent.trim().length<130&&el.getClientRects().length).sort((a,b)=>a.textContent.length-b.textContent.length).find(el=>!el.querySelector(".qe_title"));
+ if(!attribution){line.classList.add("rdh-url-fallback");row.append(line);return}
+ let group=attribution.querySelector(":scope > .rdh-attribution-group");
+ if(!group){
+  group=d.createElement("span");group.className="rdh-attribution-group";
+  const nodes=[...attribution.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()||n.nodeType===1&&!n.matches(".btn-group,.rdh-url-line")&&!n.querySelector("button,a.btn,.btn-group"));
+  if(nodes.length){attribution.insertBefore(group,nodes[0]);for(const n of nodes)group.append(n)}else attribution.prepend(group);
+ }
+ group.append(line);
+}
 function ensure(row){
  if(!row?.matches("#queue .queue_entry.rdh-featured"))return null;
  const url=urlFor(row);if(!url)return null;
  let line=row.querySelector(".rdh-url-line");
- if(line&&line.dataset.url===url)return line;
+ if(line&&line.dataset.url===url){placeSourceLinks(row,line);return line}
  if(line)line.remove();
  line=d.createElement("span");line.className="rdh-url-line";line.dataset.url=url;line.style.setProperty("margin-left","0","important");
  const btn=d.createElement("button");btn.type="button";btn.className="rdh-video-url-pill";btn.textContent="Copy video URL";btn.title=url;
@@ -490,24 +506,7 @@ function ensure(row){
  });
  const open=d.createElement("a");open.className="rdh-open-video-pill";open.href=url;open.target="_blank";open.rel="noopener noreferrer";open.textContent="Open";open.title="Open source video in a new tab";open.setAttribute("aria-label","Open source video in a new tab");open.addEventListener("click",e=>e.stopPropagation());
  line.append(btn,open);
- // Keep source links beside the uploader, separate from native playback controls.
- const details=row.querySelector(".native-queue-details");
- const uploader=details?.querySelector(".rdh-attribution-group,.native-queue-uploader")||details;
- if(details){
-  if(uploader===details)details.append(line);else uploader.after(line);
- }else{
-  // Older playlist markup has no native action row; keep a safe attribution fallback.
-  const attribution=[...row.querySelectorAll("span,div,small,p")].filter(el=>!el.closest(".btn-group,.rdh-url-line")&&/^\s*Added by\s*:/i.test(el.textContent)&&el.textContent.trim().length<130&&el.getClientRects().length).sort((a,b)=>a.textContent.length-b.textContent.length).find(el=>!el.querySelector(".qe_title"));
-  if(attribution){
-   let group=attribution.querySelector(":scope > .rdh-attribution-group");
-   if(!group){
-    group=d.createElement("span");group.className="rdh-attribution-group";
-    const nodes=[...attribution.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()||n.nodeType===1&&!n.matches(".btn-group,.rdh-url-line")&&!n.querySelector("button,a.btn,.btn-group"));
-    if(nodes.length){attribution.insertBefore(group,nodes[0]);for(const n of nodes)group.append(n)}else attribution.prepend(group);
-   }
-   group.append(line);
-  }else{line.classList.add("rdh-url-fallback");row.append(line)}
- }
+ placeSourceLinks(row,line);
  return line;
 }
 function targetRow(node){return node?.closest?.("#queue .queue_entry")||null}

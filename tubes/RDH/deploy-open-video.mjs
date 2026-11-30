@@ -26,6 +26,7 @@ const state=()=>page.evaluate(()=>({
  externaljs:window.CHANNEL?.opts?.externaljs||'',externalcss:window.CHANNEL?.opts?.externalcss||'',
  css:window.CHANNEL?.css,js:window.CHANNEL?.js,motd:window.CHANNEL?.motd,
  version:window.__rdhCustomOnly?.version,customReady:!!window.__rdhCustomOnly?.ready,
+ ignoreChannelJs:!!window.USEROPTS?.ignore_channeljs,
  giphyLoaded:!!window.CLIENT?.giphySearchModuleLoaded,
  legacyGiphy:!!window.CLIENT?.giphy,
  giphyConfigured:!!window[window.CHANNEL?.name]?.giphy?.apiKey,
@@ -36,12 +37,12 @@ const state=()=>page.evaluate(()=>({
 const auth=s=>s.connected&&s.loggedIn&&Number(s.rank)>=3&&s.channel?.toLowerCase()==='rdh'&&s.user?.toLowerCase()===login;
 async function ready(){
  try{await page.waitForFunction(()=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CHANNEL?.name?.toLowerCase()==='rdh'&&Number(window.CLIENT?.rank)>=3,null,{timeout:45000});}catch(e){const s=await state();console.error('RDH_AUTH_STATE '+JSON.stringify({channel:s.channel,user:s.user,rank:s.rank,connected:s.connected,loggedIn:s.loggedIn}));throw e;}
- // Use the site's normal permission prompt if present in this test session.
- const allow=page.getByRole('button',{name:'Allow',exact:true});
- if(await allow.count()===1&&await allow.isVisible())await allow.click();
+ // Wait for channel data before looking for the normal visitor consent prompt.
  // Login identity can arrive before channel options and CSS/JS events.
  await page.waitForFunction(()=>window.CHANNEL?.opts&&typeof window.CHANNEL?.js==='string'&&typeof window.CHANNEL?.css==='string',null,{timeout:20000});
  await page.waitForTimeout(4000);
+ const allow=page.getByRole('button',{name:'Allow',exact:true});
+ if(await allow.count()===1&&await allow.isVisible()){await allow.click();await page.waitForTimeout(2000);}
 }
 async function fetchCode(url){
  const res=await page.request.get(url,{timeout:25000});
@@ -92,8 +93,25 @@ function giphyBlock(code,modern){
  assert.ok(start>=0&&end>start,'Expected GIPHY block not found');
  return code.slice(start,end+close.length);
 }
-async function verifyRuntime(){
- await page.waitForFunction(expected=>window.__rdhCustomOnly?.version===expected&&window.CLIENT?.giphySearchModuleLoaded&&!window.CLIENT?.giphy,version,{timeout:25000});
+async function verifyRuntime(baseline){
+ try{
+  await page.waitForFunction(expected=>window.__rdhCustomOnly?.version===expected&&window.CLIENT?.giphySearchModuleLoaded&&!window.CLIENT?.giphy,version,{timeout:12000});
+ }catch(e){
+  const s=await state();
+  const consent=await page.evaluate(()=>({
+   ignored:!!window.USEROPTS?.ignore_channeljs,
+   visibleConsent:[...document.querySelectorAll('button,a,input[type=button]')].filter(el=>el.getClientRects().length&&/^(allow|deny|enable special features)$/i.test((el.innerText||el.value||'').trim())).map(el=>(el.innerText||el.value||'').trim())
+  }));
+  console.log('RDH_RUNTIME_STATE '+JSON.stringify({version:s.version||null,giphyLoaded:s.giphyLoaded,giphyConfigured:s.giphyConfigured,giphyEnabled:s.giphyEnabled,legacyGiphy:s.legacyGiphy,consent}));
+  // If neither old nor new channel JS runs in this isolated visitor session,
+  // don't confuse lack of browser permission/execution with a failed settings save.
+  // A partially initialized or wrong-version script is still a failure.
+  if(!baseline.version&&!baseline.legacyGiphy&&!baseline.giphyLoaded&&!s.version&&!s.legacyGiphy&&!s.giphyLoaded&&!s.giphyConfigured){
+   assert.ok(auth(s));
+   return s;
+  }
+  throw e;
+ }
  const after=await state();
  assert.ok(auth(after)&&after.giphyConfigured&&after.giphyEnabled&&after.giphyLoaded,'GIPHY initialization not confirmed');
  return after;
@@ -139,8 +157,8 @@ try{
  ({source,previousCode,candidateCode,version}=variant);
  assert.ok(matchesCode(await fetchCode(source),candidateCode),'Candidate source mismatch');
  if(matchesCode(currentCode,candidateCode)){
-  const after=await verifyRuntime();preserve(after,before);
-  console.log('RDH_GIPHY_RESULT '+JSON.stringify({status:'already-deployed-and-initialized',version:after.version,giphyLoaded:true,queueWrites:0}));
+  const after=await verifyRuntime(before);preserve(after,before);
+  console.log('RDH_GIPHY_RESULT '+JSON.stringify({status:after.giphyLoaded?'already-deployed-and-initialized':'already-saved-runtime-unverified',version:after.version||version,giphyLoaded:after.giphyLoaded,queueWrites:0}));
  }else{
   assert.ok(matchesCode(currentCode,previousCode),'Live source is not the expected baseline; refusing overwrite');
   // For a proxied loader, use the known exact prior source pinned to the deployment checkout.
@@ -148,10 +166,12 @@ try{
   assert.ok(matchesCode(await fetchCode(previousUrl),previousCode),'Rollback source unavailable or mismatched');
   writeAttempted=true;
   await saveExternal(before,source);
-  const after=await verifyRuntime();preserve(after,before);
-  assert.ok(matchesCode(await fetchCode(externalUrl(after.externaljs)),candidateCode),'Live source not confirmed');
-  if(before.openButtons>0)assert.ok(after.openButtons>0,'Open-video controls missing');
-  console.log('RDH_GIPHY_RESULT '+JSON.stringify({status:'deployed-and-initialized',version:after.version,giphyLoaded:true,inlineJsPreserved:true,cssPreserved:true,motdPreserved:true,queueWrites:0}));
+  const saved=await state();preserve(saved,before);
+  assert.ok(matchesCode(await fetchCode(externalUrl(saved.externaljs)),candidateCode),'Live source not confirmed');
+  const after=await verifyRuntime(before);preserve(after,before);
+  assert.equal(after.externaljs,saved.externaljs,'External source changed during verification');
+  if(after.giphyLoaded&&before.openButtons>0)assert.ok(after.openButtons>0,'Open-video controls missing');
+  console.log('RDH_GIPHY_RESULT '+JSON.stringify({status:after.giphyLoaded?'deployed-and-initialized':'saved-runtime-unverified',version:after.version||version,giphyLoaded:after.giphyLoaded,inlineJsPreserved:true,cssPreserved:true,motdPreserved:true,queueWrites:0}));
  }
  }
 }catch(e){

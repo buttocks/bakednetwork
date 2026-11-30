@@ -89,8 +89,12 @@ modules:
                 socket.emit("chatMsg", { msg: image + this.embedCode, meta: {} });
             })
             .fail((xhr, status, error)=>{
-                console.error("[Beavis & Butt-Head Giphy]", status, error, xhr && xhr.responseText);
-                socket.emit("chatMsg", { msg: this.errorCode + " Giphy search failed. Try again later.", meta: {} });
+                var httpStatus = Number(xhr && xhr.status) || 0;
+                var apiMessage = xhr && xhr.responseJSON && xhr.responseJSON.meta && xhr.responseJSON.meta.msg;
+                var reason = httpStatus ? "HTTP " + httpStatus : "network/CORS error";
+                if(apiMessage){ reason += " (" + apiMessage + ")"; }
+                console.error("[Beavis & Butt-Head Giphy]", reason, status, error);
+                socket.emit("chatMsg", { msg: this.errorCode + " Giphy search failed: " + reason + ".", meta: {} });
             });
     },
     start: function(){

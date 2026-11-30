@@ -41,7 +41,7 @@ modules:
 ({
     embedCode: '.pic',
     errorCode: 'ssc:red ',
-    apiKey: 'dc6zaTOxFJmzC',
+    apiKey: '5ewwIYsSLXGPZjsponJ7C9KioJWRoVaC',
     setupListener: function(){
         socket.on("chatMsg", this.handleChatMsg.bind(this));
     },

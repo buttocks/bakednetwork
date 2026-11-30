@@ -4,10 +4,14 @@
  * In a channel's internal JavaScript, configure:
  *   window[CHANNEL.name].giphy = { enabled: true, apiKey: "YOUR_GIPHY_API_KEY" };
  *
- * Add this entry to the existing sequenced module loader:
- *   giphy:{active:1,rank:-1,url:"https://buttocks.github.io/bakednetwork/tubes/shared/modules/GiphySearch.js",done:true}
+ * Load independently of the sequenced core-module loader (one call only):
+ *   if (window[CHANNEL.name].giphy.enabled) {
+ *       $.getScript("https://buttocks.github.io/bakednetwork/tubes/shared/modules/GiphySearch.js");
+ *   }
  *
- * Disable for a channel with active:0 or enabled:false.
+ * Disable for a channel with enabled:false or omit the loader.
+ * See README.md and GiphySearch.chatfilters.json for required .pic embedding,
+ * optional ssc:red coloring, special-features permission and integration tests.
  * Chat command: $giphy search terms
  */
 (function (w) {

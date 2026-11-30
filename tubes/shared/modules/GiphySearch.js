@@ -63,7 +63,14 @@
     w.socket.on("chatMsg", function (data) {
         if (!data || w.CLIENT.name !== data.username) { return; }
 
+        // Chat color and other formatting add HTML around chat commands.
+        // Parse in an inert template; never insert received HTML into the page.
         var message = String(data.msg || "").trim();
+        if (message.charAt(0) === "<") {
+            var template = w.document.createElement("template");
+            template.innerHTML = message;
+            message = template.content.textContent.trim();
+        }
         var command = message.match(/^\$giphy(?:\s+([\s\S]*))?$/i);
         if (!command) { return; }
 

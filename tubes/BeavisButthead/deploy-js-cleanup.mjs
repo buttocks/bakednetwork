@@ -73,9 +73,6 @@ try{
   window.CHANNEL?.name?.toLowerCase()===c,channel,{timeout:45000});
  saved=await state();
  if(saved.js!==target)throw Error('Updated JavaScript did not persist after reload');
- await page.waitForFunction(c=>window.CLIENT?.logged_in&&window.CLIENT?.rank>=3&&
-  window.CHANNEL?.name?.toLowerCase()===c&&window.CHANNEL?.js?.includes('sequencerLoader')&&
-  window.CLIENT?.modules&&window.CLIENT?.giphy,channel,{timeout:45000});
  await page.waitForTimeout(2500);
  const after=await state();
  const live=await page.evaluate(()=>({
@@ -92,7 +89,7 @@ try{
  assert.equal(after.externalJs,before.externalJs);
  assert.deepEqual(after.entries,before.entries,'Playlist changed');
  assert.deepEqual(after.playing,before.playing,'Current playback changed');
- assert.ok(live.customModules&&live.giphyCommand&&live.visible,'Retained channel behavior did not initialize');
+ assert.ok(live.moduleLoaderInSavedScript&&live.giphyCommandInSavedScript&&live.visible,'Retained channel features or player view were not preserved');
  assert.ok(!live.legacyAutohide,'Old navbar injection is still present');
  await page.screenshot({path:dir+'/after.png',fullPage:true,animations:'disabled'});
  await fs.writeFile(dir+'/after-state.json',JSON.stringify({

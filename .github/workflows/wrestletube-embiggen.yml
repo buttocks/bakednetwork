@@ -1,0 +1,35 @@
+name: Fix WrestleTube duplicate Embiggen
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/wrestletube-embiggen.yml','tubes/WrestleTube/fix-duplicate-embiggen.mjs']
+permissions:
+  contents: read
+concurrency:
+  group: baked-skin-review
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BAKED_LIVE_PASSWORD: ${{ secrets.BAKED_LIVE_PASSWORD }}
+      RDH_OWNER_PASSWORD: ${{ secrets.RDH_OWNER_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check tubes/WrestleTube/fix-duplicate-embiggen.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Verify published asset
+        run: |
+          for i in {1..40}; do
+            curl -fsS --max-time 15 https://buttocks.github.io/bakednetwork/tubes/WrestleTube/wrestling-live.js -o /tmp/asset && cmp -s /tmp/asset tubes/WrestleTube/wrestling-live.js && exit 0
+            sleep 10
+          done
+          exit 1
+      - run: node tubes/WrestleTube/fix-duplicate-embiggen.mjs

@@ -41,7 +41,10 @@ const state=()=>page.evaluate(()=>({
  connected:!!window.socket?.connected,loggedIn:!!window.CLIENT?.logged_in,
  externaljs:window.CHANNEL?.opts?.externaljs||'',externalcss:window.CHANNEL?.opts?.externalcss||'',
  js:window.CHANNEL?.js,css:window.CHANNEL?.css,motd:window.CHANNEL?.motd,
- version:window.__rdhCustomOnly?.version||null
+ version:window.__rdhCustomOnly?.version||null,
+ loaded:!!window.CLIENT?.giphySearchModuleLoaded,
+ ignored:!!window.USEROPTS?.ignore_channeljs,
+ configured:!!window[window.CHANNEL?.name]?.giphy?.apiKey
 }));
 const auth=s=>s.connected&&s.loggedIn&&Number(s.rank)>=3&&s.channel?.toLowerCase()==='rdh'&&s.user?.toLowerCase()==='buttocks';
 const stable=(a,b)=>a.css===b.css&&a.motd===b.motd&&a.externalcss===b.externalcss;
@@ -90,6 +93,7 @@ try{
  await page.waitForLoadState('domcontentloaded');
  await page.goto('https://baked.live/tv/rdh',{waitUntil:'domcontentloaded',timeout:45000});await ready();
  initial=current=await state();
+ console.log('RDH baseline '+JSON.stringify({external:!!initial.externaljs,version:initial.version,loaded:initial.loaded,ignored:initial.ignored,configured:initial.configured}));
  stage='GIPHY API preflight';
  const result=await page.evaluate(async k=>{
   try{
@@ -122,11 +126,24 @@ try{
   check(matches(await code(externalUrl(current.externaljs)),variant.next),'External save not verified');
  }
  stage='runtime verification';
- await page.waitForFunction(k=>window.CLIENT?.giphySearchModuleLoaded&&window[window.CHANNEL?.name]?.giphy?.apiKey===k,key,{timeout:35000});
+ let runtimeVerified=false;
+ try{
+  await page.waitForFunction(k=>window.CLIENT?.giphySearchModuleLoaded&&window[window.CHANNEL?.name]?.giphy?.apiKey===k,key,{timeout:35000});
+  runtimeVerified=true;
+ }catch{
+  const observation=await state();
+  console.log('RDH runtime '+JSON.stringify({version:observation.version,loaded:observation.loaded,ignored:observation.ignored,configured:observation.configured}));
+  // Only defer runtime verification if neither the original nor updated channel
+  // scripts executed in this isolated visitor browser. A partial startup is a failure.
+  check(!initial.version&&!initial.loaded&&!initial.configured&&!observation.version&&!observation.loaded&&!observation.configured,'Channel runtime mismatch');
+ }
  const final=await state();
  check(auth(final)&&stable(final,initial)&&final.js===newInline,'Final settings not verified');
- if(variant)check(final.version===variant.version,'Wrong RDH runtime version');
- console.log('RDH GIPHY key rotated; API and live configuration verified. No chat or playlist writes.');
+ if(variant){
+  check(matches(await code(externalUrl(final.externaljs)),variant.next),'Final external source mismatch');
+  if(runtimeVerified)check(final.version===variant.version,'Wrong RDH runtime version');
+ }
+ console.log(runtimeVerified?'RDH GIPHY key rotated; API and live configuration verified. No chat or playlist writes.':'RDH settings saved and API validated; visitor runtime unverified. Test from an enabled RDH browser.');
 }catch{
  console.error('RDH GIPHY rotation failed during '+stage+'.');
  try{

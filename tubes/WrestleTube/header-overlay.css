@@ -1,0 +1,7 @@
+/* WrestleTube header overlay: keep the header and player layout stable. */
+#motdwrap#motdwrap #motd .wt-info-bar.wt-sections-v5{position:relative!important;z-index:1020!important;overflow:visible!important;align-items:center!important}
+#motdwrap#motdwrap #motd .wt-info-bar.wt-sections-v5>details{position:static!important;flex:0 0 auto!important;order:0!important}
+#motdwrap#motdwrap #motd .wt-info-bar.wt-sections-v5>details[open]>.wt-info-panel,
+#motdwrap#motdwrap #motd .wt-info-bar.wt-sections-v5>details[open]>.wt-rules-panel{position:absolute!important;top:calc(100% + 5px)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;z-index:1021!important;width:min(620px,calc(100vw - 32px),calc(100% - 20px))!important;max-width:none!important;max-height:min(58vh,540px)!important;margin:0!important;overflow:auto!important;overscroll-behavior:contain;box-shadow:0 12px 32px #000b!important;background:#19171d!important}
+#motdwrap#motdwrap #motd .wt-info-bar.wt-sections-v5>details>summary::after{content:" ↗"!important}
+#motdwrap#motdwrap #motd .wt-info-bar.wt-sections-v5>details[open]>summary::after{content:" ×"!important}

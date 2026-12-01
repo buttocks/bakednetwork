@@ -1,0 +1,35 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {chromium} from 'playwright';
+const hash=s=>createHash('sha256').update(String(s??'').replace(/\r\n/g,'\n').trim()).digest('hex');
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const ctx=await browser.newContext({viewport:{width:1440,height:900}});
+const p=await ctx.newPage();
+const js=await fs.readFile('tubes/ScaryTube/scarytube-native-only-candidate.js','utf8');
+const css=await fs.readFile('tubes/ScaryTube/scarytube-native-only-candidate.css','utf8');
+const oldJS='https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@969cb185f134f7f5a059cf856a5e6b25245ea135/tubes/bridge/cleaned-loaders/scarytube.js';
+const oldCSS='https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@72a28c8b075659e26dcd91d26f379b3ee460ff1b/tubes/ScaryTube/skin.css';
+let intercepted=0;
+try{
+ await p.goto('https://baked.live/login',{waitUntil:'domcontentloaded',timeout:45000});
+ const f=p.locator('form[action="/login"]').last();await f.locator('input[name="name"]').fill('buttman-gpt');await f.locator('input[name="password"]').fill(process.env.BAKED_LIVE_PASSWORD);await f.locator('button[type="submit"]').click();
+ await p.route(url=>url.href===oldJS,async r=>{intercepted++;await r.fulfill({status:200,contentType:'application/javascript',body:js})});
+ await p.route(url=>url.href===oldCSS,r=>r.fulfill({status:200,contentType:'text/css',body:css}));
+ for(let attempt=1;attempt<=4;attempt++){
+  try{
+   await p.goto('https://baked.live/tv/ScaryTube',{waitUntil:'domcontentloaded',timeout:45000});
+   await p.waitForFunction(()=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()==='buttman-gpt'&&window.CLIENT?.rank>=3&&window.CHANNEL?.name?.toLowerCase()==='scarytube',null,{timeout:30000});
+   for(let i=0;i<30;i++){const a=p.getByRole('button',{name:'Allow',exact:true}).first();if(await a.isVisible().catch(()=>false))await a.click({timeout:3000}).catch(()=>{});if(await p.evaluate(()=>!!document.querySelector('#horror-banner')&&!!window.__scaryInlineRules&&!!document.querySelector('#horror-effects-toggle')))break;await p.waitForTimeout(750)}
+   await p.waitForFunction(()=>!!document.querySelector('#horror-banner')&&!!document.querySelector('#scary-inline-rules')&&!!document.querySelector('#horror-effects-toggle')&&!!window.__scaryVisualEffectsV2,null,{timeout:15000});
+   break;
+  }catch(e){if(attempt===4)throw e}
+ }
+ const s=await p.evaluate(()=>({js:window.CHANNEL.js,css:window.CHANNEL.css,externaljs:window.CHANNEL.opts?.externaljs||'',externalcss:window.CHANNEL.opts?.externalcss||'',legacy:!!window.CLIENT?.modules,banner:!!document.querySelector('#horror-banner'),rules:!!document.querySelector('#scary-inline-rules'),effects:!!document.querySelector('#horror-effects-toggle'),chat:!!document.querySelector('#messagebuffer'),queue:!!document.querySelector('#queue')}));
+ assert.equal(hash(s.js),'55d259d206459e446d3de2cd1dece139a235fd4e7ddd8676a5d241af8165f0d1');assert.equal(hash(s.css),'a7c6d43ad18bc9c20d8f26372a3ffd724948fa36f8291cfe05d3ebb9ca138bc5');
+ assert.equal(s.externaljs,oldJS);assert.equal(s.externalcss,oldCSS);
+ assert.ok(intercepted>0&&!s.legacy&&s.banner&&s.rules&&s.effects&&s.chat&&s.queue);
+ await p.locator('#horror-effects-toggle').click();assert.ok(await p.locator('#horror-effects-dropdown').isVisible());await p.keyboard.press('Escape');
+ await p.locator('#scary-inline-rules summary').click();assert.ok(await p.locator('#scary-inline-rules').evaluate(e=>e.open));await p.locator('#scary-inline-rules summary').click();
+ console.log('SCARY_NATIVE_CANDIDATE '+JSON.stringify({status:'verified',intercepted,banner:s.banner,rules:s.rules,effects:s.effects,legacy:s.legacy,jsHash:hash(js),cssHash:hash(css)}));
+}finally{await browser.close()}

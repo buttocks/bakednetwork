@@ -1,0 +1,32 @@
+name: Stage recovered WID variant originals
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/wid-stage-originals.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: screened-wid-public-originals
+          path: wid-reviewed-artifact
+          run-id: '46714513920'
+          github-token: ${{ github.token }}
+      - run: node tubes/WID/stage-variant-originals.mjs
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c wid-variant-originals-review
+          git add tubes/WID/secondary/WIDALT tubes/WID/secondary/WID2 tubes/WID/secondary/WID3
+          git commit -m 'Stage exact WID variant public originals and corrected external CSS candidates'
+          git push origin HEAD:refs/heads/wid-variant-originals-review

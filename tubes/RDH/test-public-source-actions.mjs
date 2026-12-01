@@ -32,7 +32,7 @@ try{
      await page.waitForFunction(()=>window.socket?.connected&&window.CHANNEL?.name?.toLowerCase()==='rdh'&&document.querySelector('#queue .queue_entry'),null,{timeout:35000});
      const allow=page.getByRole('button',{name:'Allow',exact:true});
      if(await allow.count()===1&&await allow.isVisible())await allow.click({timeout:5000});
-     await page.waitForFunction(()=>window.__rdhPlaylistMetaFix?.version==='1.1.3'&&document.querySelector('#queue .rdh-featured .rdh-url-line'),null,{timeout:25000});
+     await page.waitForFunction(()=>window.__rdhPlaylistMetaFix?.version==='1.1.4'&&document.querySelector('#queue .rdh-featured .rdh-url-line'),null,{timeout:25000});
      break;
     }catch(e){if(i===3)throw e}
    }
@@ -57,6 +57,7 @@ try{
    const center=r=>r.y+r.h/2;
    assert.ok(state.title&&state.publicRow&&Math.abs(center(state.title)-center(state.publicRow))<10,'Public actions not beside title');
    assert.ok(state.publicRow.x>=state.title.x+state.title.w-2,'Public actions overlap title');
+   assert.ok(state.publicRow.x-state.title.x-state.title.w<=12,'Public buttons too far from title');
    assert.ok(state.uploader&&center(state.uploader)>center(state.title),'Uploader not on second row');
    assert.ok(state.row.h<=80,'Featured row unexpectedly tall');
    if(state.clock)assert.ok(Math.abs(center(state.clock)-center(state.uploader))<10,'Countdown not on uploader row');

@@ -48,16 +48,29 @@ async function source(url){
 }
 async function save(slug,from,field,value){
  check(!denied.has(slug.toLowerCase())&&auth(from,slug),'Mutation denied');
- await page.evaluate(({from,slug,field,value})=>{
+ console.log('MIGRATION_WRITE '+slug+' '+field);
+ const eventResult=await page.evaluate(({from,slug,field,value})=>{
   const c=window.CHANNEL||{},u=window.CLIENT||{},o=c.opts||{};
   if(['rdh','grindhouse'].includes(slug.toLowerCase())||!window.socket?.connected||!u.logged_in||u.name?.toLowerCase()!=='buttman-gpt'||Number(u.rank)<3||c.name?.toLowerCase()!==slug.toLowerCase()||c.js!==from.js||c.css!==from.css||JSON.stringify(c.motd??null)!==from.motd||(o.externaljs||'')!==from.externaljs||(o.externalcss||'')!==from.externalcss)throw Error('Concurrent change or permission mismatch');
-  if(field==='js')window.socket.emit('setChannelJS',{js:value});
-  else if(field==='css')window.socket.emit('setChannelCSS',{css:value});
-  else window.socket.emit('setOptions',{[field]:value});
+  return new Promise(resolve=>{
+   const socket=window.socket;
+   const event=field.startsWith('external')?'channelOpts':'channelCSSJS';
+   const finish=status=>{clearTimeout(timer);socket.off(event,onAck);socket.off('validationError',onValidation);socket.off('errorMsg',onError);resolve(status)};
+   const onAck=data=>{if(data?.[field]===value)finish('acknowledged')};
+   const onValidation=()=>finish('validationError');
+   const onError=()=>finish('errorMsg');
+   const timer=setTimeout(()=>finish('ack-timeout'),12000);
+   socket.on(event,onAck);socket.on('validationError',onValidation);socket.on('errorMsg',onError);
+   if(field==='js')socket.emit('setChannelJS',{js:value});
+   else if(field==='css')socket.emit('setChannelCSS',{css:value});
+   else socket.emit('setOptions',{[field]:value});
+  });
  },{from,slug,field,value});
- await page.waitForTimeout(1800);
+ console.log('MIGRATION_ACK '+slug+' '+field+' '+eventResult);
  const actual=await reload(slug);
- check(same(actual,{...from,[field]:value}),'Persisted setting mismatch');
+ const expected={...from,[field]:value};
+ const differences=[...fields,'motd'].filter(k=>actual[k]!==expected[k]);
+ check(!differences.length,'Persisted setting mismatch for '+field+'; differing fields: '+differences.join(',')+'; event: '+eventResult);
  return actual
 }
 async function run(entry){
@@ -91,6 +104,7 @@ async function run(entry){
   check(same(final,{...before,...target}),'Final configuration mismatch');
   return {channel:slug,status:'settings-verified',runtime:'visual/feature checks still required'};
  }catch(error){
+  console.error('MIGRATION_FAILURE '+slug+' '+error.message);
   if(started){
    try{
     now=await reload(slug);

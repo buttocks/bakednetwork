@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tubes/ScaryTube/scarytube-live.css','.github/workflows/scary-photo-live.yml']
+    paths: ['tubes/ScaryTube/scarytube-live.css','tubes/ScaryTube/verify-photo-live.mjs','.github/workflows/scary-photo-live.yml']
 permissions:
   contents: read
 jobs:

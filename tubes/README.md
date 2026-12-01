@@ -31,6 +31,13 @@ This directory is the source of truth for **all Baked.live tube administration**
 - Do not commit passwords, private API secrets or sensitive channel backups. Public browser configuration must be explicitly suitable for public delivery.
 - Do not migrate another channel's live settings without confirming access, recording the current URLs and creating a private backup. Keep legacy paths compatible while they remain in use.
 
+## Header and MOTD dropdown standard (all managed classic tubes)
+
+- House Rules and other expandable header/MOTD menus must open as floating overlays, never expand the header, push the advertisement/player/chat/playlist downward, or resize the page layout. Keep each channel's existing button position, text, artwork, rules and color scheme.
+- Anchor panels beneath the trigger/header, above ordinary page content but below site modals. Use bounded, scrollable panels, viewport-safe widths on mobile, and opaque/readable panel backgrounds. Preserve native details/summary keyboard behavior and toggle-to-close; Escape/outside-click closing should be supported where the existing implementation permits it.
+- Apply to existing header/MOTD dropdowns during each channel's rollout or next skin update. Do not add rules to channels without them or replace channel-specific rules. No blanket unverified live changes.
+- Verify on desktop and mobile: header height, player/chat/playlist positions stay unchanged when menus open and close; panel is not clipped, fits viewport and remains interactive. WrestleTube's header-overlay.css and ScaryTube's floating House Rules are reference implementations; adapt selectors to each channel.
+
 ### RDH permanent entry points
 
 - JS: https://buttocks.github.io/bakednetwork/tubes/RDH/rdh-live.js

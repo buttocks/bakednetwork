@@ -20,7 +20,20 @@ try{
  await page.waitForFunction(src=>getComputedStyle(document.body).backgroundImage.includes(src),url,{timeout:15000});
  const s=await page.evaluate(()=>({css:window.CHANNEL?.opts?.externalcss,js:window.CHANNEL?.opts?.externaljs,inlineCSS:window.CHANNEL?.css,inlineJS:window.CHANNEL?.js,legacy:!!window.CLIENT?.modules,wrap:getComputedStyle(document.querySelector('#wrap')).backgroundColor,chat:getComputedStyle(document.querySelector('#messagebuffer')).backgroundColor,bodyImage:getComputedStyle(document.body).backgroundImage}));
  assert.equal(s.css,host+'scarytube-live.css');assert.equal(s.js,host+'scarytube-live.js');assert.equal(s.inlineCSS,'');assert.equal(s.inlineJS,'');assert.equal(s.legacy,false);assert.equal(s.wrap,'rgba(0, 0, 0, 0)');
- await page.locator('#scary-inline-rules summary').click();assert.ok(await page.locator('#scary-inline-rules').evaluate(e=>e.open));await page.locator('#scary-inline-rules summary').click();
+ const measure=()=>page.evaluate(()=>Object.fromEntries(['#horror-banner','#videowrap','#chatwrap','#queue'].map(q=>{const e=document.querySelector(q);if(!e)return [q,null];const r=e.getBoundingClientRect();return [q,[Math.round(r.top+scrollY),Math.round(r.height)]]})));
+ const verifyOverlay=async(width,height)=>{
+  await page.setViewportSize({width,height});await page.waitForTimeout(350);
+  const trigger=page.locator('#scary-inline-rules summary');const before=await measure();
+  await trigger.click();assert.ok(await page.locator('#scary-inline-rules').evaluate(e=>e.open));
+  const panel=await page.locator('#scary-inline-rules>ol').evaluate(e=>{const r=e.getBoundingClientRect();return {position:getComputedStyle(e).position,left:r.left,right:r.right,width:r.width,height:r.height,viewport:innerWidth}});
+  assert.equal(panel.position,'absolute');assert.ok(panel.width>0&&panel.height>0&&panel.left>=-1&&panel.right<=panel.viewport+1,'Rules overflow viewport');
+  assert.deepEqual(await measure(),before,'Opening rules changed the page layout');
+  await trigger.click();assert.equal(await page.locator('#scary-inline-rules').evaluate(e=>e.open),false);
+  assert.deepEqual(await measure(),before,'Closing rules changed the page layout');
+  console.log('SCARY_RULES_OVERLAY '+JSON.stringify({width,height,stable:true,panel}));
+ };
+ for(const [width,height] of [[1440,900],[900,900],[390,844]])await verifyOverlay(width,height);
+ await page.setViewportSize({width:1440,height:1000});
  await page.locator('#horror-effects-toggle').click();assert.ok(await page.locator('#horror-effects-dropdown').isVisible());await page.keyboard.press('Escape');
  await fs.mkdir('scary-photo-review',{recursive:true});await page.screenshot({path:'scary-photo-review/desktop.png',animations:'disabled'});
  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(500);await page.screenshot({path:'scary-photo-review/mobile.png',animations:'disabled'});

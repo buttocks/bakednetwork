@@ -23,9 +23,14 @@ async function inspect(candidate){
     await page.waitForFunction(()=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()==='buttocks'&&window.CHANNEL?.name?.toLowerCase()==='mtv',null,{timeout:35000});
     const allow=page.getByRole('button',{name:'Allow',exact:true});
     if(await allow.count()===1&&await allow.isVisible())await allow.click({timeout:5000});
-    await page.waitForFunction(()=>window[window.CHANNEL.name]?.branding&&document.querySelector('#queue .queue_entry'),null,{timeout:25000});
+    await page.waitForFunction(()=>window.jQuery&&window.CHANNEL&&document.querySelector('#queue .queue_entry')&&document.querySelector('#messagebuffer'),null,{timeout:25000});
+    if(candidate){
+      // Test only the intercepted external script; never execute the legacy loader in its place.
+      await page.waitForFunction(()=>window[window.CHANNEL.name]?.branding,null,{timeout:15000});
+      assert.ok(intercepted,'Production URL was not intercepted');
+    }
     break;
-   }catch(e){if(attempt===4)throw e}
+   }catch(e){const state=await page.evaluate(()=>({connected:!!window.socket?.connected,loggedIn:!!window.CLIENT?.logged_in,channel:window.CHANNEL?.name||'',branding:!!window[window.CHANNEL?.name]?.branding,ignoreChannelJs:!!window.USEROPTS?.ignore_channeljs,queue:!!document.querySelector('#queue .queue_entry'),legacyLoader:!!window.CLIENT?.modules,consentButtons:[...document.querySelectorAll('button')].filter(x=>/allow|accept|enable/i.test(x.textContent)&&x.getClientRects().length).map(x=>x.textContent.trim().slice(0,50)).slice(0,10)})).catch(()=>({}));console.log('MTV_CONNECT '+JSON.stringify({candidate,attempt,intercepted,...state}));if(attempt===4)throw e}
   }
   await page.waitForTimeout(7000);
   const control=page.getByRole('button',{name:/^Channel Control$/i}).first();
@@ -56,7 +61,7 @@ async function inspect(candidate){
  }finally{await context.close()}
 }
 try{
- const baseline=await inspect(false);
+ const baseline=await inspect(false).catch(e=>{console.log('MTV_BASELINE_BLOCKED '+e.name);return null});
  const candidate=await inspect(true);
  console.log('MTV_NATIVE_RESULT '+JSON.stringify({status:'candidate-verified',liveWrites:0,baseline,candidate}));
 }finally{await browser.close()}

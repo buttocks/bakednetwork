@@ -82,3 +82,7 @@ live channel settings or deploy it without a fresh private backup.
 ## Project navigation
 
 Android app documentation and release downloads are in [android/README.md](../android/README.md). Android application created by keatingfish. Tube and Android automation remain separate under `.github/workflows/`.
+
+## Temporary native Embiggen lifecycle workaround
+
+The verified classic workaround is maintained in `shared/modules/embiggen-lifecycle-fix.js` (v1.0.3). The permanent external JS files for RDH, MTV, Shoot, NJPWALT, NWA-TNA, Beavis and ScaryTube embed the exact shared source inside a marked removable block. This avoids an extra network request or consent prompt. All future native-only classic migrations should use the same block after verification. The workaround intercepts only the known inherited one-shot removal handler; if the upstream native handler changes, it stands aside. Verify three expanded opens (X, Escape, backdrop), normal Macros, and a single surviving button. Remove the temporary blocks after the upstream fix has been verified; do not reintroduce legacy modules. No modern viewer changes.

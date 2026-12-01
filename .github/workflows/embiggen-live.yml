@@ -1,0 +1,34 @@
+name: Verify deployed classic Embiggen fix
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/embiggen-live.yml','tubes/bridge/verify-embiggen-live.mjs']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BAKED_LIVE_PASSWORD: ${{ secrets.BAKED_LIVE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Wait for exact published JS assets
+        run: |
+          for attempt in $(seq 1 30); do
+            ok=1
+            for f in tubes/RDH/rdh-live.js tubes/MTV/mtv-live.js tubes/Shoot/shoot-live.js tubes/NJPW/secondary/NJPWALT/njpwalt-live.js tubes/NWA-TNA/nwa-tna-live.js tubes/BeavisButthead/beavisnbutthead-live.js tubes/ScaryTube/scarytube-live.js; do
+              curl -fsSL --max-time 20 "https://buttocks.github.io/bakednetwork/$f?verify=$GITHUB_SHA" -o /tmp/embiggen-live.js && cmp -s "$f" /tmp/embiggen-live.js || ok=0
+            done
+            if [ "$ok" = 1 ]; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - run: node tubes/bridge/verify-embiggen-live.mjs

@@ -19,18 +19,41 @@ try{
    assert.equal(hash(await fs.readFile(spec.dir+'/reviewed-public-originals/channel.css','utf8')),spec.cssHash);
    assert.equal(hash(css),spec.externalCssHash);
    new Function(js);assert.ok(!/sequencerLoader|CLIENT\.modules/.test(js));
-   // Isolated browser preview: match only the exact reviewed channel script,
-   // including a possible server-added wrapper around the inline content.
+   // Capture the actual server-transformed inline script in this isolated
+   // browser. Stored CHANNEL.js is verified separately against the backup.
    const original=await fs.readFile(spec.dir+'/reviewed-public-originals/channel.js','utf8');
    const norm=s=>String(s??'').replace(/\r\n/g,'\n').trim();
-   await ctx.addInitScript(({original,js})=>{
+   await page.goto('https://baked.live/login',{waitUntil:'domcontentloaded',timeout:45000});
+   const login=page.locator('form[action="/login"]').last();
+   await login.locator('input[name="name"]').fill('buttocks');
+   await login.locator('input[name="password"]').fill(process.env.RDH_OWNER_PASSWORD);
+   await login.locator('button[type="submit"]').click();
+   await page.goto('https://baked.live/tv/'+spec.slug,{waitUntil:'domcontentloaded',timeout:45000});
+   await page.waitForFunction(s=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()==='buttocks'&&window.CHANNEL?.name?.toLowerCase()===s.toLowerCase(),spec.slug,{timeout:30000});
+   await page.waitForTimeout(1500);await requireRegisteredChannel(page);
+   for(let i=0;i<40;i++){
+    const a=page.getByRole('button',{name:'Allow',exact:true}).first();
+    if(await a.isVisible().catch(()=>false))await a.click({timeout:3000}).catch(()=>{});
+    if(await page.evaluate(()=>[...document.scripts].some(e=>!e.src&&e.textContent.includes('sequencerLoader')&&e.textContent.includes('navbar-autohide'))))break;
+    await page.waitForTimeout(500);
+   }
+   const baseline=await page.evaluate(()=>({js:window.CHANNEL?.js,css:window.CHANNEL?.css,externaljs:window.CHANNEL?.opts?.externaljs||'',externalcss:window.CHANNEL?.opts?.externalcss||'',inline:[...document.scripts].filter(e=>!e.src&&e.textContent.includes('sequencerLoader')&&e.textContent.includes('navbar-autohide')).map(e=>e.textContent)}));
+   assert.equal(hash(baseline.js),spec.jsHash);assert.equal(hash(baseline.css),spec.cssHash);assert.equal(baseline.externaljs,'');assert.equal(baseline.externalcss,'');
+   assert.equal(baseline.inline.length,1,'Expected exactly one transformed channel script');
+   const transformed=norm(baseline.inline[0]);
+   const knownTransformed={WIDALT:'ec9e733014ec3b40e41967b66c7eb530361f51c97259b0c941867e84e20ab050',WID2:'6e1287fa69f3f8bb061da4bab96733ec54d151c0597110290c0771384f7b8eaf',WID3:'b6108c46fd44ef2315f27a0dcf78d0db029a3471f84225c5710f15b3af813e4c'};
+   assert.equal(hash(transformed),knownTransformed[spec.slug],'Transformed script changed since diagnosis');
+   console.log('WID_TRANSFORMED_BASELINE '+JSON.stringify({channel:spec.slug,hash:hash(transformed),length:transformed.length}));
+   const replacement=js+'\n;window.__widCandidateExecuted=true;';
+   // Use exact matching, not global loader suppression or a broad pattern.
+   await ctx.addInitScript(({original,transformed,replacement})=>{
     const norm=s=>String(s??'').replace(/\r\n/g,'\n').trim();
-    const expected=norm(original),replacement=js+'\n;window.__widCandidateExecuted=true;';
     const replace=s=>{
      if(typeof s!=='string')return s;
      const n=norm(s);
-     if(n.includes(expected)){window.__widInlineReplaced=(window.__widInlineReplaced||0)+1;return n.replace(expected,replacement)}
-     if(n.includes('sequencerLoader')&&n.includes('navbar-autohide'))window.__widWrapperSeen=(window.__widWrapperSeen||0)+1;
+     for(const expected of [transformed,original]){
+      if(n.includes(expected)){window.__widInlineReplaced=(window.__widInlineReplaced||0)+1;return n.replace(expected,replacement);}
+     }
      return s;
     };
     const oldEval=window.eval;window.eval=function(s){return oldEval.call(window,replace(s))};
@@ -47,19 +70,27 @@ try{
     for(const [proto,key] of [[Node.prototype,'appendChild'],[Node.prototype,'insertBefore'],[Node.prototype,'replaceChild'],[Element.prototype,'append'],[Element.prototype,'prepend']]){
      const fn=proto[key];if(typeof fn==='function')proto[key]=function(...args){prepare(args[0]);return fn.apply(this,args)};
     }
-   },{original:norm(original),js});
+   },{original:norm(original),transformed,replacement});
+   // Some channel scripts may be delivered as part of the initial HTML.
+   await ctx.route(url=>url.hostname==='baked.live'&&url.pathname.toLowerCase()==='/tv/'+spec.slug.toLowerCase(),async route=>{
+    if(route.request().resourceType()!=='document')return route.continue();
+    const response=await route.fetch({timeout:30000});
+    const body=await response.text();
+    for(const expected of [transformed,norm(original)]){
+     if(body.includes(expected)){jsIntercepted++;return route.fulfill({response,body:body.replace(expected,()=>replacement)});}
+    }
+    return route.fulfill({response});
+   });
    await ctx.route('**/channel-loaders/**',async route=>{
     const u=new URL(route.request().url());
     if(u.hostname!=='baked.live'||!/\.(js|css)$/.test(u.pathname))return route.continue();
     try{
      const response=await route.fetch({timeout:15000});const body=await response.text(),digest=hash(body),n=norm(body),expected=norm(original);
-     if(digest===spec.jsHash||n.includes(expected)){jsIntercepted++;return route.fulfill({response,contentType:'application/javascript',body:n.replace(expected,js+'\n;window.__widCandidateExecuted=true;')})}
+     if(digest===spec.jsHash||n.includes(expected)||n.includes(transformed)){jsIntercepted++;return route.fulfill({response,contentType:'application/javascript',body:n.replace(n.includes(transformed)?transformed:expected,()=>replacement)})}
      if(digest===spec.cssHash){cssIntercepted++;return route.fulfill({response,contentType:'text/css',body:css+'\nbody{--wid-candidate-css:1}'})}
      return route.fulfill({response});
     }catch{return route.continue()}
    });
-   await page.goto('https://baked.live/login',{waitUntil:'domcontentloaded',timeout:45000});
-   const f=page.locator('form[action="/login"]').last();await f.locator('input[name="name"]').fill('buttocks');await f.locator('input[name="password"]').fill(process.env.RDH_OWNER_PASSWORD);await f.locator('button[type="submit"]').click();
    for(let attempt=1;attempt<=3;attempt++){
     try{
      await page.goto('https://baked.live/tv/'+spec.slug,{waitUntil:'domcontentloaded',timeout:45000});

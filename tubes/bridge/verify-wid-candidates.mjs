@@ -19,6 +19,22 @@ try{
    assert.equal(hash(await fs.readFile(spec.dir+'/reviewed-public-originals/channel.css','utf8')),spec.cssHash);
    assert.equal(hash(css),spec.externalCssHash);
    new Function(js);assert.ok(!/sequencerLoader|CLIENT\.modules/.test(js));
+   // Match the exact previously reviewed source, regardless of delivery mechanism.
+   const original=await fs.readFile(spec.dir+'/reviewed-public-originals/channel.js','utf8');
+   const norm=s=>String(s??'').replace(/\r\n/g,'\n').trim();
+   await ctx.addInitScript(({original,js})=>{
+    const norm=s=>String(s??'').replace(/\r\n/g,'\n').trim();
+    const expected=norm(original);
+    const replacement=js+'\n;window.__widCandidateExecuted=true;';
+    const replace=s=>{if(typeof s==='string'&&norm(s)===expected){window.__widInlineReplaced=(window.__widInlineReplaced||0)+1;return replacement}return s};
+    const oldEval=window.eval;
+    window.eval=function(s){return oldEval.call(window,replace(s))};
+    const oldAppend=Node.prototype.appendChild;
+    const oldInsert=Node.prototype.insertBefore;
+    function prepare(node){if(node?.tagName==='SCRIPT'&&!node.src&&node.textContent){const before=node.textContent,after=replace(before);if(after!==before)node.textContent=after}}
+    Node.prototype.appendChild=function(n){prepare(n);return oldAppend.call(this,n)};
+    Node.prototype.insertBefore=function(n,r){prepare(n);return oldInsert.call(this,n,r)};
+   },{original:norm(original),js});
    await ctx.route('**/channel-loaders/**',async route=>{
     const u=new URL(route.request().url());
     if(u.hostname!=='baked.live'||!/\.(js|css)$/.test(u.pathname))return route.continue();
@@ -38,16 +54,16 @@ try{
      await page.waitForTimeout(1500);await requireRegisteredChannel(page);
      for(let i=0;i<40;i++){const a=page.getByRole('button',{name:'Allow',exact:true}).first();if(await a.isVisible().catch(()=>false))await a.click({timeout:3000}).catch(()=>{});if(await page.evaluate(()=>!!window.__widCandidateExecuted&&!!window[window.CHANNEL?.name]?.branding&&!!document.querySelector('#messagebuffer')))break;await page.waitForTimeout(750)}
      await page.waitForFunction(()=>!!window.__widCandidateExecuted&&!!window[window.CHANNEL?.name]?.branding,null,{timeout:15000});break;
-    }catch(e){if(attempt===3||String(e.message).startsWith('Unregistered channel'))throw e}
+    }catch(e){const diag=await page.evaluate(()=>({connected:!!window.socket?.connected,loggedIn:!!window.CLIENT?.logged_in,legacy:!!window.CLIENT?.modules,branding:!!window[window.CHANNEL?.name]?.branding,inlineReplaced:window.__widInlineReplaced||0,candidate:!!window.__widCandidateExecuted,ignoreChannelJs:!!window.USEROPTS?.ignore_channeljs,scriptCount:document.scripts.length})).catch(()=>({}));console.log('WID_CONNECT '+JSON.stringify({channel:spec.slug,attempt,...diag}));if(attempt===3||String(e.message).startsWith('Unregistered channel'))throw e}
    }
    // If CSS is injected inline rather than fetched through a loader, preview the corrected
    // stylesheet locally; the original and corrected versions differ only by absolute URLs.
    if(!cssIntercepted)await page.addStyleTag({content:css+'\nbody{--wid-candidate-css:1}'});
-   const state=await page.evaluate(()=>({js:window.CHANNEL?.js,css:window.CHANNEL?.css,externaljs:window.CHANNEL?.opts?.externaljs||'',externalcss:window.CHANNEL?.opts?.externalcss||'',legacy:!!window.CLIENT?.modules,branding:!!window[window.CHANNEL?.name]?.branding,giphy:!!window.CLIENT?.giphy,scroll:!!document.querySelector('#scroll-btn')&&typeof window.scrollQueue==='function',chat:!!document.querySelector('#messagebuffer'),queue:!!document.querySelector('#queue'),cssApplied:getComputedStyle(document.body).getPropertyValue('--wid-candidate-css').trim()==='1'}));
+   const state=await page.evaluate(()=>({js:window.CHANNEL?.js,css:window.CHANNEL?.css,externaljs:window.CHANNEL?.opts?.externaljs||'',externalcss:window.CHANNEL?.opts?.externalcss||'',inlineReplaced:window.__widInlineReplaced||0,legacy:!!window.CLIENT?.modules,branding:!!window[window.CHANNEL?.name]?.branding,giphy:!!window.CLIENT?.giphy,scroll:!!document.querySelector('#scroll-btn')&&typeof window.scrollQueue==='function',chat:!!document.querySelector('#messagebuffer'),queue:!!document.querySelector('#queue'),cssApplied:getComputedStyle(document.body).getPropertyValue('--wid-candidate-css').trim()==='1'}));
    assert.equal(hash(state.js),spec.jsHash);assert.equal(hash(state.css),spec.cssHash);assert.equal(state.externaljs,'');assert.equal(state.externalcss,'');
    const {js:_,css:__,externaljs:___,externalcss:____,...safe}=state;
    result={...result,...safe,jsIntercepted,cssIntercepted,jsHash:hash(js),cssHash:hash(css)};
-   assert.ok(jsIntercepted>0&&!safe.legacy&&safe.branding&&safe.giphy&&safe.scroll&&safe.chat&&safe.queue&&safe.cssApplied);
+   assert.ok((jsIntercepted>0||safe.inlineReplaced>0)&&!safe.legacy&&safe.branding&&safe.giphy&&safe.scroll&&safe.chat&&safe.queue&&safe.cssApplied);
    result.status='verified';
   }catch(e){result.error=String(e.message||e).slice(0,180);result.jsIntercepted=jsIntercepted;result.cssIntercepted=cssIntercepted}
   finally{await ctx.close()}

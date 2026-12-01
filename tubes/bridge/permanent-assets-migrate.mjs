@@ -27,14 +27,14 @@ for(const entry of plan.channels){
   check(typeof file==='string'&&file===c.directory+'/'+c.slug.toLowerCase()+'-live.'+k,'Noncanonical asset path');
  }
 }
-const password=process.env.BAKED_LIVE_PASSWORD;
+const password=process.env.RDH_OWNER_PASSWORD;
 check(password,'Missing admin credential');
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const page=await browser.newPage({viewport:{width:1440,height:1000}});
-const auth=(s,slug)=>s.connected&&s.loggedIn&&s.user?.toLowerCase()==='buttman-gpt'&&s.channel?.toLowerCase()===slug.toLowerCase()&&Number(s.rank)>=3;
+const auth=(s,slug)=>s.connected&&s.loggedIn&&s.user?.toLowerCase()==='buttocks'&&s.channel?.toLowerCase()===slug.toLowerCase()&&Number(s.rank)>=3;
 const snapshot=()=>page.evaluate(()=>{const c=window.CHANNEL||{},u=window.CLIENT||{};return {channel:c.name,user:u.name,rank:u.rank,connected:!!window.socket?.connected,loggedIn:!!u.logged_in,js:c.js,css:c.css,externaljs:c.opts?.externaljs||'',externalcss:c.opts?.externalcss||'',motd:JSON.stringify(c.motd??null)}});
 async function ready(slug){
- await page.waitForFunction(s=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()==='buttman-gpt'&&window.CHANNEL?.name?.toLowerCase()===s.toLowerCase()&&typeof window.CHANNEL?.js==='string'&&typeof window.CHANNEL?.css==='string',slug,{timeout:30000});
+ await page.waitForFunction(s=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()==='buttocks'&&window.CHANNEL?.name?.toLowerCase()===s.toLowerCase()&&typeof window.CHANNEL?.js==='string'&&typeof window.CHANNEL?.css==='string',slug,{timeout:30000});
  await page.waitForTimeout(1500);
  check(auth(await snapshot(),slug),'Admin not verified');
 }
@@ -51,7 +51,7 @@ async function save(slug,from,field,value){
  console.log('MIGRATION_WRITE '+slug+' '+field);
  const eventResult=await page.evaluate(({from,slug,field,value})=>{
   const c=window.CHANNEL||{},u=window.CLIENT||{},o=c.opts||{};
-  if(['rdh','grindhouse'].includes(slug.toLowerCase())||!window.socket?.connected||!u.logged_in||u.name?.toLowerCase()!=='buttman-gpt'||Number(u.rank)<3||c.name?.toLowerCase()!==slug.toLowerCase()||c.js!==from.js||c.css!==from.css||JSON.stringify(c.motd??null)!==from.motd||(o.externaljs||'')!==from.externaljs||(o.externalcss||'')!==from.externalcss)throw Error('Concurrent change or permission mismatch');
+  if(['rdh','grindhouse'].includes(slug.toLowerCase())||!window.socket?.connected||!u.logged_in||u.name?.toLowerCase()!=='buttocks'||Number(u.rank)<3||c.name?.toLowerCase()!==slug.toLowerCase()||c.js!==from.js||c.css!==from.css||JSON.stringify(c.motd??null)!==from.motd||(o.externaljs||'')!==from.externaljs||(o.externalcss||'')!==from.externalcss)throw Error('Concurrent change or permission mismatch');
   return new Promise(resolve=>{
    const socket=window.socket;
    const event=field.startsWith('external')?'channelOpts':'channelCSSJS';
@@ -120,7 +120,7 @@ async function run(entry){
 try{
  await page.goto('https://baked.live/login',{waitUntil:'domcontentloaded',timeout:45000});
  const form=page.locator('form[action="/login"]').last();
- await form.locator('input[name="name"]').fill('buttman-gpt');
+ await form.locator('input[name="name"]').fill('buttocks');
  await form.locator('input[name="password"]').fill(password);
  await form.locator('button[type="submit"]').click();
  await page.waitForLoadState('domcontentloaded');

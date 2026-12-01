@@ -1,0 +1,19 @@
+name: Validate staged WID permanent assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tubes/WID/secondary/**','tubes/bridge/prepare-wid-migration-plan.mjs','.github/workflows/wid-stage-permanent.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tubes/bridge/prepare-wid-migration-plan.mjs

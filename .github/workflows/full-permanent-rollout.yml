@@ -1,0 +1,35 @@
+name: Inventory full permanent migration priorities
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/full-permanent-rollout.yml']
+permissions:
+  contents: read
+concurrency:
+  group: baked-skin-review
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      RDH_OWNER_PASSWORD: ${{ secrets.RDH_OWNER_PASSWORD }}
+      ROLLOUT_CHANNELS: Wrestling,AJPW,DDT,DG,Indies,Joshi,Joshi2,NJPW,Wrestling4,WID
+      ROLLOUT_RELATIVE_CSS_REVIEW: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check tubes/bridge/recover-full-migration-sources.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: node tubes/bridge/recover-full-migration-sources.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screened-full-migration-sources
+          path: reviewed-public-rollout-sources
+          retention-days: 7

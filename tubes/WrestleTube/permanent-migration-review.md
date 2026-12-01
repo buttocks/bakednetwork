@@ -1,0 +1,5 @@
+# WrestleTube permanent migration — staged JS component
+
+This candidate is derived from the verified live external script at commit 6fec3fce9fff62e12c840b2271d82ff230fd19c3. Only the legacy module-loader expression is removed. Branding, favicon, navbar, sort/layout preferences, button labels and the verified temporary Embiggen lifecycle fix are retained.
+
+**Not a production entry point.** The current live external script is unchanged. Before deployment, recover and review the exact inline JS (last observed 1199 characters, normalized SHA-256 10d7f624930d5da4e78f6850e956de7488dff05e5d3b86b089c1b4f8f3ac44bd), exact inline CSS and existing external CSS. Preserve unique inline features, resolve relative paths, fold existing overlay imports into the final stylesheet, and verify native equivalents for removed modules. Then publish the full candidate and perform an isolated browser preview, followed by an authorized four-field migration and persisted runtime verification with rollback. Never clear either local editor before its source has been recovered and incorporated or explicitly verified redundant.

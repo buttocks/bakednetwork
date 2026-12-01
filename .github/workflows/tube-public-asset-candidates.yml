@@ -1,0 +1,32 @@
+name: Prepare public tube asset candidates
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tube-public-asset-candidates.yml']
+permissions:
+  contents: read
+concurrency:
+  group: baked-skin-review
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check tubes/bridge/prepare-public-asset-candidates.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: node tubes/bridge/prepare-public-asset-candidates.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-tube-asset-candidates
+          path: public-tube-candidates/
+          if-no-files-found: ignore
+          retention-days: 30

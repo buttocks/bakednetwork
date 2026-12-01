@@ -45,8 +45,8 @@ jobs:
           done
           echo 'Published files did not match; no settings changed.'
           exit 1
-      - run: node tubes/BeavisButthead/verify-skin.mjs
+      - run: node tubes/ScaryTube/verify-native-candidate.mjs
       - run: node tubes/bridge/permanent-assets-migrate.mjs
-      - run: node tubes/BeavisButthead/verify-skin.mjs --live
+      - run: node tubes/ScaryTube/verify-native-candidate.mjs --live
 
-# Reviewed batch 3: Beavis & Butt-Head
+# Reviewed batch 4: ScaryTube

@@ -2,24 +2,26 @@
   "schema": 1,
   "channels": [
     {
-      "channel": "beavisnbutthead",
+      "channel": "ScaryTube",
       "before": {
-        "js": "75fc417ea29036152566963c57f25a0812ad80edfacd24369ca09fbf93f4d285",
-        "css": "ed2e26b077f379f7457bc0eda3e4155a4bb9eb9b745eec6ae7f0edef1242c6ab",
-        "externaljs": "",
-        "externalcss": ""
+        "js": "55d259d206459e446d3de2cd1dece139a235fd4e7ddd8676a5d241af8165f0d1",
+        "css": "a7c6d43ad18bc9c20d8f26372a3ffd724948fa36f8291cfe05d3ebb9ca138bc5",
+        "externaljs": "https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@969cb185f134f7f5a059cf856a5e6b25245ea135/tubes/bridge/cleaned-loaders/scarytube.js",
+        "externalcss": "https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@72a28c8b075659e26dcd91d26f379b3ee460ff1b/tubes/ScaryTube/skin.css",
+        "externaljsHash": "9af620370b65eeaaac19b1b6f32571de51d5848bc689237953d1ac90ba1a60e7",
+        "externalcssHash": "ccf8f0d7dae1594487be612c73dfbb9b1aaf3384aad6aa378b09ff62f7a52a83"
       },
       "assets": {
-        "js": "tubes/BeavisButthead/beavisnbutthead-live.js",
-        "css": "tubes/BeavisButthead/beavisnbutthead-live.css"
+        "js": "tubes/ScaryTube/scarytube-live.js",
+        "css": "tubes/ScaryTube/scarytube-live.css"
       },
       "assetHashes": {
-        "js": "7455ec32d601d547cca104e782e67f7d2ae5dd7b005b630280c56279b76250ca",
-        "css": "49ad1e8d0d8fad8a1b81bd949dadeef2f10cc0192b9733b47496332a792f0795"
+        "js": "20616084f9ae44d9c7b8ae6abf982ca6d33feccee96e215467ed1daffee3d770",
+        "css": "dffb037ae7e8575ca018ddf53aa594498be49f4b5be677490cc1685caaef6683"
       },
       "backups": {
-        "js": "tubes/BeavisButthead/channel.js",
-        "css": "tubes/BeavisButthead/original-public.css"
+        "js": "tubes/ScaryTube/reviewed-public-originals/channel.js",
+        "css": "tubes/ScaryTube/reviewed-public-originals/channel.css"
       }
     }
   ]

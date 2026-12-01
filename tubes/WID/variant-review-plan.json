@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "WIDALT",
+    "dir": "tubes/WID/secondary/WIDALT",
+    "jsHash": "97f934a14efe097d607a47148961b1d3f069e15da3e0584dad3fcbb94d1dceaf",
+    "cssHash": "efe455ccd4a6d7a8936c8c746050fd5b302e2da339eddee04e6a8df6592d6ff7",
+    "externalCssHash": "350490fead50d7b4164c04079eeb7b1636378c640e88820e5ff7feb3e2995b3e"
+  },
+  {
+    "slug": "WID2",
+    "dir": "tubes/WID/secondary/WID2",
+    "jsHash": "d37dd62a8bb8e1dc74ee364e29256ea06b34276fdf467e43f5b2a215cf2fdf64",
+    "cssHash": "cca946181259cb46b84f5c7e500c953581b2fa83ccb57b12b80426f3f0caa251",
+    "externalCssHash": "d7697d688996a2e4df271b0f481075781abba03fae4a2d672b62191b50c483e1"
+  },
+  {
+    "slug": "WID3",
+    "dir": "tubes/WID/secondary/WID3",
+    "jsHash": "c76c348439b20d6405ed53ea2fde0f063d97a731488ef3d9aec6605d821a4a21",
+    "cssHash": "b80a92fdd846fb615cdd611bcdb27a1f2aa57798643b8ce5cf91a0ffedbe4d7e",
+    "externalCssHash": "ac00b0b0d4c8fcb57737819c6850a98f2f9299a057d818e6069b9e36357ee8b0"
+  }
+]

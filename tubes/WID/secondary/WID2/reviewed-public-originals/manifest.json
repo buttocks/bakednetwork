@@ -1,0 +1,16 @@
+{
+  "slug": "WID2",
+  "jsHash": "d37dd62a8bb8e1dc74ee364e29256ea06b34276fdf467e43f5b2a215cf2fdf64",
+  "cssHash": "cca946181259cb46b84f5c7e500c953581b2fa83ccb57b12b80426f3f0caa251",
+  "externalCssHash": "d7697d688996a2e4df271b0f481075781abba03fae4a2d672b62191b50c483e1",
+  "relativeURLs": [
+    "https://baked.live/images/spoilers.png"
+  ],
+  "legacyLoader": true,
+  "loaderStarts": [
+    1202
+  ],
+  "loaderEnds": [
+    5336
+  ]
+}

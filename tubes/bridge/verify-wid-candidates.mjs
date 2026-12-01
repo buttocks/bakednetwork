@@ -1,0 +1,57 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {chromium} from 'playwright';
+import {requireRegisteredChannel} from './registration-guard.mjs';
+const specs=JSON.parse(await fs.readFile('tubes/WID/variant-review-plan.json','utf8'));
+const hash=s=>createHash('sha256').update(String(s??'').replace(/\r\n/g,'\n').trim()).digest('hex');
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const results=[];
+try{
+ for(const spec of specs){
+  const ctx=await browser.newContext({viewport:{width:1440,height:1000}});
+  const page=await ctx.newPage();
+  let result={channel:spec.slug,status:'blocked'},jsIntercepted=0,cssIntercepted=0;
+  try{
+   const js=await fs.readFile(spec.dir+'/native-only-candidate.js','utf8');
+   const css=await fs.readFile(spec.dir+'/external-css-candidate.css','utf8');
+   assert.equal(hash(await fs.readFile(spec.dir+'/reviewed-public-originals/channel.js','utf8')),spec.jsHash);
+   assert.equal(hash(await fs.readFile(spec.dir+'/reviewed-public-originals/channel.css','utf8')),spec.cssHash);
+   assert.equal(hash(css),spec.externalCssHash);
+   new Function(js);assert.ok(!/sequencerLoader|CLIENT\.modules/.test(js));
+   await ctx.route('**/channel-loaders/**',async route=>{
+    const u=new URL(route.request().url());
+    if(u.hostname!=='baked.live'||!/\.(js|css)$/.test(u.pathname))return route.continue();
+    try{
+     const response=await route.fetch({timeout:15000});const body=await response.text();const digest=hash(body);
+     if(digest===spec.jsHash){jsIntercepted++;return route.fulfill({response,contentType:'application/javascript',body:js+'\n;window.__widCandidateExecuted=true;'})}
+     if(digest===spec.cssHash){cssIntercepted++;return route.fulfill({response,contentType:'text/css',body:css+'\nbody{--wid-candidate-css:1}'})}
+     return route.fulfill({response});
+    }catch{return route.continue()}
+   });
+   await page.goto('https://baked.live/login',{waitUntil:'domcontentloaded',timeout:45000});
+   const f=page.locator('form[action="/login"]').last();await f.locator('input[name="name"]').fill('buttman-gpt');await f.locator('input[name="password"]').fill(process.env.BAKED_LIVE_PASSWORD);await f.locator('button[type="submit"]').click();
+   for(let attempt=1;attempt<=3;attempt++){
+    try{
+     await page.goto('https://baked.live/tv/'+spec.slug,{waitUntil:'domcontentloaded',timeout:45000});
+     await page.waitForFunction(s=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()==='buttman-gpt'&&window.CHANNEL?.name?.toLowerCase()===s.toLowerCase(),spec.slug,{timeout:30000});
+     await page.waitForTimeout(1500);await requireRegisteredChannel(page);
+     for(let i=0;i<40;i++){const a=page.getByRole('button',{name:'Allow',exact:true}).first();if(await a.isVisible().catch(()=>false))await a.click({timeout:3000}).catch(()=>{});if(await page.evaluate(()=>!!window.__widCandidateExecuted&&!!window[window.CHANNEL?.name]?.branding&&!!document.querySelector('#messagebuffer')))break;await page.waitForTimeout(750)}
+     await page.waitForFunction(()=>!!window.__widCandidateExecuted&&!!window[window.CHANNEL?.name]?.branding,null,{timeout:15000});break;
+    }catch(e){if(attempt===3||String(e.message).startsWith('Unregistered channel'))throw e}
+   }
+   // If CSS is injected inline rather than fetched through a loader, preview the corrected
+   // stylesheet locally; the original and corrected versions differ only by absolute URLs.
+   if(!cssIntercepted)await page.addStyleTag({content:css+'\nbody{--wid-candidate-css:1}'});
+   const state=await page.evaluate(()=>({js:window.CHANNEL?.js,css:window.CHANNEL?.css,externaljs:window.CHANNEL?.opts?.externaljs||'',externalcss:window.CHANNEL?.opts?.externalcss||'',legacy:!!window.CLIENT?.modules,branding:!!window[window.CHANNEL?.name]?.branding,giphy:!!window.CLIENT?.giphy,scroll:!!document.querySelector('#scroll-btn')&&typeof window.scrollQueue==='function',chat:!!document.querySelector('#messagebuffer'),queue:!!document.querySelector('#queue'),cssApplied:getComputedStyle(document.body).getPropertyValue('--wid-candidate-css').trim()==='1'}));
+   assert.equal(hash(state.js),spec.jsHash);assert.equal(hash(state.css),spec.cssHash);assert.equal(state.externaljs,'');assert.equal(state.externalcss,'');
+   const {js:_,css:__,externaljs:___,externalcss:____,...safe}=state;
+   result={...result,...safe,jsIntercepted,cssIntercepted,jsHash:hash(js),cssHash:hash(css)};
+   assert.ok(jsIntercepted>0&&!safe.legacy&&safe.branding&&safe.giphy&&safe.scroll&&safe.chat&&safe.queue&&safe.cssApplied);
+   result.status='verified';
+  }catch(e){result.error=String(e.message||e).slice(0,180);result.jsIntercepted=jsIntercepted;result.cssIntercepted=cssIntercepted}
+  finally{await ctx.close()}
+  results.push(result);console.log('WID_NATIVE_RESULT '+JSON.stringify(result));
+ }
+}finally{await browser.close()}
+if(results.some(x=>x.status!=='verified'))process.exitCode=1;

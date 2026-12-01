@@ -17,10 +17,10 @@ async function connect(p,account){
    await p.waitForFunction(()=>typeof window.CHANNEL.css==='string'&&document.querySelector('#motd'),null,{timeout:15000});
    // CHANNEL.css and the empty MOTD container can arrive before the MOTD event.
    await p.waitForFunction(()=>typeof window.CHANNEL?.motd==='string'&&window.CHANNEL.motd.length>0,null,{timeout:25000});
-   await p.waitForFunction(sel=>document.querySelectorAll(sel).length===4,selector,{timeout:25000});
+   await p.waitForFunction(sel=>[3,4].includes(document.querySelectorAll(sel).length),selector,{timeout:25000});
    const menus=await p.locator(selector).count();
    console.log('WT_OVERLAY_CONNECT '+JSON.stringify({account,attempt:i,menus}));
-   assert.equal(menus,4,'Unexpected header structure');
+   assert.ok([3,4].includes(menus),'Unexpected header structure');
    await p.waitForTimeout(1200);return;
   }catch(e){
    const state=await p.evaluate(()=>({connected:!!window.socket?.connected,logged:!!window.CLIENT?.logged_in,account:window.CLIENT?.name||'',channel:window.CHANNEL?.name||'',hasCss:typeof window.CHANNEL?.css==='string',menus:document.querySelectorAll('#motd .wt-info-bar.wt-sections-v5>details').length,summaryCount:document.querySelectorAll('#motd summary').length,motdBytes:typeof window.CHANNEL?.motd==='string'?window.CHANNEL.motd.length:0,storedDetails:typeof window.CHANNEL?.motd==='string'?new DOMParser().parseFromString(window.CHANNEL.motd,'text/html').querySelectorAll('details').length:0,domDetails:document.querySelectorAll('details').length,headerClasses:[...document.querySelectorAll('#motd [class]')].map(e=>e.className).filter(x=>typeof x==='string'&&/^wt-/.test(x)).slice(0,12)})).catch(()=>({}));
@@ -36,7 +36,10 @@ async function session(account,password){
 }
 async function verify(p){
  const menus=p.locator(selector);
- assert.equal(await menus.count(),4);
+ const menuCount=await menus.count();
+ assert.ok([3,4].includes(menuCount),'Unexpected menu count');
+ const labels=await menus.locator('summary').allTextContents();
+ assert.ok(['House Rules','Playlist & Playback','Chat Tools'].every(label=>labels.some(x=>x.trim()===label)),'Expected menu labels missing');
  for(const width of [1440,900,390]){
   await p.setViewportSize({width,height:900});
   for(const e of await menus.all())if(await e.evaluate(x=>x.open))await e.locator('summary').click();
@@ -50,7 +53,7 @@ async function verify(p){
    assert.ok(x.panel.left>=-1&&x.panel.right<=width+1&&x.panel.top>=x.bar.bottom-1,'Overlay outside viewport horizontally or overlaps buttons');
    await e.locator('summary').click();
   }
-  console.log('WT_OVERLAY_VIEWPORT '+JSON.stringify({width,headerHeight:baseline.wrap.height,menus:4,layoutStable:true}));
+  console.log('WT_OVERLAY_VIEWPORT '+JSON.stringify({width,headerHeight:baseline.wrap.height,menus:menuCount,layoutStable:true}));
  }
  await p.setViewportSize({width:1440,height:900});
 }

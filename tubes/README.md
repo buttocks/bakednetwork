@@ -21,6 +21,8 @@ This directory is the source of truth for **all Baked.live tube administration**
 
 ## Permanent external deployment policy (all Baked tubes)
 
+**Grindhouse exception:** Grindhouse is inventory/read-only. Do not deploy, migrate, repair, clean up, or otherwise modify its live configuration, assets, playlist, or channel content unless the user explicitly authorizes a Grindhouse-specific change. General network-wide deployment authorization does not include Grindhouse.
+
 - Each channel has two stable, channel-specific production entry points under its canonical folder in `tubes/`: a permanent JavaScript URL and a permanent CSS URL, normally `<channel>-live.js` and `<channel>-live.css`.
 - Use GitHub Pages URLs on `https://buttocks.github.io/bakednetwork/` for those entry points, not immutable commit-pinned or version-numbered URLs. Existing verified stable URLs may be retained instead of renamed.
 - After a one-time authorized migration, update the contents of the same live files for every routine release. Do not require channel owners to change URLs again. Keep local JS and CSS editors empty where possible; preserve unrelated inline functionality until it has been safely migrated.

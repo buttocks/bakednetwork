@@ -16,8 +16,25 @@ This directory is the source of truth for **all Baked.live tube administration**
 3. Identify confirmed broken assets/emotes and only delete after preserving a restore list. Imgur `removed.png` redirects, confirmed 404/410, owner-confirmed Lensdump and known retired hosts may qualify. Treat rate limits and Postimages false failures as uncertain.
 4. Preserve current-playing playlist media and channel-specific features. Only refresh available iframe entries after reliable, repeated checks.
 5. Use WrestleTube's JavaScript as a **reference baseline**; preserve each tube's feature-specific changes.
-6. Keep CSS/JS internal only if under editor limits; otherwise publish audited files under this repository and link them without replacing pre-existing external links.
+6. Use the permanent external CSS/JS deployment policy below for all channel development, regardless of editor size. Migrate existing channels once, with authorization and backup.
 7. Validate and verify each live change. Keep the previous version for rollback.
+
+## Permanent external deployment policy (all Baked tubes)
+
+- Each channel has two stable, channel-specific production entry points under its canonical folder in `tubes/`: a permanent JavaScript URL and a permanent CSS URL, normally `<channel>-live.js` and `<channel>-live.css`.
+- Use GitHub Pages URLs on `https://buttocks.github.io/bakednetwork/` for those entry points, not immutable commit-pinned or version-numbered URLs. Existing verified stable URLs may be retained instead of renamed.
+- After a one-time authorized migration, update the contents of the same live files for every routine release. Do not require channel owners to change URLs again. Keep local JS and CSS editors empty where possible; preserve unrelated inline functionality until it has been safely migrated.
+- Put version numbers in source metadata and Git history. Preserve previous working commits for rollback. Validate syntax, scope and compatibility before updating the live files; verify published bytes and browser behavior after deployment. Report publication/cache delays and unverified runtime behavior explicitly.
+- Keep each channel isolated. Changes to shared modules must account for all dependent channels. Never copy one channel's settings, artwork, credentials or features into another without authorization.
+- Do not commit passwords, private API secrets or sensitive channel backups. Public browser configuration must be explicitly suitable for public delivery.
+- Do not migrate another channel's live settings without confirming access, recording the current URLs and creating a private backup. Keep legacy paths compatible while they remain in use.
+
+### RDH permanent entry points
+
+- JS: https://buttocks.github.io/bakednetwork/tubes/RDH/rdh-live.js
+- CSS: https://buttocks.github.io/bakednetwork/tubes/RDH/rdh-live.css
+
+These are the production targets for future RDH updates, not the archived versioned builds.
 
 ## Separate upstream video players
 

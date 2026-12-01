@@ -1,0 +1,27 @@
+name: Prepare ScaryTube photographic skin
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/scary-photo-skin.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.0.0
+      - run: python tubes/ScaryTube/prepare-photo-skin.py
+      - name: Stage photo and palette-derived CSS for review
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c scary-photo-skin-review
+          git add tubes/ScaryTube/assets/rydQVdwcgUQ.webp tubes/ScaryTube/assets/PHOTO-SOURCE.md tubes/ScaryTube/photo-skin-candidate.css
+          git commit -m 'Stage owner-selected photo and photographic skin derived from actual image colors'
+          git push origin HEAD:refs/heads/scary-photo-skin-review

@@ -2,9 +2,11 @@ import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {chromium} from 'playwright';
+import {isUnregisteredChannel} from './registration-guard.mjs';
 const registry=JSON.parse(await fs.readFile('tubes/channels.json','utf8')).channels;
-const done=new Set(['rdh','mtv','shoot','njpwalt','nwa-tna','grindhouse']);
-const targets=registry.filter(c=>!done.has(c.slug.toLowerCase())).sort((a,b)=>Number(b.slug==='beavisnbutthead')-Number(a.slug==='beavisnbutthead'));
+const done=new Set(['rdh','mtv','shoot','njpwalt','nwa-tna','grindhouse','beavisnbutthead']);
+const requested=new Set((process.env.ROLLOUT_CHANNELS||'').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean));
+const targets=registry.filter(c=>!done.has(c.slug.toLowerCase())&&(!requested.size||requested.has(c.slug.toLowerCase()))).sort((a,b)=>Number(b.slug==='beavisnbutthead')-Number(a.slug==='beavisnbutthead'));
 const norm=s=>String(s??'').replace(/\r\n/g,'\n').trim();
 const hash=s=>createHash('sha256').update(norm(s)).digest('hex');
 const known=new Map();
@@ -41,6 +43,7 @@ try{
    const p=await admin.newPage();await p.goto('https://baked.live/login',{waitUntil:'domcontentloaded',timeout:45000});
    const f=p.locator('form[action="/login"]').last();await f.locator('input[name="name"]').fill('buttman-gpt');await f.locator('input[name="password"]').fill(process.env.BAKED_LIVE_PASSWORD);await f.locator('button[type="submit"]').click();
    await open(p,c.slug,'buttman-gpt');await p.waitForTimeout(1800);
+   if(await isUnregisteredChannel(p)){row.status='unregistered-skip';findings.push(row);console.log('ROLLOUT_SOURCE '+JSON.stringify(row));continue;}
    const a=await capture(p);if(a.rank<3)throw Error('Read account not authorized');
    row.adminVerified=true;row.local={js:{bytes:a.js.length,sha256:hash(a.js)},css:{bytes:a.css.length,sha256:hash(a.css)}};
    row.external={js:!!a.externaljs,css:!!a.externalcss};

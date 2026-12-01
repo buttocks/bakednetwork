@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/scary-native-candidate.yml']
+    paths: ['.github/workflows/scary-native-candidate.yml','tubes/ScaryTube/verify-native-candidate.mjs']
 permissions:
   contents: read
 jobs:

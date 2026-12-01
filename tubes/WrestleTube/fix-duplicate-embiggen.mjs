@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
 import {requireRegisteredChannel} from '../bridge/registration-guard.mjs';
 const slug='Wrestling',asset='https://buttocks.github.io/bakednetwork/tubes/WrestleTube/wrestling-live.js';
-const original=(await fs.readFile('tubes/bridge/cleaned-loaders/wrestletube.js','utf8')).trim();
+const original=(await fs.readFile('tubes/WrestleTube/reviewed-public-originals/pinned-loader-969cb185.js','utf8')).trim();
 const candidate=await fs.readFile('tubes/WrestleTube/wrestling-live.js','utf8');
 const norm=s=>String(s??'').replace(/\r\n/g,'\n').trim();
 const hash=s=>createHash('sha256').update(norm(s)).digest('hex');
@@ -63,8 +63,9 @@ try{
  console.log('WT_EMBIGGEN_BASELINE '+JSON.stringify({buttons:await buttons(reader.p),legacy:await reader.p.evaluate(()=>!!window.CLIENT?.modules),externalHash:hash(actual),expectedHash:hash(original),inlineJsHash:hash(before.js),inlineJsBytes:before.js.length,externalPath:url.pathname}));
  if(before.externaljs===asset){await verify(reader.p);console.log('WT_EMBIGGEN_RESULT already-fixed');}
  else{
-  assert.equal(hash(actual),hash(original),'Current loader differs from reviewed source; no writes');
-  assert.equal(norm(before.js),'','Unexpected inline JS; no writes');
+  assert.equal(hash(actual),'5bb3c5fdd85f80518f19705b9976d883166427fe2481db781b06670c7bedb59d','Current loader changed since diagnosis; no writes');
+  assert.equal(hash(actual),hash(original),'Current loader differs from exact pinned Git source; no writes');
+  assert.equal(hash(before.js),'10d7f624930d5da4e78f6850e956de7488dff05e5d3b86b089c1b4f8f3ac44bd','Inline JS changed since reviewed live baseline; no writes');
   let interceptions=0;
   await reader.ctx.route(u=>u.origin===url.origin&&u.pathname===url.pathname,async r=>{interceptions++;await r.fulfill({status:200,contentType:'application/javascript',body:candidate})});
   await connect(reader);assert.ok(interceptions>0,'Preview loader not intercepted');await verify(reader.p);

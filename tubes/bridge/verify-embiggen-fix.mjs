@@ -25,7 +25,7 @@ try{
    await p.addScriptTag({content:source});
    assert.ok(await p.evaluate(()=>!!window.BakedEmbiggenLifecycleFix));
    const modal=p.locator('#emotelist');
-   const diagnostic=()=>p.evaluate(()=>{const b=document.getElementById('ugh'),m=document.getElementById('emotelist'),list=window.EMOTELIST;return {button:!!b,modalClass:m?.className,ariaHidden:m?.getAttribute('aria-hidden'),dialog:m?.querySelector('.modal-dialog')?.className,cols:list?.cols,items:list?.itemsPerPage,uses:window.BakedEmbiggenLifecycleFix?.uses,closes:window.BakedEmbiggenLifecycleFix?.closes,busy:window.BakedEmbiggenLifecycleFix?.busy,handlerShape:(b&&window.jQuery?window.jQuery._data(b,'events')?.click||[]:[]).map(x=>({removes:/\.remove\s*\(/.test(String(x.handler)),emote:/emotelist|EMOTELIST|embiggen/i.test(String(x.handler))})),modalOptions:{keyboard:window.jQuery?.(m).data('bs.modal')?.options?.keyboard,backdrop:window.jQuery?.(m).data('bs.modal')?.options?.backdrop}}});
+   const diagnostic=()=>p.evaluate(()=>{const b=document.getElementById('ugh'),m=document.getElementById('emotelist'),list=window.EMOTELIST;return {button:!!b,modalClass:m?.className,ariaHidden:m?.getAttribute('aria-hidden'),dialog:m?.querySelector('.modal-dialog')?.className,cols:list?.cols,items:list?.itemsPerPage,uses:window.BakedEmbiggenLifecycleFix?.uses,closes:window.BakedEmbiggenLifecycleFix?.closes,busy:window.BakedEmbiggenLifecycleFix?.busy,shown:window.BakedEmbiggenLifecycleFix?.shown,focusInModal:m?.contains(document.activeElement),handlerShape:(b&&window.jQuery?window.jQuery._data(b,'events')?.click||[]:[]).map(x=>({removes:/\.remove\s*\(/.test(String(x.handler)),emote:/emotelist|EMOTELIST|embiggen/i.test(String(x.handler))})),modalOptions:{keyboard:window.jQuery?.(m).data('bs.modal')?.options?.keyboard,backdrop:window.jQuery?.(m).data('bs.modal')?.options?.backdrop}}});
    console.log('EMBIGGEN_STATE '+JSON.stringify({channel,phase:'initial',...await diagnostic()}));
    async function close(method){
     phase='close-'+method;
@@ -44,6 +44,7 @@ try{
     phase='open-'+method;
     await p.locator('#leftcontrols #ugh').click();
     await modal.waitFor({state:'visible',timeout:8000});
+    await p.waitForFunction(()=>window.BakedEmbiggenLifecycleFix?.shown===true,null,{timeout:8000});
     console.log('EMBIGGEN_STATE '+JSON.stringify({channel,phase,...await diagnostic()}));
     assert.equal(await p.locator('#ugh').count(),1,'Existing control disappeared');
     const width=await modal.locator('.modal-dialog').evaluate(e=>Math.round(e.getBoundingClientRect().width));widths.push(width);

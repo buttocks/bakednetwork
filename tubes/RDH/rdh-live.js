@@ -1,4 +1,4 @@
-/* RDH v1.8.11: consolidated external-only GIPHY and playlist layout/timer fix. */
+/* RDH v1.8.12: consolidated external-only GIPHY and playlist layout/timer fix. */
 /* RDH custom-only channel layer. No Xaekai modules or native playlist overrides. */
 (function(w,d){
 "use strict";
@@ -7,7 +7,7 @@ function init(){
  if(!w.CHANNEL?.name||!w.CLIENT||!w.jQuery||!w.socket||!d.body)return false;
  if(w.__rdhCustomOnly)return true;
  const $=w.jQuery, RDH=w[w.CHANNEL.name]=w[w.CHANNEL.name]||{};
- w.__rdhCustomOnly={version:"1.8.11-inline-public-actions",ready:false};
+ w.__rdhCustomOnly={version:"1.8.12-inline-mod-actions",ready:false};
  try{
      if (!RDH.favicon) {
         $("#favicon").remove();
@@ -688,14 +688,14 @@ w.addEventListener("paste",e=>{
 },true);
 })(window,document);
 
-/* RDH playlist layout and countdown fix v1.1.4.
+/* RDH playlist layout and countdown fix v1.1.5.
  * Append after the existing RDH custom JavaScript. Remove this block to revert.
  * Only modifies presentation in the RDH channel; never changes queue contents.
  */
 (function (w, d) {
   'use strict';
   if (!/^\/(tv|r)\/rdh\/?$/i.test(w.location.pathname) || w.__rdhPlaylistMetaFix) return;
-  w.__rdhPlaylistMetaFix = { version: '1.1.4' };
+  w.__rdhPlaylistMetaFix = { version: '1.1.5' };
   const style = d.createElement('style');
   style.id = 'rdh-playlist-meta-fix';
   style.textContent = `
@@ -782,7 +782,7 @@ w.addEventListener("paste",e=>{
     #queue li.queue_entry.rdh-compact-row .native-queue-details > .rdh-compact-controls {
       display: none !important; float: none !important; clear: none !important;
       width: auto !important; min-width: 0 !important; max-width: 68% !important;
-      order: 3 !important; margin: 0 0 0 auto !important; padding: 0 !important; height: auto !important;
+      order: 3 !important; margin: 0 !important; padding: 0 !important; height: auto !important;
       flex: 0 1 auto !important; align-items: center !important; flex-wrap: nowrap !important;
       overflow-x: auto !important; overflow-y: hidden !important; scrollbar-width: thin;
       white-space: nowrap !important;

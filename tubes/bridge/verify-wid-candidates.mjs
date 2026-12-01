@@ -87,7 +87,7 @@ try{
     try{
      const response=await route.fetch({timeout:15000});const body=await response.text(),digest=hash(body),n=norm(body),expected=norm(original);
      if(digest===spec.jsHash||n.includes(expected)||n.includes(transformed)){jsIntercepted++;return route.fulfill({response,contentType:'application/javascript',body:n.replace(n.includes(transformed)?transformed:expected,()=>replacement)})}
-     if(digest===spec.cssHash){cssIntercepted++;return route.fulfill({response,contentType:'text/css',body:css+'\nbody{--wid-candidate-css:1}'})}
+     if(digest===spec.cssHash){cssIntercepted++;return route.fulfill({response,contentType:'text/css',body:'body{--wid-candidate-css:1}\n'+css})}
      return route.fulfill({response});
     }catch{return route.continue()}
    });
@@ -102,7 +102,18 @@ try{
    }
    // If CSS is injected inline rather than fetched through a loader, preview the corrected
    // stylesheet locally; the original and corrected versions differ only by absolute URLs.
-   if(!cssIntercepted)await page.addStyleTag({content:css+'\nbody{--wid-candidate-css:1}'});
+   if(!cssIntercepted){
+    // The old stylesheets have a trailing TEST: token (WID3 also ends
+    // inside a rule). Place the marker first, not after malformed EOF.
+    const el=await page.addStyleTag({content:'body{--wid-candidate-css:1}\n'+css});
+    const parsed=await el.evaluate(e=>{
+     const rules=Array.from(e.sheet?.cssRules||[]);
+     return {rules:rules.length,marker:rules.some(r=>r.style?.getPropertyValue('--wid-candidate-css')==='1'),spoiler:rules.some(r=>r.selectorText==='.spoiler:hover'&&r.style?.backgroundImage?.includes('https://baked.live/images/spoilers.png')),shuffle:rules.some(r=>r.selectorText==='#shuffleplaylist'&&r.style?.display==='none')};
+    });
+    console.log('WID_CSS_PARSED '+JSON.stringify({channel:spec.slug,...parsed}));
+    assert.ok(parsed.rules>20&&parsed.marker&&parsed.spoiler&&parsed.shuffle,'Candidate stylesheet did not parse as expected');
+   }
+   await page.waitForFunction(()=>getComputedStyle(document.body).getPropertyValue('--wid-candidate-css').trim()==='1',null,{timeout:5000});
    const state=await page.evaluate(()=>({js:window.CHANNEL?.js,css:window.CHANNEL?.css,externaljs:window.CHANNEL?.opts?.externaljs||'',externalcss:window.CHANNEL?.opts?.externalcss||'',inlineReplaced:window.__widInlineReplaced||0,legacy:!!window.CLIENT?.modules,branding:!!window[window.CHANNEL?.name]?.branding,giphy:!!window.CLIENT?.giphy,scroll:!!document.querySelector('#scroll-btn')&&typeof window.scrollQueue==='function',chat:!!document.querySelector('#messagebuffer'),queue:!!document.querySelector('#queue'),cssApplied:getComputedStyle(document.body).getPropertyValue('--wid-candidate-css').trim()==='1'}));
    assert.equal(hash(state.js),spec.jsHash);assert.equal(hash(state.css),spec.cssHash);assert.equal(state.externaljs,'');assert.equal(state.externalcss,'');
    const {js:_,css:__,externaljs:___,externalcss:____,...safe}=state;

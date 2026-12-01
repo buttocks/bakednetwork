@@ -32,7 +32,7 @@ try{
      await page.waitForFunction(()=>window.socket?.connected&&window.CHANNEL?.name?.toLowerCase()==='rdh'&&document.querySelector('#queue .queue_entry'),null,{timeout:35000});
      const allow=page.getByRole('button',{name:'Allow',exact:true});
      if(await allow.count()===1&&await allow.isVisible())await allow.click({timeout:5000});
-     await page.waitForFunction(()=>window.__rdhPlaylistMetaFix?.version==='1.1.1'&&document.querySelector('#queue .rdh-featured .rdh-url-line'),null,{timeout:25000});
+     await page.waitForFunction(()=>window.__rdhPlaylistMetaFix?.version==='1.1.2'&&document.querySelector('#queue .rdh-featured .rdh-url-line'),null,{timeout:25000});
      break;
     }catch(e){if(i===3)throw e}
    }
@@ -54,10 +54,13 @@ try{
    assert.equal(state.publicGroups,1,'Unexpected duplicate public group');
    assert.equal(state.copyLabel,'Copy video URL');
    assert.equal(state.openLabel,'Open video');
-   assert.ok(state.uploader&&state.publicRow&&Math.abs(state.uploader.y+state.uploader.h/2-state.publicRow.y-state.publicRow.h/2)<10,'Source actions not on uploader row');
+   const center=r=>r.y+r.h/2;
+   assert.ok(state.title&&state.publicRow&&Math.abs(center(state.title)-center(state.publicRow))<10,'Public actions not beside title');
+   assert.ok(state.publicRow.x>=state.title.x+state.title.w-2,'Public actions overlap title');
+   assert.ok(state.uploader&&center(state.uploader)>center(state.title),'Uploader not on second row');
    assert.ok(state.row.h<=80,'Featured row unexpectedly tall');
-   if(state.clock)assert.ok(Math.abs(state.clock.y+state.clock.h/2-state.publicRow.y-state.publicRow.h/2)<10,'Countdown not on same line');
-   if(moderator)assert.ok(state.moderatorToolbar,'Moderator controls missing');
+   if(state.clock)assert.ok(Math.abs(center(state.clock)-center(state.uploader))<10,'Countdown not on uploader row');
+   if(moderator){assert.ok(state.moderatorToolbar&&state.toolbar,'Moderator controls missing');assert.ok(Math.abs(center(state.toolbar)-center(state.uploader))<10,'Moderator controls not on second row');}
    else assert.ok(!state.moderatorToolbar,'Unexpected visible moderator toolbar for guest');
    await context.grantPermissions(['clipboard-read','clipboard-write'],{origin});
    await row.locator('.rdh-video-url-pill').click({timeout:5000});

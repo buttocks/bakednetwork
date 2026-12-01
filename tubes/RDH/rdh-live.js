@@ -683,14 +683,14 @@ w.addEventListener("paste",e=>{
 },true);
 })(window,document);
 
-/* RDH playlist layout and countdown fix v1.0.0.
+/* RDH playlist layout and countdown fix v1.1.0.
  * Append after the existing RDH custom JavaScript. Remove this block to revert.
  * Only modifies presentation in the RDH channel; never changes queue contents.
  */
 (function (w, d) {
   'use strict';
   if (!/^\/(tv|r)\/rdh\/?$/i.test(w.location.pathname) || w.__rdhPlaylistMetaFix) return;
-  w.__rdhPlaylistMetaFix = { version: '1.0.0' };
+  w.__rdhPlaylistMetaFix = { version: '1.1.0' };
   const style = d.createElement('style');
   style.id = 'rdh-playlist-meta-fix';
   style.textContent = `
@@ -729,6 +729,76 @@ w.addEventListener("paste",e=>{
     }
     #queue .queue_entry .rdh-fixed-button:hover,
     #queue .queue_entry .rdh-fixed-button:focus-visible { color: white; background: #194653; border-color: #7df3ff; }
+    /* Override the native multi-column grid only for compact rows. */
+    #queue li.queue_entry.rdh-compact-row {
+      display: grid !important; grid-template-columns: minmax(0, 1fr) !important;
+      grid-template-rows: auto auto !important; grid-auto-rows: auto !important;
+      grid-template-areas: none !important; align-items: center !important;
+      row-gap: 1px !important; column-gap: 0 !important;
+      min-height: 0 !important; height: auto !important;
+    }
+    #queue li.queue_entry.rdh-compact-row > * {
+      grid-column: 1 / -1 !important; grid-row: auto !important; grid-area: auto / 1 / auto / -1 !important;
+      min-width: 0 !important;
+    }
+    #queue li.queue_entry.rdh-compact-row > .rdh-compact-titleline {
+      display: flex !important; align-items: center !important; gap: 5px !important;
+      width: 100% !important; margin: 0 !important; padding: 0 !important;
+      height: auto !important; min-height: 23px !important;
+    }
+    #queue li.queue_entry.rdh-compact-row .rdh-compact-titleline > .qe_title {
+      flex: 1 1 0 !important; min-width: 0 !important; width: auto !important; max-width: none !important;
+      display: block !important; overflow: hidden !important; text-overflow: ellipsis !important;
+      white-space: nowrap !important; float: none !important; margin: 0 !important;
+    }
+    #queue li.queue_entry.rdh-compact-row .rdh-compact-titleline > .qe_time {
+      float: none !important; flex: 0 0 auto !important; margin: 0 0 0 auto !important;
+      white-space: nowrap !important;
+    }
+    #queue li.queue_entry.rdh-compact-row .rdh-compact-titleline > .rdh-compact-controls {
+      display: none !important; float: none !important; clear: none !important;
+      width: auto !important; min-width: 0 !important; max-width: 68% !important;
+      margin: 0 !important; padding: 0 !important; height: auto !important;
+      flex: 0 1 auto !important; align-items: center !important; flex-wrap: nowrap !important;
+      overflow-x: auto !important; overflow-y: hidden !important; scrollbar-width: thin;
+      white-space: nowrap !important;
+    }
+    #queue li.queue_entry.rdh-compact-row:hover .rdh-compact-titleline > .rdh-compact-controls,
+    #queue li.queue_entry.rdh-compact-row:focus-within .rdh-compact-titleline > .rdh-compact-controls {
+      display: inline-flex !important;
+    }
+    #queue li.queue_entry.rdh-compact-row .rdh-compact-controls > .btn,
+    #queue li.queue_entry.rdh-compact-row .rdh-compact-controls > button,
+    #queue li.queue_entry.rdh-compact-row .rdh-compact-controls > a {
+      display: inline-flex !important; align-items: center !important; float: none !important;
+      flex: 0 0 auto !important; min-width: 0 !important; width: auto !important;
+      white-space: nowrap !important; padding: 1px 4px !important;
+      margin: 0 !important; line-height: 18px !important; height: 22px !important;
+    }
+    #queue li.queue_entry.rdh-compact-row .rdh-compact-controls .qbtn-original { padding-inline: 3px !important; }
+    #queue li.queue_entry.rdh-compact-row .native-queue-details,
+    #queue li.queue_entry.rdh-compact-row .rdh-fixed-details {
+      display: flex !important; flex-wrap: nowrap !important; align-items: center !important;
+      justify-content: flex-start !important; gap: 2px 8px !important;
+      min-height: 19px !important; padding: 0 !important; margin: 0 !important;
+      width: 100% !important; min-width: 0 !important;
+    }
+    #queue li.queue_entry.rdh-compact-row .rdh-fixed-meta {
+      flex: 0 0 auto !important; flex-wrap: nowrap !important; gap: 3px !important;
+    }
+    #queue li.queue_entry.rdh-compact-row .rdh-fixed-actions { display: none !important; }
+    #queue li.queue_entry.rdh-compact-row .native-queue-uploader {
+      flex: 0 0 auto !important; width: auto !important; max-width: 100% !important;
+      margin: 0 !important; white-space: nowrap !important;
+    }
+    #queue li.queue_entry.rdh-compact-row > .qe_clear,
+    #queue li.queue_entry.rdh-compact-row .rdh-compact-empty { display: none !important; }
+    @media (hover:none), (pointer:coarse) {
+      #queue li.queue_entry.rdh-compact-row .rdh-compact-titleline > .rdh-compact-controls {
+        display: inline-flex !important; max-width: 57% !important;
+      }
+      #queue li.queue_entry.rdh-compact-row .rdh-compact-controls > .btn { min-height: 32px !important; }
+    }
     #queue .queue_entry .rdh-hidden-native-time { display: none !important; }
     @media (hover: none), (pointer: coarse) {
       #queue .queue_entry .rdh-fixed-actions { visibility: visible; }
@@ -802,6 +872,48 @@ w.addEventListener("paste",e=>{
     open.addEventListener('click', e => e.stopPropagation());
     actions.append(copy, open); meta.append(actions);
   }
+  function compactRow(row) {
+    const title = row.querySelector('.qe_title'), time = row.querySelector('.qe_time');
+    if (!title || !time) return;
+    const original = row.querySelector('a.qbtn-original,button.qbtn-original');
+    if (original) {
+      original.setAttribute('aria-label','Open original video');
+      original.setAttribute('title','Open original video');
+      // Keep the actual icon and event handlers; replace only the label.
+      for (const node of [...original.childNodes]) {
+        if (node.nodeType === 3 && /open\s+original/i.test(node.textContent)) node.textContent = ' Original';
+        else if (node.nodeType === 1 && !node.matches('i,svg,.glyphicon,.fa,[class*="icon"]') && /^\s*open\s+original\s*$/i.test(node.textContent)) node.textContent = 'Original';
+      }
+    }
+    const probe = original || row.querySelector('.qbtn-play,.qbtn-next,.qbtn-delete,.qbtn-tmp');
+    if (!probe) return;
+    let controls = probe.closest('.btn-group,.native-queue-actions,.native-queue-buttons');
+    if (!controls || controls===row || !row.contains(controls) || controls.contains(title) || controls.contains(time)) return;
+    // If buttons are nested in a native actions wrapper, move that entire wrapper.
+    const outer = controls.parentElement;
+    if (outer && outer !== row && outer.matches('.native-queue-actions,.native-queue-buttons') && !outer.contains(title) && !outer.contains(time)) controls = outer;
+    let line = row.querySelector('.rdh-compact-titleline');
+    const oldParents = [title.parentElement,time.parentElement,controls.parentElement];
+    if (!line) {
+      line = d.createElement('div'); line.className = 'rdh-compact-titleline';
+      let root=title;
+      while(root.parentElement && root.parentElement!==row)root=root.parentElement;
+      if(root.parentElement!==row)return;
+      row.insertBefore(line,root);
+    }
+    controls.classList.add('rdh-compact-controls');
+    if(title.parentElement!==line)line.prepend(title);
+    if(controls.parentElement!==line)line.append(controls);
+    if(time.parentElement!==line || line.lastElementChild!==time)line.append(time);
+    row.classList.add('rdh-compact-row');
+    for (const parent of oldParents) {
+      if (!parent || parent===row || parent===line || !row.contains(parent)) continue;
+      if (!parent.textContent.trim() && !parent.querySelector('button,a,input,img,svg')) parent.classList.add('rdh-compact-empty');
+    }
+    // Native Original is available for all rows, so do not add duplicate source buttons.
+    const meta=row.querySelector('.rdh-fixed-meta');
+    meta?.querySelector('.rdh-fixed-actions')?.remove();
+  }
   function updateRow(row, label, native) {
     let meta = row.querySelector('.rdh-fixed-meta');
     const host = row.querySelector('.native-queue-details') || native?.el.parentElement || row;
@@ -812,7 +924,8 @@ w.addEventListener("paste",e=>{
     if (!clock) { clock = d.createElement('span'); clock.className = 'rdh-fixed-clock'; meta.prepend(clock); }
     if (clock.textContent !== label) clock.textContent = label;
     if (native?.el && !native.el.contains(meta)) native.el.classList.add('rdh-hidden-native-time');
-    setActions(meta, row);
+    compactRow(row);
+    if(!row.classList.contains('rdh-compact-row')) setActions(meta, row);
   }
   let anchor = null, attached = null;
   function attachSocket() {
@@ -845,6 +958,7 @@ w.addEventListener("paste",e=>{
     let eta = remaining;
     for (let i = 0; i < rows.length; i++) {
       const row = rows[i];
+      compactRow(row);
       if (i < active) {
         row.querySelector('.rdh-fixed-meta')?.remove();
         row.querySelectorAll('.rdh-hidden-native-time').forEach(el => el.classList.remove('rdh-hidden-native-time'));
@@ -857,6 +971,10 @@ w.addEventListener("paste",e=>{
     }
   }
   function safeTick() { try { tick(); } catch (error) { console.warn('[RDH playlist fix]', error); } }
+  // Native action groups are created lazily in some Baked layouts.
+  const refreshCompact = e => { const row=e.target?.closest?.(rowsSelector); if(row) w.requestAnimationFrame(()=>compactRow(row)); };
+  d.addEventListener('pointerover', refreshCompact, true);
+  d.addEventListener('focusin', refreshCompact, true);
   safeTick();
   w.setInterval(safeTick, 1000);
 })(window, document);

@@ -1,0 +1,29 @@
+{
+  "channel": "WID",
+  "directory": "tubes/WID",
+  "status": "originals-recovered",
+  "adminVerified": true,
+  "local": {
+    "js": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "css": {
+      "bytes": 2695,
+      "sha256": "787ec8aa3bd1b96bff902e03d763308f805e5b8e14c4284d9991cfc0f4323fab"
+    }
+  },
+  "external": {
+    "js": true,
+    "css": true
+  },
+  "sources": {
+    "js": {
+      "status": "empty"
+    },
+    "css": {
+      "status": "public-visitor-copy",
+      "sha256": "787ec8aa3bd1b96bff902e03d763308f805e5b8e14c4284d9991cfc0f4323fab"
+    }
+  }
+}

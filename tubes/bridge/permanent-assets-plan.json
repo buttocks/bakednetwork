@@ -2,24 +2,24 @@
   "schema": 1,
   "channels": [
     {
-      "channel": "NJPWALT",
+      "channel": "beavisnbutthead",
       "before": {
-        "js": "7f0fd82634096400cebd6d8db6c2e733eaa4dea4c3a99b96d6b4f39a6fa2d59e",
-        "css": "7a5cdaaebcaeb9639b830d30739decd2f35cb73dbb0a55b91f3b0bacd00b14f8",
+        "js": "75fc417ea29036152566963c57f25a0812ad80edfacd24369ca09fbf93f4d285",
+        "css": "ed2e26b077f379f7457bc0eda3e4155a4bb9eb9b745eec6ae7f0edef1242c6ab",
         "externaljs": "",
         "externalcss": ""
       },
       "assets": {
-        "js": "tubes/NJPW/secondary/NJPWALT/njpwalt-live.js",
-        "css": "tubes/NJPW/secondary/NJPWALT/njpwalt-live.css"
+        "js": "tubes/BeavisButthead/beavisnbutthead-live.js",
+        "css": "tubes/BeavisButthead/beavisnbutthead-live.css"
       },
       "assetHashes": {
-        "js": "7f0fd82634096400cebd6d8db6c2e733eaa4dea4c3a99b96d6b4f39a6fa2d59e",
-        "css": "7a5cdaaebcaeb9639b830d30739decd2f35cb73dbb0a55b91f3b0bacd00b14f8"
+        "js": "7455ec32d601d547cca104e782e67f7d2ae5dd7b005b630280c56279b76250ca",
+        "css": "49ad1e8d0d8fad8a1b81bd949dadeef2f10cc0192b9733b47496332a792f0795"
       },
       "backups": {
-        "js": "tubes/NJPW/secondary/NJPWALT/njpwalt-live.js",
-        "css": "tubes/NJPW/secondary/NJPWALT/njpwalt-live.css"
+        "js": "tubes/BeavisButthead/channel.js",
+        "css": "tubes/BeavisButthead/original-public.css"
       }
     }
   ]

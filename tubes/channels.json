@@ -15,9 +15,9 @@
       "slug": "beavisnbutthead",
       "directory": "tubes/BeavisButthead",
       "stage": "established",
-      "adminVerified": false,
-      "backupVerified": false,
-      "skinReview": "existing-header-reskin-pending",
+      "adminVerified": true,
+      "backupVerified": true,
+      "skinReview": "permanent-assets-reviewed",
       "feedAlias": "Beavis & Butt-Head"
     },
     {

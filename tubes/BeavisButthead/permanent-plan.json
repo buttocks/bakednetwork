@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "channels": [
+    {
+      "channel": "beavisnbutthead",
+      "before": {
+        "js": "75fc417ea29036152566963c57f25a0812ad80edfacd24369ca09fbf93f4d285",
+        "css": "ed2e26b077f379f7457bc0eda3e4155a4bb9eb9b745eec6ae7f0edef1242c6ab",
+        "externaljs": "",
+        "externalcss": ""
+      },
+      "assets": {
+        "js": "tubes/BeavisButthead/beavisnbutthead-live.js",
+        "css": "tubes/BeavisButthead/beavisnbutthead-live.css"
+      },
+      "assetHashes": {
+        "js": "7455ec32d601d547cca104e782e67f7d2ae5dd7b005b630280c56279b76250ca",
+        "css": "49ad1e8d0d8fad8a1b81bd949dadeef2f10cc0192b9733b47496332a792f0795"
+      },
+      "backups": {
+        "js": "tubes/BeavisButthead/channel.js",
+        "css": "tubes/BeavisButthead/original-public.css"
+      }
+    }
+  ]
+}

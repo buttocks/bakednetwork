@@ -15,12 +15,15 @@ async function connect(p,account){
    await p.goto('https://baked.live/tv/Wrestling',{waitUntil:'domcontentloaded',timeout:45000});
    await p.waitForFunction(account=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()===account&&window.CHANNEL?.name?.toLowerCase()==='wrestling',account,{timeout:30000});
    await p.waitForFunction(()=>typeof window.CHANNEL.css==='string'&&document.querySelector('#motd'),null,{timeout:15000});
+   // CHANNEL.css and the empty MOTD container can arrive before the MOTD event.
+   await p.waitForFunction(()=>typeof window.CHANNEL?.motd==='string'&&window.CHANNEL.motd.length>0,null,{timeout:25000});
+   await p.waitForFunction(sel=>document.querySelectorAll(sel).length===4,selector,{timeout:25000});
    const menus=await p.locator(selector).count();
    console.log('WT_OVERLAY_CONNECT '+JSON.stringify({account,attempt:i,menus}));
    assert.equal(menus,4,'Unexpected header structure');
    await p.waitForTimeout(1200);return;
   }catch(e){
-   const state=await p.evaluate(()=>({connected:!!window.socket?.connected,logged:!!window.CLIENT?.logged_in,account:window.CLIENT?.name||'',channel:window.CHANNEL?.name||'',hasCss:typeof window.CHANNEL?.css==='string',menus:document.querySelectorAll('#motd .wt-info-bar.wt-sections-v5>details').length,summaryCount:document.querySelectorAll('#motd summary').length})).catch(()=>({}));
+   const state=await p.evaluate(()=>({connected:!!window.socket?.connected,logged:!!window.CLIENT?.logged_in,account:window.CLIENT?.name||'',channel:window.CHANNEL?.name||'',hasCss:typeof window.CHANNEL?.css==='string',menus:document.querySelectorAll('#motd .wt-info-bar.wt-sections-v5>details').length,summaryCount:document.querySelectorAll('#motd summary').length,motdBytes:typeof window.CHANNEL?.motd==='string'?window.CHANNEL.motd.length:0,storedDetails:typeof window.CHANNEL?.motd==='string'?new DOMParser().parseFromString(window.CHANNEL.motd,'text/html').querySelectorAll('details').length:0,domDetails:document.querySelectorAll('details').length,headerClasses:[...document.querySelectorAll('#motd [class]')].map(e=>e.className).filter(x=>typeof x==='string'&&/^wt-/.test(x)).slice(0,12)})).catch(()=>({}));
    console.log('WT_OVERLAY_CONNECT '+JSON.stringify({account,attempt:i,...state,error:String(e.message||e).slice(0,150)}));
    if(i===4)throw e;
   }

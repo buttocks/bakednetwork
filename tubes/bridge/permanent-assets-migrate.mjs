@@ -30,7 +30,8 @@ for(const entry of plan.channels){
 const password=process.env.RDH_OWNER_PASSWORD;
 check(password,'Missing admin credential');
 const browser=await chromium.launch({channel:'chrome',headless:true});
-const page=await browser.newPage({viewport:{width:1440,height:1000}});
+let page;
+let writesStarted=false;
 const auth=(s,slug)=>s.connected&&s.loggedIn&&s.user?.toLowerCase()==='buttocks'&&s.channel?.toLowerCase()===slug.toLowerCase()&&Number(s.rank)>=3;
 const snapshot=()=>page.evaluate(()=>{const c=window.CHANNEL||{},u=window.CLIENT||{};return {channel:c.name,user:u.name,rank:u.rank,connected:!!window.socket?.connected,loggedIn:!!u.logged_in,js:c.js,css:c.css,externaljs:c.opts?.externaljs||'',externalcss:c.opts?.externalcss||'',motd:JSON.stringify(c.motd??null)}});
 async function ready(slug){
@@ -48,6 +49,7 @@ async function source(url){
 }
 async function save(slug,from,field,value){
  check(!denied.has(slug.toLowerCase())&&auth(from,slug),'Mutation denied');
+ writesStarted=true;
  console.log('MIGRATION_WRITE '+slug+' '+field);
  const eventResult=await page.evaluate(({from,slug,field,value})=>{
   const c=window.CHANNEL||{},u=window.CLIENT||{},o=c.opts||{};
@@ -83,9 +85,21 @@ async function run(entry){
   check(hash(await source(target['external'+k]))===hash(local),'Published asset mismatch');
   check(hash(local)===entry.assetHashes?.[k],'Asset changed after review');
  }
- await page.goto('https://baked.live/tv/'+encodeURIComponent(slug),{waitUntil:'domcontentloaded',timeout:45000});
- await ready(slug);
- const before=await snapshot();
+ let before;
+ for(let attempt=1;attempt<=3;attempt++){
+  try{
+   await page.goto('https://baked.live/tv/'+encodeURIComponent(slug),{waitUntil:'domcontentloaded',timeout:45000});
+   await ready(slug);
+   before=await snapshot();
+   break;
+  }catch(error){
+   const observed=await snapshot().catch(()=>({}));
+   console.log('MIGRATION_CONNECT '+slug+' '+JSON.stringify({attempt,connected:!!observed.connected,loggedIn:!!observed.loggedIn,accountMatches:observed.user?.toLowerCase()==='buttocks',channelMatches:observed.channel?.toLowerCase()===slug.toLowerCase(),rank:observed.rank??null,jsAvailable:typeof observed.js==='string',cssAvailable:typeof observed.css==='string'}));
+   if(attempt===3)throw Error('Connection or admin verification failed before any writes');
+   await page.waitForTimeout(1800);
+  }
+ }
+ check(auth(before,slug),'Admin not verified');
  if(fields.every(k=>before[k]===target[k]))return {channel:slug,status:'already-migrated'};
  check(hash(before.js)===entry.before.js&&hash(before.css)===entry.before.css&&before.externaljs===entry.before.externaljs&&before.externalcss===entry.before.externalcss,'Live configuration changed after review');
  for(const k of ['js','css']){
@@ -118,15 +132,26 @@ async function run(entry){
  }
 }
 try{
- await page.goto('https://baked.live/login',{waitUntil:'domcontentloaded',timeout:45000});
- const form=page.locator('form[action="/login"]').last();
- await form.locator('input[name="name"]').fill('buttocks');
- await form.locator('input[name="password"]').fill(password);
- await form.locator('button[type="submit"]').click();
- await page.waitForLoadState('domcontentloaded');
+ let failed=0;
  for(const entry of plan.channels){
-  const result=await run(entry);
-  console.log('TUBE_MIGRATION '+JSON.stringify(result));
+  writesStarted=false;
+  page=await browser.newPage({viewport:{width:1440,height:1000}});
+  try{
+   await page.goto('https://baked.live/login',{waitUntil:'domcontentloaded',timeout:45000});
+   const form=page.locator('form[action="/login"]').last();
+   await form.locator('input[name="name"]').fill('buttocks');
+   await form.locator('input[name="password"]').fill(password);
+   await form.locator('button[type="submit"]').click();
+   await page.waitForLoadState('domcontentloaded');
+   const result=await run(entry);
+   console.log('TUBE_MIGRATION '+JSON.stringify(result));
+  }catch(error){
+   failed++;
+   const safe=!writesStarted||error.message==='Migration failed; prior settings verified restored';
+   console.log('TUBE_MIGRATION '+JSON.stringify({channel:entry.channel,status:'not-migrated',reason:!writesStarted?'Pre-write checks or connection failed':safe?'Previous settings restored':'Rollback not confirmed'}));
+   if(!safe)throw error;
+  }finally{await page.close()}
  }
+ if(failed)process.exitCode=1;
 }catch(error){console.error('Migration stopped: '+error.message);process.exitCode=1}
 finally{await browser.close()}

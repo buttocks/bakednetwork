@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
+import {requireRegisteredChannel} from './registration-guard.mjs';
 
 const registry=JSON.parse(await fs.readFile('tubes/channels.json','utf8')).channels;
 const plan=JSON.parse(await fs.readFile('tubes/bridge/permanent-assets-plan.json','utf8'));
@@ -40,6 +41,7 @@ async function ready(slug){
  if(await allow.count()===1&&await allow.isVisible())await allow.click({timeout:5000});
  await page.waitForFunction(()=>typeof window.CHANNEL?.js==='string'&&typeof window.CHANNEL?.css==='string',null,{timeout:15000});
  await page.waitForTimeout(1500);
+ await requireRegisteredChannel(page);
  check(auth(await snapshot(),slug),'Admin not verified');
 }
 async function reload(slug){
@@ -51,6 +53,7 @@ async function reload(slug){
    check(auth(state,slug),'Admin not verified after reconnect');
    return state;
   }catch(e){
+   if(String(e.message).startsWith('Unregistered channel'))throw e;
    const observed=await snapshot().catch(()=>({}));
    console.log('MIGRATION_RECONNECT '+slug+' '+JSON.stringify({attempt,connected:!!observed.connected,loggedIn:!!observed.loggedIn,accountMatches:observed.user?.toLowerCase()==='buttocks',channelMatches:observed.channel?.toLowerCase()===slug.toLowerCase(),rank:observed.rank??null,jsAvailable:typeof observed.js==='string',cssAvailable:typeof observed.css==='string'}));
    if(attempt===4)throw Error('Independent persisted-settings verification unavailable after four reconnects');
@@ -67,10 +70,12 @@ async function source(url){
 }
 async function save(slug,from,field,value){
  check(!denied.has(slug.toLowerCase())&&auth(from,slug),'Mutation denied');
+ await requireRegisteredChannel(page);
  writesStarted=true;
  console.log('MIGRATION_WRITE '+slug+' '+field);
  const eventResult=await page.evaluate(({from,slug,field,value})=>{
   const c=window.CHANNEL||{},u=window.CLIENT||{},o=c.opts||{};
+  if(/This channel is not registered to a CyTube account/i.test(document.body?.innerText||'')||[...document.querySelectorAll('h1,h2,h3,h4,h5,h6,.alert-heading')].some(e=>e.getClientRects().length&&/^Unregistered channel$/i.test(e.textContent.trim())))throw Error('Unregistered channel — no writes');
   if(['rdh','grindhouse'].includes(slug.toLowerCase())||!window.socket?.connected||!u.logged_in||u.name?.toLowerCase()!=='buttocks'||Number(u.rank)<3||c.name?.toLowerCase()!==slug.toLowerCase()||c.js!==from.js||c.css!==from.css||JSON.stringify(c.motd??null)!==from.motd||(o.externaljs||'')!==from.externaljs||(o.externalcss||'')!==from.externalcss)throw Error('Concurrent change or permission mismatch');
   return new Promise(resolve=>{
    const socket=window.socket;
@@ -111,6 +116,7 @@ async function run(entry){
    before=await snapshot();
    break;
   }catch(error){
+   if(String(error.message).startsWith('Unregistered channel'))throw error;
    const observed=await snapshot().catch(()=>({}));
    console.log('MIGRATION_CONNECT '+slug+' '+JSON.stringify({attempt,connected:!!observed.connected,loggedIn:!!observed.loggedIn,accountMatches:observed.user?.toLowerCase()==='buttocks',channelMatches:observed.channel?.toLowerCase()===slug.toLowerCase(),rank:observed.rank??null,jsAvailable:typeof observed.js==='string',cssAvailable:typeof observed.css==='string'}));
    if(attempt===3)throw Error('Connection or admin verification failed before any writes');
@@ -166,7 +172,7 @@ try{
   }catch(error){
    failed++;
    const safe=!writesStarted||error.message==='Migration failed; prior settings verified restored';
-   console.log('TUBE_MIGRATION '+JSON.stringify({channel:entry.channel,status:'not-migrated',reason:!writesStarted?'Pre-write checks or connection failed':safe?'Previous settings restored':'Rollback not confirmed'}));
+   console.log('TUBE_MIGRATION '+JSON.stringify({channel:entry.channel,status:'not-migrated',reason:!writesStarted?(error.message.startsWith('Unregistered channel')?'Unregistered channel — skipped':'Pre-write checks or connection failed'):safe?'Previous settings restored':'Rollback not confirmed'}));
    if(!safe)throw error;
   }finally{await page.close()}
  }

@@ -1,7 +1,8 @@
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
-const targets=['ScaryTube','WID','WIDALT','WID1','WID2','WID3','WID4','WID5','WID6','WID7','WID8','WID9','WID10'];
+import {isUnregisteredChannel} from './registration-guard.mjs';
+const targets=['ScaryTube','WID','WIDALT','WID1','WID2','WID3'];
 const hash=s=>createHash('sha256').update(String(s??'').replace(/\r\n/g,'\n').trim()).digest('hex');
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const findings=[];
@@ -28,6 +29,7 @@ async function inspect(slug){
     await p.goto('https://baked.live/tv/'+slug,{waitUntil:'domcontentloaded',timeout:45000});
     await p.waitForFunction(s=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()==='buttman-gpt'&&window.CHANNEL?.name?.toLowerCase()===s.toLowerCase(),slug,{timeout:15000});
     await p.waitForTimeout(2000);
+    if(await isUnregisteredChannel(p)){row.status='unregistered-skip';console.log('WID_FAMILY '+JSON.stringify(row));return row;}
     state=await p.evaluate(()=>({slug:window.CHANNEL?.name,rank:Number(window.CLIENT?.rank||0),js:window.CHANNEL?.js,css:window.CHANNEL?.css,externaljs:window.CHANNEL?.opts?.externaljs||'',externalcss:window.CHANNEL?.opts?.externalcss||''}));
     if(state.rank>=3&&typeof state.js==='string'&&typeof state.css==='string')break;
    }catch{}

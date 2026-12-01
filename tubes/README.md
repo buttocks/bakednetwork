@@ -11,7 +11,7 @@ This directory is the source of truth for **all Baked.live tube administration**
 
 ## Safety and workflow
 
-1. Confirm per-tube admin permissions, record live state.
+1. Confirm the channel is registered and verify per-tube admin permissions, then record live state. If Baked.live displays **Unregistered channel** or **This channel is not registered to a CyTube account**, skip immediately. Temporary channels can grant admin rank but settings are forgotten on reload. Never register a channel automatically. Do not modify CSS, JS, MOTD, playlist or other settings in an unregistered channel; resume only after confirmed registration. Use `buttman-gpt` for read-only checks and `buttocks` for authorized writes and rollback.
 2. Create and verify a **private** complete backup: CSS, JS, MOTD, chat filters, macros/emote JSON, playlist and artwork references. Keep the downloaded ZIP out of public Git.
 3. Identify confirmed broken assets/emotes and only delete after preserving a restore list. Imgur `removed.png` redirects, confirmed 404/410, owner-confirmed Lensdump and known retired hosts may qualify. Treat rate limits and Postimages false failures as uncertain.
 4. Preserve current-playing playlist media and channel-specific features. Only refresh available iframe entries after reliable, repeated checks.

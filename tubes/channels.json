@@ -331,46 +331,6 @@
       "adminVerified": true,
       "backupVerified": false,
       "skinReview": "existing-assets-review"
-    },
-    {
-      "slug": "WID4",
-      "directory": "tubes/WID/secondary/WID4",
-      "stage": "onboarding",
-      "family": "WID",
-      "relationship": "secondary",
-      "adminVerified": true,
-      "backupVerified": false,
-      "skinReview": "no-custom-assets-configured"
-    },
-    {
-      "slug": "WID8",
-      "directory": "tubes/WID/secondary/WID8",
-      "stage": "onboarding",
-      "family": "WID",
-      "relationship": "secondary",
-      "adminVerified": true,
-      "backupVerified": false,
-      "skinReview": "no-custom-assets-configured"
-    },
-    {
-      "slug": "WID9",
-      "directory": "tubes/WID/secondary/WID9",
-      "stage": "onboarding",
-      "family": "WID",
-      "relationship": "secondary",
-      "adminVerified": true,
-      "backupVerified": false,
-      "skinReview": "no-custom-assets-configured"
-    },
-    {
-      "slug": "WID10",
-      "directory": "tubes/WID/secondary/WID10",
-      "stage": "onboarding",
-      "family": "WID",
-      "relationship": "secondary",
-      "adminVerified": true,
-      "backupVerified": false,
-      "skinReview": "no-custom-assets-configured"
     }
   ]
 }

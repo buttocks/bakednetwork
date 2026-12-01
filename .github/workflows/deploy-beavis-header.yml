@@ -1,13 +1,5 @@
 name: Beavis & Butt-Head channel skin
 on:
-  push:
-    branches: [main]
-    paths:
-      - tubes/BeavisButthead/header.html
-      - tubes/BeavisButthead/header.css
-      - tubes/BeavisButthead/beavis-butthead-logo.svg
-      - tubes/BeavisButthead/deploy-header.mjs
-      - .github/workflows/deploy-beavis-header.yml
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,58 @@
+[
+  {
+    "channel": "ajpw",
+    "selector": "#motd details.ajpw-rules",
+    "panel": ".ajpw-rules-content",
+    "count": 1,
+    "path": "tubes/AJPW/header-overlay.css"
+  },
+  {
+    "channel": "ddt",
+    "selector": "#motd .dds-bar > details",
+    "panel": ".dds-panel",
+    "count": 1,
+    "path": "tubes/DDT/header-overlay.css"
+  },
+  {
+    "channel": "DG",
+    "selector": "#motd .dgs-bar > details",
+    "panel": ".dgs-panel",
+    "count": 2,
+    "path": "tubes/DragonGate/header-overlay.css"
+  },
+  {
+    "channel": "indies",
+    "selector": "#motd .its-bar > details",
+    "panel": ".its-panel",
+    "count": 3,
+    "path": "tubes/Indies/header-overlay.css"
+  },
+  {
+    "channel": "joshi",
+    "selector": "#motd .jts-bar > details",
+    "panel": ".jts-panel",
+    "count": 1,
+    "path": "tubes/Joshi/header-overlay.css"
+  },
+  {
+    "channel": "joshi2",
+    "selector": "#motd .jts-bar > details",
+    "panel": ".jts-panel",
+    "count": 1,
+    "path": "tubes/Joshi/secondary/joshi2/header-overlay.css"
+  },
+  {
+    "channel": "NJPW",
+    "selector": "#motd details.njpw-house-rules",
+    "panel": "ol",
+    "count": 1,
+    "path": "tubes/NJPW/header-overlay.css"
+  },
+  {
+    "channel": "Wrestling4",
+    "selector": "#motd details:has(> .wts-panel)",
+    "panel": ".wts-panel",
+    "count": 3,
+    "path": "tubes/WrestleTube/secondary/Wrestling4/header-overlay.css"
+  }
+]

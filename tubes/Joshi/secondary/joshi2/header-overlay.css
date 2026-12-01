@@ -1,0 +1,6 @@
+/* joshi2: native header panels float; retain original appearance. */
+#motdwrap:has(.jts-bar > details),#motd:has(.jts-bar > details),#motdrow:has(.jts-bar > details){overflow:visible!important;position:relative!important;z-index:1020!important}
+#motdwrap #motd :is(.dds-bar,.dgs-bar,.its-bar,.jts-bar,.wts-bar,:has(> details > .wts-panel)){position:relative!important;overflow:visible!important;z-index:1020!important}
+#motdwrap #motd .jts-bar > details{position:static!important;flex:0 0 auto!important;order:0!important;overflow:visible!important}
+#motdwrap #motd .jts-bar > details[open]{padding-top:0!important;}
+#motdwrap #motd .jts-bar > details[open]>.jts-panel{position:absolute!important;top:calc(100% + 5px)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;z-index:1021!important;width:min(680px,calc(100vw - 32px),100%)!important;max-width:none!important;max-height:min(58vh,540px)!important;margin:0!important;overflow:auto!important;overscroll-behavior:contain;box-shadow:0 12px 32px #000b!important;box-sizing:border-box!important;pointer-events:auto!important}

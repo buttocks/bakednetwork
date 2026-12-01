@@ -295,32 +295,35 @@
     {
       "slug": "WIDALT",
       "directory": "tubes/WID/secondary/WIDALT",
-      "stage": "onboarding",
+      "stage": "established",
       "family": "WID",
       "relationship": "secondary",
       "adminVerified": true,
       "backupVerified": false,
-      "skinReview": "existing-assets-review"
+      "skinReview": "permanent-assets-verified",
+      "cssJsBackupVerified": true
     },
     {
       "slug": "WID2",
       "directory": "tubes/WID/secondary/WID2",
-      "stage": "onboarding",
+      "stage": "established",
       "family": "WID",
       "relationship": "secondary",
       "adminVerified": true,
       "backupVerified": false,
-      "skinReview": "existing-assets-review"
+      "skinReview": "permanent-assets-verified",
+      "cssJsBackupVerified": true
     },
     {
       "slug": "WID3",
       "directory": "tubes/WID/secondary/WID3",
-      "stage": "onboarding",
+      "stage": "established",
       "family": "WID",
       "relationship": "secondary",
       "adminVerified": true,
       "backupVerified": false,
-      "skinReview": "existing-assets-review"
+      "skinReview": "permanent-assets-verified",
+      "cssJsBackupVerified": true
     }
   ]
 }

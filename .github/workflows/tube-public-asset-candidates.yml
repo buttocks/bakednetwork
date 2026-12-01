@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/tube-public-asset-candidates.yml']
+    paths: ['.github/workflows/tube-public-asset-candidates.yml', 'tubes/bridge/prepare-public-asset-candidates.mjs']
 permissions:
   contents: read
 concurrency:

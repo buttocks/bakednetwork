@@ -1,4 +1,4 @@
-/* RDH v1.8.9: consolidated external-only GIPHY and playlist layout/timer fix. */
+/* RDH v1.8.10: consolidated external-only GIPHY and playlist layout/timer fix. */
 /* RDH custom-only channel layer. No Xaekai modules or native playlist overrides. */
 (function(w,d){
 "use strict";
@@ -7,7 +7,7 @@ function init(){
  if(!w.CHANNEL?.name||!w.CLIENT||!w.jQuery||!w.socket||!d.body)return false;
  if(w.__rdhCustomOnly)return true;
  const $=w.jQuery, RDH=w[w.CHANNEL.name]=w[w.CHANNEL.name]||{};
- w.__rdhCustomOnly={version:"1.8.9-public-top-row",ready:false};
+ w.__rdhCustomOnly={version:"1.8.10-mod-context-menu",ready:false};
  try{
      if (!RDH.favicon) {
         $("#favicon").remove();
@@ -688,14 +688,14 @@ w.addEventListener("paste",e=>{
 },true);
 })(window,document);
 
-/* RDH playlist layout and countdown fix v1.1.2.
+/* RDH playlist layout and countdown fix v1.1.3.
  * Append after the existing RDH custom JavaScript. Remove this block to revert.
  * Only modifies presentation in the RDH channel; never changes queue contents.
  */
 (function (w, d) {
   'use strict';
   if (!/^\/(tv|r)\/rdh\/?$/i.test(w.location.pathname) || w.__rdhPlaylistMetaFix) return;
-  w.__rdhPlaylistMetaFix = { version: '1.1.2' };
+  w.__rdhPlaylistMetaFix = { version: '1.1.3' };
   const style = d.createElement('style');
   style.id = 'rdh-playlist-meta-fix';
   style.textContent = `
@@ -787,9 +787,22 @@ w.addEventListener("paste",e=>{
       overflow-x: auto !important; overflow-y: hidden !important; scrollbar-width: thin;
       white-space: nowrap !important;
     }
-    #queue li.queue_entry.rdh-compact-row:hover .native-queue-details > .rdh-compact-controls,
-    #queue li.queue_entry.rdh-compact-row:focus-within .native-queue-details > .rdh-compact-controls {
+    /* Native playlist actions are closed by default, including during hover.
+       Only an authenticated moderator's explicit context-menu gesture opens them. */
+    #queue li.queue_entry:not(.rdh-mod-actions-open) .rdh-compact-controls,
+    #queue li.queue_entry:not(.rdh-mod-actions-open) .btn-group:has(.qbtn-play,.qbtn-next,.qbtn-delete,.qbtn-tmp,.qbtn-original,.qbtn-mark),
+    #queue li.queue_entry:not(.rdh-mod-actions-open) .native-queue-actions,
+    #queue li.queue_entry:not(.rdh-mod-actions-open) .native-queue-buttons {
+      display: none !important;
+    }
+    #queue.rdh-mod-actions-authorized li.queue_entry.rdh-compact-row.rdh-mod-actions-open .native-queue-details > .rdh-compact-controls {
       display: inline-flex !important;
+    }
+    #queue:not(.rdh-mod-actions-authorized) li.queue_entry .rdh-compact-controls,
+    #queue:not(.rdh-mod-actions-authorized) li.queue_entry .btn-group:has(.qbtn-play,.qbtn-next,.qbtn-delete,.qbtn-tmp,.qbtn-original,.qbtn-mark),
+    #queue:not(.rdh-mod-actions-authorized) li.queue_entry .native-queue-actions,
+    #queue:not(.rdh-mod-actions-authorized) li.queue_entry .native-queue-buttons {
+      display: none !important;
     }
     #queue li.queue_entry.rdh-compact-row .rdh-compact-controls > .btn,
     #queue li.queue_entry.rdh-compact-row .rdh-compact-controls > button,
@@ -819,8 +832,8 @@ w.addEventListener("paste",e=>{
     #queue li.queue_entry.rdh-compact-row > .qe_clear,
     #queue li.queue_entry.rdh-compact-row .rdh-compact-empty { display: none !important; }
     @media (hover:none), (pointer:coarse) {
-      #queue li.queue_entry.rdh-compact-row .native-queue-details > .rdh-compact-controls {
-        display: inline-flex !important; max-width: 57% !important;
+      #queue.rdh-mod-actions-authorized li.queue_entry.rdh-compact-row.rdh-mod-actions-open .native-queue-details > .rdh-compact-controls {
+        max-width: 57% !important;
       }
       #queue li.queue_entry.rdh-compact-row .rdh-compact-controls > .btn { min-height: 32px !important; }
     }
@@ -999,7 +1012,41 @@ w.addEventListener("paste",e=>{
       if (i > active) { const length = durationFor(row); eta = eta === null || length === null ? null : eta + length; }
     }
   }
-  function safeTick() { try { tick(); } catch (error) { console.warn('[RDH playlist fix]', error); } }
+  let openModRow = null;
+  function canModerate() {
+    return !!w.CLIENT?.logged_in && Number(w.CLIENT.rank) >= 2;
+  }
+  function closeModActions() {
+    if (openModRow) openModRow.classList.remove('rdh-mod-actions-open');
+    openModRow = null;
+    d.querySelectorAll('#queue .rdh-mod-actions-open').forEach(row=>row.classList.remove('rdh-mod-actions-open'));
+  }
+  function syncModAccess() {
+    const allowed=canModerate();
+    const queue=d.querySelector('#queue');
+    queue?.classList.toggle('rdh-mod-actions-authorized',allowed);
+    if (!allowed || (openModRow && !openModRow.isConnected)) closeModActions();
+    return allowed;
+  }
+  d.addEventListener('contextmenu',e=>{
+    const row=e.target?.closest?.(rowsSelector);
+    if (!row || !syncModAccess()) return;
+    if (e.target.closest('.rdh-url-line,.rdh-compact-controls,input,textarea')) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const wasOpen=row===openModRow;
+    closeModActions();
+    if(wasOpen)return;
+    compactRow(row);
+    openModRow=row;
+    row.classList.add('rdh-mod-actions-open');
+    w.requestAnimationFrame(()=>{if(openModRow===row&&syncModAccess())compactRow(row)});
+  },true);
+  d.addEventListener('pointerdown',e=>{
+    if(openModRow && !openModRow.contains(e.target))closeModActions();
+  },true);
+  d.addEventListener('keydown',e=>{if(e.key==='Escape')closeModActions()},true);
+  function safeTick() { try { syncModAccess(); tick(); } catch (error) { console.warn('[RDH playlist fix]', error); } }
   // Native action groups are created lazily in some Baked layouts.
   const refreshCompact = e => { const row=e.target?.closest?.(rowsSelector); if(row) w.requestAnimationFrame(()=>compactRow(row)); };
   d.addEventListener('pointerover', refreshCompact, true);

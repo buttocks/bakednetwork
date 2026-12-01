@@ -28,8 +28,22 @@ try{
   }catch(e){if(i===3)throw e}
  }
  assert.ok(intercepted,'Candidate asset not loaded');
+ await page.waitForFunction(()=>document.querySelector('#queue .queue_entry.rdh-featured'),null,{timeout:30000});
+ const featured=page.locator('#queue .queue_entry.rdh-featured').first();
+ await featured.evaluate(e=>e.scrollIntoView({block:'center'}));
+ await featured.hover({timeout:5000});await page.waitForTimeout(1800);
+ // Report only DOM structure and geometry, never user chat or media URLs.
+ const structure=await featured.evaluate(e=>{
+  function describe(n,depth=0){
+   if(depth>5)return null;
+   const r=n.getBoundingClientRect(),style=getComputedStyle(n);
+   return {tag:n.tagName,classes:n.className,display:style.display,position:style.position,flex:style.flex,width:Math.round(r.width),height:Math.round(r.height),children:[...n.children].slice(0,30).map(x=>describe(x,depth+1)).filter(Boolean)};
+  }
+  return describe(e);
+ });
+ console.log('RDH_FEATURED_STRUCTURE '+JSON.stringify(structure));
  const selector='#queue .queue_entry.rdh-featured.rdh-compact-row';
- const count=await page.locator(selector).count();assert.ok(count,'No featured compact rows');
+ const count=await page.locator(selector).count();assert.ok(count,'No featured compact rows after hover');
  const checks=[];
  for(const width of [1440,1100,900]){
   await page.setViewportSize({width,height:1000});

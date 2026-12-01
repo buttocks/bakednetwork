@@ -501,3 +501,38 @@ body:has(#motd .bbtv-banner) li.queue_entry.queue_active{background:#725030!impo
 body:has(#motd .bbtv-banner) li.queue_entry .qe_title{color:#fff8e4!important}
 body:has(#motd .bbtv-banner) :is(#leftpane,#rightpane,#videowrap,#motdwrap,#chatwrap,#queue) .btn-default{background:#f2ce4d!important;border-color:#292b24!important;color:#25231e!important}
 body:has(#motd .bbtv-banner) :is(#leftpane,#rightpane,#videowrap,#motdwrap,#chatwrap,#queue) .btn-default:hover{background:#ffea85!important;color:#25231e!important}
+
+/* Beavis & Butt-Head — header-matched transparency.
+   Paint translucent surfaces once, not on their enclosing columns as well.
+   Preserve the approved banner, navigation, video, text and button colors. */
+body:has(#motd .bbtv-banner):not(.cinemachat) :is(#leftpane,#rightpane,#chatwrap,#mainpage,#queuewrap,#playlistwrap,#pollwrap){
+ background:transparent!important;
+}
+body:has(#motd .bbtv-banner):not(.cinemachat) :is(#messagebuffer,#userlist){
+ background:rgba(35,63,69,.86)!important;
+}
+body:has(#motd .bbtv-banner):not(.cinemachat) #messagebuffer > div:not([class*="server-msg"]):not([class*="highlight"]):not([class*="mention"]):not(.alert){
+ background-color:transparent!important;
+}
+body:has(#motd .bbtv-banner):not(.cinemachat) :is(#chatheader,#videowrap-header,#currenttitle){
+ background:rgba(33,108,117,.90)!important;
+}
+body:has(#motd .bbtv-banner):not(.cinemachat) #chatinput,
+body:has(#motd .bbtv-banner):not(.cinemachat) #chatline{
+ background:rgba(20,27,32,.87)!important;color:#fff9e6!important;
+}
+body:has(#motd .bbtv-banner):not(.cinemachat) :is(#queue,#plmeta){
+ background:transparent!important;
+}
+body:has(#motd .bbtv-banner):not(.cinemachat) #queue li.queue_entry{
+ background:rgba(49,84,90,.86)!important;
+}
+body:has(#motd .bbtv-banner):not(.cinemachat) #queue li.queue_entry.queue_active{
+ background:rgba(114,80,48,.90)!important;
+}
+body:has(#motd .bbtv-banner):not(.cinemachat) #pollwrap :is(.well,.poll,.panel){
+ background:rgba(22,47,53,.86)!important;
+}
+body:has(#motd .bbtv-banner):not(.cinemachat) #pollwrap :is(.panel-heading,.panel-body,.panel-footer,.poll-menu){
+ background:transparent!important;
+}

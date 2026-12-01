@@ -1,0 +1,30 @@
+name: Verify Beavis translucent panels
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/beavis-panel-opacity.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      BAKED_LIVE_PASSWORD: ${{ secrets.BAKED_LIVE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Verify published stylesheet
+        run: |
+          for i in {1..40}; do
+            if curl -fsS --max-time 15 https://buttocks.github.io/bakednetwork/tubes/BeavisButthead/beavisnbutthead-live.css -o /tmp/beavis.css && cmp -s /tmp/beavis.css tubes/BeavisButthead/beavisnbutthead-live.css; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - run: node tubes/BeavisButthead/verify-skin.mjs --live

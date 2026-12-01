@@ -23,14 +23,14 @@ jobs:
         with:
           name: public-tube-asset-candidates
           path: reviewed-artifact
-          run-id: '46596890714'
+          run-id: '46600098246'
           github-token: ${{ github.token }}
       - run: node tubes/bridge/stage-reviewed-assets.mjs
       - name: Commit reviewed source to staging branch only
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git switch -c reviewed-tube-assets-batch1
-          git add tubes/MTV/mtv-live.js tubes/MTV/mtv-live.css tubes/NWA-TNA/nwa-tna-live.js tubes/NWA-TNA/nwa-tna-live.css tubes/Shoot/shoot-live.js tubes/Shoot/shoot-live.css
-          git commit -m 'Preserve exact reviewed public CSS and JS for MTV NWA-TNA and Shoot'
-          git push origin HEAD:refs/heads/reviewed-tube-assets-batch1
+          git switch -c reviewed-tube-assets-batch2
+          git add tubes/NJPW/secondary/NJPWALT/njpwalt-live.js tubes/NJPW/secondary/NJPWALT/njpwalt-live.css
+          git commit -m 'Preserve exact reviewed public CSS and JS for NJPWALT'
+          git push origin HEAD:refs/heads/reviewed-tube-assets-batch2

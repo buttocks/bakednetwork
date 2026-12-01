@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 const plan=JSON.parse(await fs.readFile('tubes/bridge/permanent-assets-plan.json','utf8'));
-const expected=['MTV','NWA-TNA','shoot'];
+const expected=['NJPWALT'];
 const norm=s=>s.replace(/\r\n/g,'\n').trim();
 const sha=s=>createHash('sha256').update(norm(s)).digest('hex');
 if(JSON.stringify(plan.channels.map(c=>c.channel))!==JSON.stringify(expected))throw Error('Unexpected reviewed batch');

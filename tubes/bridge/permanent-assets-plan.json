@@ -2,66 +2,24 @@
   "schema": 1,
   "channels": [
     {
-      "channel": "MTV",
+      "channel": "NJPWALT",
       "before": {
-        "js": "f8119240b328f62ef357acc27f6255cae47977fb8fbb4c62f1f8fd3a03a2a1c0",
-        "css": "6641ada2e3e39a7921644f467eaca47741aead55271242594c0cb4fb52bff227",
+        "js": "7f0fd82634096400cebd6d8db6c2e733eaa4dea4c3a99b96d6b4f39a6fa2d59e",
+        "css": "7a5cdaaebcaeb9639b830d30739decd2f35cb73dbb0a55b91f3b0bacd00b14f8",
         "externaljs": "",
         "externalcss": ""
       },
       "assets": {
-        "js": "tubes/MTV/mtv-live.js",
-        "css": "tubes/MTV/mtv-live.css"
+        "js": "tubes/NJPW/secondary/NJPWALT/njpwalt-live.js",
+        "css": "tubes/NJPW/secondary/NJPWALT/njpwalt-live.css"
       },
       "assetHashes": {
-        "js": "f8119240b328f62ef357acc27f6255cae47977fb8fbb4c62f1f8fd3a03a2a1c0",
-        "css": "6641ada2e3e39a7921644f467eaca47741aead55271242594c0cb4fb52bff227"
+        "js": "7f0fd82634096400cebd6d8db6c2e733eaa4dea4c3a99b96d6b4f39a6fa2d59e",
+        "css": "7a5cdaaebcaeb9639b830d30739decd2f35cb73dbb0a55b91f3b0bacd00b14f8"
       },
       "backups": {
-        "js": "tubes/MTV/mtv-live.js",
-        "css": "tubes/MTV/mtv-live.css"
-      }
-    },
-    {
-      "channel": "NWA-TNA",
-      "before": {
-        "js": "c467498ce7d231139cbff182735de9d3a4da134a09b27d92a6c787e99e9c596b",
-        "css": "10dbb9dd901fc40dcc85af9befeee76370b1ca0f1e7ee0d133e3c14ab1224869",
-        "externaljs": "",
-        "externalcss": ""
-      },
-      "assets": {
-        "js": "tubes/NWA-TNA/nwa-tna-live.js",
-        "css": "tubes/NWA-TNA/nwa-tna-live.css"
-      },
-      "assetHashes": {
-        "js": "c467498ce7d231139cbff182735de9d3a4da134a09b27d92a6c787e99e9c596b",
-        "css": "10dbb9dd901fc40dcc85af9befeee76370b1ca0f1e7ee0d133e3c14ab1224869"
-      },
-      "backups": {
-        "js": "tubes/NWA-TNA/nwa-tna-live.js",
-        "css": "tubes/NWA-TNA/nwa-tna-live.css"
-      }
-    },
-    {
-      "channel": "shoot",
-      "before": {
-        "js": "7b87ec98f98163479591ca6cacc9f155a7b5139eaab260d931d625bd671e3fe4",
-        "css": "66c27e3d8d5aac966bb5ff1b4e0a8b7ffd03bd59cecb3ef2c1aad4fc92ca204a",
-        "externaljs": "",
-        "externalcss": ""
-      },
-      "assets": {
-        "js": "tubes/Shoot/shoot-live.js",
-        "css": "tubes/Shoot/shoot-live.css"
-      },
-      "assetHashes": {
-        "js": "7b87ec98f98163479591ca6cacc9f155a7b5139eaab260d931d625bd671e3fe4",
-        "css": "66c27e3d8d5aac966bb5ff1b4e0a8b7ffd03bd59cecb3ef2c1aad4fc92ca204a"
-      },
-      "backups": {
-        "js": "tubes/Shoot/shoot-live.js",
-        "css": "tubes/Shoot/shoot-live.css"
+        "js": "tubes/NJPW/secondary/NJPWALT/njpwalt-live.js",
+        "css": "tubes/NJPW/secondary/NJPWALT/njpwalt-live.css"
       }
     }
   ]

@@ -1,0 +1,27 @@
+name: Recover historical tube assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tube-historical-assets.yml']
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check tubes/bridge/find-historical-assets.mjs
+      - run: node tubes/bridge/find-historical-assets.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-asset-matches
+          path: historical-asset-matches.json
+          retention-days: 30

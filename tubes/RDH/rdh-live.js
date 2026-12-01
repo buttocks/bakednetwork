@@ -1,4 +1,4 @@
-/* RDH v1.8.6: consolidated external-only GIPHY and playlist layout/timer fix. */
+/* RDH v1.8.8: consolidated external-only GIPHY and playlist layout/timer fix. */
 /* RDH custom-only channel layer. No Xaekai modules or native playlist overrides. */
 (function(w,d){
 "use strict";
@@ -7,7 +7,7 @@ function init(){
  if(!w.CHANNEL?.name||!w.CLIENT||!w.jQuery||!w.socket||!d.body)return false;
  if(w.__rdhCustomOnly)return true;
  const $=w.jQuery, RDH=w[w.CHANNEL.name]=w[w.CHANNEL.name]||{};
- w.__rdhCustomOnly={version:"1.8.6-external-only",ready:false};
+ w.__rdhCustomOnly={version:"1.8.8-public-source-controls",ready:false};
  try{
      if (!RDH.favicon) {
         $("#favicon").remove();
@@ -390,18 +390,18 @@ function urlFor(row){
 function placeSourceLinks(row,line){
  // Keep source links in the uploader details, separate from native actions.
  const details=row.querySelector(".native-queue-details");
- const uploader=details?.querySelector(".rdh-attribution-group,.native-queue-uploader")||details;
- if(details){if(uploader===details)details.append(line);else uploader.after(line);return}
+ // Keep one public control group in the metadata row, independent of moderator buttons.
+ if(details){if(line.parentElement!==details)details.append(line);return}
  // Older playlist markup has no details row; use the attribution fallback.
  const attribution=[...row.querySelectorAll("span,div,small,p")].filter(el=>!el.closest(".btn-group,.rdh-url-line")&&/^\s*Added by\s*:/i.test(el.textContent)&&el.textContent.trim().length<130&&el.getClientRects().length).sort((a,b)=>a.textContent.length-b.textContent.length).find(el=>!el.querySelector(".qe_title"));
- if(!attribution){line.classList.add("rdh-url-fallback");row.append(line);return}
+ if(!attribution){line.classList.add("rdh-url-fallback");if(line.parentElement!==row)row.append(line);return}
  let group=attribution.querySelector(":scope > .rdh-attribution-group");
  if(!group){
   group=d.createElement("span");group.className="rdh-attribution-group";
   const nodes=[...attribution.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()||n.nodeType===1&&!n.matches(".btn-group,.rdh-url-line")&&!n.querySelector("button,a.btn,.btn-group"));
   if(nodes.length){attribution.insertBefore(group,nodes[0]);for(const n of nodes)group.append(n)}else attribution.prepend(group);
  }
- group.append(line);
+ if(line.parentElement!==group)group.append(line);
 }
 function ensure(row){
  if(!row?.matches("#queue .queue_entry.rdh-featured"))return null;
@@ -683,21 +683,40 @@ w.addEventListener("paste",e=>{
 },true);
 })(window,document);
 
-/* RDH playlist layout and countdown fix v1.1.0.
+/* RDH playlist layout and countdown fix v1.1.1.
  * Append after the existing RDH custom JavaScript. Remove this block to revert.
  * Only modifies presentation in the RDH channel; never changes queue contents.
  */
 (function (w, d) {
   'use strict';
   if (!/^\/(tv|r)\/rdh\/?$/i.test(w.location.pathname) || w.__rdhPlaylistMetaFix) return;
-  w.__rdhPlaylistMetaFix = { version: '1.1.0' };
+  w.__rdhPlaylistMetaFix = { version: '1.1.1' };
   const style = d.createElement('style');
   style.id = 'rdh-playlist-meta-fix';
   style.textContent = `
-    #queue .queue_entry .rdh-url-line.rdh-url-line,
-    #queue .queue_entry.rdh-featured:hover .rdh-url-line.rdh-url-line,
-    #queue .queue_entry.rdh-featured:focus-within .rdh-url-line.rdh-url-line {
-      display: none !important; visibility: hidden !important; pointer-events: none !important;
+    /* Featured-show source actions are public, independent of native mod permissions. */
+    #queue li.queue_entry.rdh-featured .rdh-url-line {
+      order: 3 !important; align-items: center !important; gap: 4px !important;
+      flex: 0 1 auto !important; flex-wrap: nowrap !important; min-width: 0 !important;
+      margin: 0 !important; white-space: nowrap !important;
+      visibility: visible !important; pointer-events: auto !important;
+    }
+    #queue li.queue_entry.rdh-featured:hover .rdh-url-line,
+    #queue li.queue_entry.rdh-featured:focus-within .rdh-url-line {
+      display: inline-flex !important;
+    }
+    #queue li.queue_entry.rdh-featured .rdh-url-line > .rdh-video-url-pill,
+    #queue li.queue_entry.rdh-featured .rdh-url-line > .rdh-open-video-pill {
+      flex: 0 0 auto !important; min-width: 0 !important; min-height: 0 !important;
+      height: 21px; padding: 1px 7px !important; white-space: nowrap !important;
+    }
+    @media (hover:none), (pointer:coarse) {
+      #queue li.queue_entry.rdh-featured .rdh-url-line { display:inline-flex !important; }
+      #queue li.queue_entry.rdh-featured .rdh-url-line > .rdh-video-url-pill,
+      #queue li.queue_entry.rdh-featured .rdh-url-line > .rdh-open-video-pill { min-height:32px !important; }
+    }
+    @media (max-width:600px) {
+      #queue li.queue_entry.rdh-featured .native-queue-details { flex-wrap:wrap !important; }
     }
     #queue .queue_entry .rdh-attribution-group { display: contents !important; }
     #queue .queue_entry .rdh-fixed-details {
@@ -786,7 +805,8 @@ w.addEventListener("paste",e=>{
     #queue li.queue_entry.rdh-compact-row .rdh-fixed-meta {
       flex: 0 0 auto !important; flex-wrap: nowrap !important; gap: 3px !important;
     }
-    #queue li.queue_entry.rdh-compact-row .rdh-fixed-actions { display: none !important; }
+    #queue .queue_entry .rdh-fixed-actions { display: none !important; }
+    #queue li.queue_entry.rdh-compact-row .rdh-fixed-meta { order: 1 !important; }
     #queue li.queue_entry.rdh-compact-row .native-queue-uploader {
       flex: 0 0 auto !important; width: auto !important; max-width: 100% !important;
       margin: 0 !important; white-space: nowrap !important;
@@ -886,14 +906,15 @@ w.addEventListener("paste",e=>{
       }
     }
     const probe = original || row.querySelector('.qbtn-play,.qbtn-next,.qbtn-delete,.qbtn-tmp');
-    if (!probe) return;
-    let controls = probe.closest('.btn-group,.native-queue-actions,.native-queue-buttons');
-    if (!controls || controls===row || !row.contains(controls) || controls.contains(title) || controls.contains(time)) return;
-    // If buttons are nested in a native actions wrapper, move that entire wrapper.
-    const outer = controls.parentElement;
+    // Ordinary viewers may have no native action buttons at all.
+    // Still compact featured rows so their public URL actions stay on line two.
+    let controls = probe?.closest('.btn-group,.native-queue-actions,.native-queue-buttons') || null;
+    if (controls && (controls===row || !row.contains(controls) || controls.contains(title) || controls.contains(time))) controls=null;
+    if (!controls && !row.matches('.rdh-featured')) return;
+    const outer = controls?.parentElement;
     if (outer && outer !== row && outer.matches('.native-queue-actions,.native-queue-buttons') && !outer.contains(title) && !outer.contains(time)) controls = outer;
     let line = row.querySelector('.rdh-compact-titleline');
-    const oldParents = [title.parentElement,time.parentElement,controls.parentElement];
+    const oldParents = [title.parentElement,time.parentElement,controls?.parentElement];
     if (!line) {
       line = d.createElement('div'); line.className = 'rdh-compact-titleline';
       let root=title;
@@ -901,16 +922,16 @@ w.addEventListener("paste",e=>{
       if(root.parentElement!==row)return;
       row.insertBefore(line,root);
     }
-    controls.classList.add('rdh-compact-controls');
+    controls?.classList.add('rdh-compact-controls');
     if(title.parentElement!==line)line.prepend(title);
-    if(controls.parentElement!==line)line.append(controls);
+    if(controls && controls.parentElement!==line)line.append(controls);
     if(time.parentElement!==line || line.lastElementChild!==time)line.append(time);
     row.classList.add('rdh-compact-row');
     for (const parent of oldParents) {
       if (!parent || parent===row || parent===line || !row.contains(parent)) continue;
       if (!parent.textContent.trim() && !parent.querySelector('button,a,input,img,svg')) parent.classList.add('rdh-compact-empty');
     }
-    // Native Original is available for all rows, so do not add duplicate source buttons.
+    // The public tagged-show group is separate from the native moderator toolbar.
     const meta=row.querySelector('.rdh-fixed-meta');
     meta?.querySelector('.rdh-fixed-actions')?.remove();
   }
@@ -925,7 +946,7 @@ w.addEventListener("paste",e=>{
     if (clock.textContent !== label) clock.textContent = label;
     if (native?.el && !native.el.contains(meta)) native.el.classList.add('rdh-hidden-native-time');
     compactRow(row);
-    if(!row.classList.contains('rdh-compact-row')) setActions(meta, row);
+    // Public URL actions are managed by the tagged-show layer, not the timer.
   }
   let anchor = null, attached = null;
   function attachSocket() {

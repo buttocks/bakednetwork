@@ -45,3 +45,5 @@ jobs:
           echo 'Published files did not match; no settings changed.'
           exit 1
       - run: node tubes/bridge/permanent-assets-migrate.mjs
+
+# Reviewed batch 2: NJPWALT

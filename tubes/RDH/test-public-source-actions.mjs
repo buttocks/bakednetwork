@@ -1,0 +1,69 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {chromium} from 'playwright';
+const origin='https://baked.live';
+const url=origin+'/tv/rdh';
+const asset='https://buttocks.github.io/bakednetwork/tubes/RDH/rdh-live.js';
+const source=await fs.readFile('tubes/RDH/rdh-live.js','utf8');
+new Function(source);
+for(let i=0;i<24;i++){
+ const r=await fetch(asset,{cache:'no-store'}).catch(()=>null);
+ if(r?.ok&&(await r.text())===source)break;
+ if(i===23)throw Error('Updated permanent asset not published');
+ await new Promise(r=>setTimeout(r,5000));
+}
+const browser=await chromium.launch({channel:'chrome',headless:true});
+try{
+ for(const moderator of [false,true]){
+  const context=await browser.newContext({viewport:{width:1440,height:1000}});
+  const page=await context.newPage();
+  try{
+   if(moderator){
+    await page.goto(origin+'/login',{waitUntil:'domcontentloaded',timeout:45000});
+    const form=page.locator('form[action="/login"]').last();
+    await form.locator('input[name="name"]').fill('buttocks');
+    await form.locator('input[name="password"]').fill(process.env.RDH_OWNER_PASSWORD);
+    await form.locator('button[type="submit"]').click();
+    await page.waitForLoadState('domcontentloaded');
+   }
+   for(let i=0;i<4;i++){
+    try{
+     await page.goto(url,{waitUntil:'domcontentloaded',timeout:45000});
+     await page.waitForFunction(()=>window.socket?.connected&&window.CHANNEL?.name?.toLowerCase()==='rdh'&&document.querySelector('#queue .queue_entry'),null,{timeout:35000});
+     const allow=page.getByRole('button',{name:'Allow',exact:true});
+     if(await allow.count()===1&&await allow.isVisible())await allow.click({timeout:5000});
+     await page.waitForFunction(()=>window.__rdhPlaylistMetaFix?.version==='1.1.1'&&document.querySelector('#queue .rdh-featured .rdh-url-line'),null,{timeout:25000});
+     break;
+    }catch(e){if(i===3)throw e}
+   }
+   const row=page.locator('#queue .queue_entry.rdh-featured:has(.rdh-url-line)').first();
+   await row.evaluate(e=>e.scrollIntoView({block:'center'}));
+   await row.hover({timeout:8000});
+   await page.waitForTimeout(1100);
+   const state=await row.evaluate(e=>{
+    const q=s=>e.querySelector(s);
+    const rect=n=>{const r=n?.getBoundingClientRect();return r?{x:r.x,y:r.y,w:r.width,h:r.height}:null};
+    const visible=n=>!!n&&n.getClientRects().length>0&&getComputedStyle(n).visibility!=='hidden'&&getComputedStyle(n).display!=='none';
+    const copy=q('.rdh-video-url-pill'),open=q('.rdh-open-video-pill'),group=q('.rdh-url-line'),uploader=q('.native-queue-uploader'),title=q('.qe_title'),clock=q('.rdh-fixed-clock'),controls=q('.rdh-compact-controls');
+    return {loggedIn:!!window.CLIENT?.logged_in,rank:window.CLIENT?.rank??null,copyVisible:visible(copy),openVisible:visible(open),copyLabel:copy?.textContent,openLabel:open?.textContent,publicGroups:e.querySelectorAll('.rdh-url-line').length,publicRow:rect(group),uploader:rect(uploader),title:rect(title),clock:rect(clock),moderatorToolbar:visible(controls),toolbar:rect(controls),row:rect(e),validSource:!!open&&/^https?:$/.test(new URL(open.href).protocol)&&open.target==='_blank'};
+   });
+   console.log('RDH_PUBLIC_CONTROLS '+JSON.stringify({moderator,...state}));
+   assert.equal(state.loggedIn,moderator,'Unexpected login state');
+   if(moderator)assert.ok(state.rank>=3,'Admin session not verified');
+   assert.ok(state.copyVisible&&state.openVisible&&state.validSource,'Public source actions missing');
+   assert.equal(state.publicGroups,1,'Unexpected duplicate public group');
+   assert.equal(state.copyLabel,'Copy video URL');
+   assert.equal(state.openLabel,'Open video');
+   assert.ok(state.uploader&&state.publicRow&&Math.abs(state.uploader.y+state.uploader.h/2-state.publicRow.y-state.publicRow.h/2)<10,'Source actions not on uploader row');
+   assert.ok(state.row.h<=80,'Featured row unexpectedly tall');
+   if(state.clock)assert.ok(Math.abs(state.clock.y+state.clock.h/2-state.publicRow.y-state.publicRow.h/2)<10,'Countdown not on same line');
+   if(moderator)assert.ok(state.moderatorToolbar,'Moderator controls missing');
+   else assert.ok(!state.moderatorToolbar,'Unexpected visible moderator toolbar for guest');
+   await context.grantPermissions(['clipboard-read','clipboard-write'],{origin});
+   await row.locator('.rdh-video-url-pill').click({timeout:5000});
+   const copied=await page.evaluate(async()=>{try{return (await navigator.clipboard.readText())===document.querySelector('#queue .queue_entry:hover .rdh-open-video-pill')?.href}catch{return false}});
+   assert.ok(copied,'Copy action did not copy the original URL');
+   console.log('RDH_PUBLIC_PASS '+(moderator?'moderator':'guest'));
+  }finally{await context.close()}
+ }
+}finally{await browser.close()}

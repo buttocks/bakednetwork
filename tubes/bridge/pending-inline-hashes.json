@@ -1,0 +1,88 @@
+{
+  "ajpw": {
+    "js": "15e6a0f97165f532e53d2e945521e1b86a7bc0a461016e2121cbb627c1d6737f",
+    "css": "7cd3d8d1735d2bb6e27b1ac0f0ffb23976a56ab4fafae852634ac5cca1959bac"
+  },
+  "boxing": {
+    "js": "83a1ddc02d8310280c820eb5469d82387d4117e44b41116ac0d53505b5c1213a",
+    "css": "d65e1a75c140fad338beb5fd91c55128f7fea47870fe5f8d40a56b5f77b4c4dd"
+  },
+  "ddt": {
+    "js": "5da6a8d6b39da8c97dd3c7937ee09d438a7000b42e5953d9b4473c5ad3e8a61f",
+    "css": "3560aca9834c3cbfe1198c6bf28515681b1781a27b08afb77de0fb5fa53c5f5b"
+  },
+  "DG": {
+    "js": "7ec43405bfae6758fd308845899a427d3577357ca5c3395ac5faea82eece4536",
+    "css": "da175d0fd20de430557124c144af314dc2d65c0eadc586dc2414c6ce4c762fe6"
+  },
+  "DGalt": {
+    "js": "7ec43405bfae6758fd308845899a427d3577357ca5c3395ac5faea82eece4536",
+    "css": "d79fce5767a2ea29e47897c57c7146b7a780a11a58d3f32bb4317c675cd9d0c4"
+  },
+  "Gallios_Lair": {
+    "css": "b95688be1d98b58ec4dd227b1a866b918686e38344fb61fe125335cb7e62848d"
+  },
+  "indies": {
+    "js": "b60c7c7626efff721ca82da4535eefd37ed66343fe4415ef1cdc4e987b3675b7",
+    "css": "54b0ef87a3f636ffd716b29b9e9cf01b4f475f44e4b1104bb75bf803ae4b07d1"
+  },
+  "joshi": {
+    "js": "0f109930b177106289315994f7483e8ab74ab03e16b5a2c18df6d0b393769eef",
+    "css": "315adfbef8932d67a447b0218ae49f6be96049395e02fe8609c0ee0b1e3d7b40"
+  },
+  "joshi2": {
+    "js": "ea37b3a6fd4b97b8fc7dd1896617cf006bc4021373884baa5c20f17389d02434",
+    "css": "581319cf07bd103fb6aca0dd825ce7d159a944b18b3ce6d090095b0b4b7d8ce4"
+  },
+  "NJPW": {
+    "js": "32086deda221e9aaaa4b80a54c583974fc42596f77f02ef68687b2497b00d4df",
+    "css": "7a5cdaaebcaeb9639b830d30739decd2f35cb73dbb0a55b91f3b0bacd00b14f8"
+  },
+  "puro": {
+    "js": "301432b2cba2eb6e34220a16f385cc390847e0bdba1e982c427e127dcd63a8f7",
+    "css": "c54008e07b6d85543b3f1d4cded7f3a03ea023aedce6b1f69b0b1e57e10e5ed5"
+  },
+  "RetroWrestling": {
+    "js": "b08e2dba1d08045857ba169304e1220f79ce5eb01a392854cfb5e56585af2ac5",
+    "css": "b8389d8ffa319f5560910b85ab661f1d7269ad39db04dd1df57e54f841c95c76"
+  },
+  "roh": {
+    "js": "b90d574d750d43638d5e1d6e25555264ffcb283b509bd134a0bb82cef5d6f360",
+    "css": "bd7be2456d31cd94e72d955b80744f8665ce267556e62f1deb96594e0463055f"
+  },
+  "ScaryTube": {
+    "js": "55d259d206459e446d3de2cd1dece139a235fd4e7ddd8676a5d241af8165f0d1",
+    "css": "a7c6d43ad18bc9c20d8f26372a3ffd724948fa36f8291cfe05d3ebb9ca138bc5"
+  },
+  "Trek": {
+    "js": "903ce56f0085c277d1495866bf145d10eeb5a15935c4f3f34789aa48d788e208",
+    "css": "e83af5710930a8ee50474b1703af3e61036ade69afad14893100d6ae977c8d0a"
+  },
+  "WCW": {
+    "js": "fed31a2c30e9e5a3cc6d2a33410d62487dc61240bf5d78e713b06562994e1233",
+    "css": "9ab10e82543a5814e6e2e00e3a30d9ceec158ce8b5635d2b1bc1249748204dd3"
+  },
+  "WID": {
+    "css": "787ec8aa3bd1b96bff902e03d763308f805e5b8e14c4284d9991cfc0f4323fab"
+  },
+  "wrestling2": {
+    "js": "f0845d23dd7f4e73e93510061fa3283602c3a02376a6451abee3c3883b766b1a",
+    "css": "80dd22390c3741c89e4e62f343d60dbab5f0c3cab2112e9956e5155cd0cccc6c"
+  },
+  "wrestling3": {
+    "js": "f0845d23dd7f4e73e93510061fa3283602c3a02376a6451abee3c3883b766b1a",
+    "css": "bf8eeac9f6362e32cbe9c36a67c4fd1f9d7a0490ee067b5415ce5ee5e77ff095"
+  },
+  "Wrestling4": {
+    "js": "c358289965f255e7c598d3662a42cb6c7a705dc5ec83b86b4cdbb2b9924703d0",
+    "css": "c40a7983498b6254fe210aa5444b8a6e94f03ea9c70ab6f68b56df36ee240ba7"
+  },
+  "wrestling5": {
+    "js": "f0845d23dd7f4e73e93510061fa3283602c3a02376a6451abee3c3883b766b1a",
+    "css": "45ccd07f06640f7e72e0097b643dbae3e9adf1488473c65b793dbf75fbd093c2"
+  },
+  "WWF-WWE": {
+    "js": "3b5dd057761ddb8817219587c4bd2848c553f67fcb4598abf4b6744658b9b1ae",
+    "css": "842b5a3e6e788af5c796d7af9c6804c562457e0c6955d6a0a058d54ac4660ef9"
+  }
+}

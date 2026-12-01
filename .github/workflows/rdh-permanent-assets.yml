@@ -1,4 +1,5 @@
 name: Migrate RDH to permanent external assets
+# Retry with verified RDH CDN path compatibility.
 on:
   workflow_dispatch:
   push:

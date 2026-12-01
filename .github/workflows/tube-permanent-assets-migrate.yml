@@ -1,0 +1,47 @@
+name: Migrate reviewed tube assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tube-permanent-assets-migrate.yml']
+permissions:
+  contents: read
+concurrency:
+  group: baked-skin-review
+  cancel-in-progress: false
+jobs:
+  migrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      BAKED_LIVE_PASSWORD: ${{ secrets.BAKED_LIVE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check tubes/bridge/permanent-assets-migrate.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Verify all permanent files are published before live writes
+        shell: bash
+        run: |
+          mapfile -t paths < <(node -e "const p=require('./tubes/bridge/permanent-assets-plan.json'); for(const c of p.channels) for(const k of ['js','css']) console.log(c.assets[k]);")
+          for attempt in {1..40}; do
+            good=1
+            for path in "${paths[@]}"; do
+              if ! curl -fsS --max-time 15 "https://buttocks.github.io/bakednetwork/$path" -o /tmp/published-tube-asset || ! cmp -s "$path" /tmp/published-tube-asset; then
+                good=0
+                break
+              fi
+            done
+            if [ "$good" = 1 ]; then
+              echo 'All planned assets published byte-for-byte.'
+              exit 0
+            fi
+            sleep 15
+          done
+          echo 'Published files did not match; no settings changed.'
+          exit 1
+      - run: node tubes/bridge/permanent-assets-migrate.mjs

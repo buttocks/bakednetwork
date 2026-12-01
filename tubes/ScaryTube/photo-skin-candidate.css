@@ -1,0 +1,36 @@
+/* BEGIN SCARYTUBE PHOTOGRAPHIC SKIN */
+body:has(#horror-banner):not(.cinemachat){
+ --sc-photo-ink:#e8e5df;--sc-photo-panel:#0e0f11;--sc-photo-surface:#121315;
+ --sc-photo-edge:#565353;--sc-photo-accent:#c36763;
+ background-color:#0e0f11!important;
+ background-image:linear-gradient(180deg,rgba(10,10,14,.06),rgba(10,10,14,.18)),url("https://buttocks.github.io/bakednetwork/tubes/ScaryTube/assets/rydQVdwcgUQ.webp")!important;
+ background-size:cover!important;background-position:center center!important;
+ background-repeat:no-repeat!important;background-attachment:fixed!important;
+}
+body:has(#horror-banner):not(.cinemachat) :is(#wrap,#mainpage,#footer){background:transparent!important}
+body:has(#horror-banner):not(.cinemachat) :is(#leftpane,#rightpane,#chatwrap,#playlistwrap){background:transparent!important}
+body:has(#horror-banner):not(.cinemachat) #horror-banner{
+ background:linear-gradient(110deg,#0e0f11CC,#121315D9,#0e0f11B3)!important;
+ border-color:#565353!important;border-top-color:#c36763!important;
+ box-shadow:0 4px 20px #0008!important;
+}
+body:has(#horror-banner):not(.cinemachat) #horror-banner .horror-banner-identity strong{color:#e8e5df!important;text-shadow:0 3px 6px #000}
+body:has(#horror-banner):not(.cinemachat) #horror-banner .horror-banner-identity em{color:#c36763!important}
+body:has(#horror-banner):not(.cinemachat) :is(#messagebuffer,#userlist,#queue){background:#0e0f11E8!important;border-color:#565353!important;color:#e8e5df}
+body:has(#horror-banner):not(.cinemachat) :is(#chatheader,#chatinput,#videowrap-header,#currenttitle){background:#121315F2!important;border-color:#565353!important;color:#e8e5df!important}
+body:has(#horror-banner):not(.cinemachat) #videowrap{background:#08090c!important;border-color:#565353!important;box-shadow:0 4px 20px #0009}
+body:has(#horror-banner):not(.cinemachat) #queue .queue_entry{background:#121315EB!important;border-color:#565353!important}
+body:has(#horror-banner):not(.cinemachat) #queue .queue_entry.queue_active{background:#4b272bf2!important;border-color:#c36763!important;box-shadow:inset 3px 0 #c36763}
+body:has(#horror-banner):not(.cinemachat) #queue .qe_title{color:#e8e5df!important}
+body:has(#horror-banner):not(.cinemachat) :is(#chatwrap,#leftpane,#rightpane,#horror-banner) .btn-default,
+body:has(#horror-banner):not(.cinemachat) :is(#horror-effects-toggle,#scary-inline-rules summary){
+ background:#121315!important;border-color:#565353!important;color:#e8e5df!important;
+}
+body:has(#horror-banner):not(.cinemachat) :is(#horror-effects-toggle,#scary-inline-rules summary):hover{
+ border-color:#c36763!important;color:#c36763!important;
+}
+body:has(#horror-banner):not(.cinemachat) :is(#horror-effects-dropdown,#scary-inline-rules ol){
+ background:#0e0f11FA!important;border-color:#565353!important;color:#e8e5df!important;
+}
+@media(max-width:780px){body:has(#horror-banner):not(.cinemachat){background-attachment:scroll!important}}
+/* END SCARYTUBE PHOTOGRAPHIC SKIN */

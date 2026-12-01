@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/wrestletube-header-overlay.yml']
+    paths: ['.github/workflows/wrestletube-header-overlay.yml', 'tubes/WrestleTube/deploy-header-overlay.mjs']
 permissions:
   contents: read
 jobs:

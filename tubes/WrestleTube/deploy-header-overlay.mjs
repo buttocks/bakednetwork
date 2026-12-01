@@ -10,7 +10,21 @@ const snapshot=p=>p.evaluate(()=>{const c=window.CHANNEL,o=c?.opts||{};return {n
 const authorized=(s,account)=>s.connected&&s.logged&&s.account?.toLowerCase()===account&&s.name?.toLowerCase()==='wrestling'&&s.rank>=3;
 const same=(a,b)=>['css','js','motd','externalcss','externaljs'].every(k=>a[k]===b[k]);
 async function connect(p,account){
- for(let i=1;i<=4;i++){try{await p.goto('https://baked.live/tv/Wrestling',{waitUntil:'domcontentloaded',timeout:45000});await p.waitForFunction(account=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()===account&&window.CHANNEL?.name?.toLowerCase()==='wrestling'&&typeof window.CHANNEL.css==='string'&&document.querySelectorAll('#motd .wt-info-bar.wt-sections-v5>details').length===4,account,{timeout:30000});await p.waitForTimeout(1200);return}catch(e){if(i===4)throw e}}
+ for(let i=1;i<=4;i++){
+  try{
+   await p.goto('https://baked.live/tv/Wrestling',{waitUntil:'domcontentloaded',timeout:45000});
+   await p.waitForFunction(account=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()===account&&window.CHANNEL?.name?.toLowerCase()==='wrestling',account,{timeout:30000});
+   await p.waitForFunction(()=>typeof window.CHANNEL.css==='string'&&document.querySelector('#motd'),null,{timeout:15000});
+   const menus=await p.locator(selector).count();
+   console.log('WT_OVERLAY_CONNECT '+JSON.stringify({account,attempt:i,menus}));
+   assert.equal(menus,4,'Unexpected header structure');
+   await p.waitForTimeout(1200);return;
+  }catch(e){
+   const state=await p.evaluate(()=>({connected:!!window.socket?.connected,logged:!!window.CLIENT?.logged_in,account:window.CLIENT?.name||'',channel:window.CHANNEL?.name||'',hasCss:typeof window.CHANNEL?.css==='string',menus:document.querySelectorAll('#motd .wt-info-bar.wt-sections-v5>details').length,summaryCount:document.querySelectorAll('#motd summary').length})).catch(()=>({}));
+   console.log('WT_OVERLAY_CONNECT '+JSON.stringify({account,attempt:i,...state,error:String(e.message||e).slice(0,150)}));
+   if(i===4)throw e;
+  }
+ }
 }
 async function session(account,password){
  const ctx=await browser.newContext({viewport:{width:1440,height:900}});

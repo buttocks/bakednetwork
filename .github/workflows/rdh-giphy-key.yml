@@ -1,0 +1,23 @@
+name: Rotate RDH GIPHY key
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: baked-skin-review
+  cancel-in-progress: false
+jobs:
+  rotate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      RDH_OWNER_PASSWORD: ${{ secrets.RDH_OWNER_PASSWORD }}
+      RDH_GIPHY_API_KEY: ${{ secrets.RDH_GIPHY_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check tubes/RDH/rotate-giphy-key.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: node tubes/RDH/rotate-giphy-key.mjs

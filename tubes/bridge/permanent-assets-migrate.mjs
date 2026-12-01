@@ -1,0 +1,118 @@
+import fs from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {chromium} from 'playwright';
+
+const registry=JSON.parse(await fs.readFile('tubes/channels.json','utf8')).channels;
+const plan=JSON.parse(await fs.readFile('tubes/bridge/permanent-assets-plan.json','utf8'));
+const host='https://buttocks.github.io/bakednetwork/';
+const norm=s=>String(s??'').replace(/\r\n/g,'\n').trim();
+const hash=s=>createHash('sha256').update(norm(s)).digest('hex');
+const check=(ok,msg)=>{if(!ok)throw Error(msg)};
+const fields=['externaljs','externalcss','js','css'];
+const same=(a,b)=>fields.every(k=>a[k]===b[k])&&a.motd===b.motd;
+const denied=new Set(['grindhouse','rdh']);
+check(plan.schema===1&&Array.isArray(plan.channels)&&plan.channels.length>0&&plan.channels.length<=31,'No reviewed migration plan');
+const seen=new Set();
+for(const entry of plan.channels){
+ const slug=String(entry.channel||'').toLowerCase();
+ check(!denied.has(slug),'Excluded channel: '+slug);
+ check(!seen.has(slug),'Duplicate migration entry');
+ seen.add(slug);
+ const c=registry.find(x=>x.slug===entry.channel);
+ check(c?.adminVerified&&c?.backupVerified,'Verified admin and backup required');
+ for(const k of fields)check(typeof entry.before?.[k]==='string','Missing reviewed baseline');
+ for(const k of ['js','css'])check(/^[a-f0-9]{64}$/.test(entry.before[k]),'Invalid baseline hash');
+ for(const k of ['js','css']){
+  const file=entry.assets?.[k];
+  check(typeof file==='string'&&file===c.directory+'/'+c.slug.toLowerCase()+'-live.'+k,'Noncanonical asset path');
+ }
+}
+const password=process.env.BAKED_LIVE_PASSWORD;
+check(password,'Missing admin credential');
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const page=await browser.newPage({viewport:{width:1440,height:1000}});
+const auth=(s,slug)=>s.connected&&s.loggedIn&&s.user?.toLowerCase()==='buttman-gpt'&&s.channel?.toLowerCase()===slug.toLowerCase()&&Number(s.rank)>=3;
+const snapshot=()=>page.evaluate(()=>{const c=window.CHANNEL||{},u=window.CLIENT||{};return {channel:c.name,user:u.name,rank:u.rank,connected:!!window.socket?.connected,loggedIn:!!u.logged_in,js:c.js,css:c.css,externaljs:c.opts?.externaljs||'',externalcss:c.opts?.externalcss||'',motd:JSON.stringify(c.motd??null)}});
+async function ready(slug){
+ await page.waitForFunction(s=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()==='buttman-gpt'&&window.CHANNEL?.name?.toLowerCase()===s.toLowerCase()&&typeof window.CHANNEL?.js==='string'&&typeof window.CHANNEL?.css==='string',slug,{timeout:30000});
+ await page.waitForTimeout(1500);
+ check(auth(await snapshot(),slug),'Admin not verified');
+}
+async function reload(slug){await page.reload({waitUntil:'domcontentloaded',timeout:45000});await ready(slug);return snapshot()}
+async function source(url){
+ const u=new URL(url,'https://baked.live');
+ check(u.protocol==='https:'&&!u.username&&!u.password&&!u.search&&!u.hash,'Unreviewed external URL');
+ check((u.hostname==='buttocks.github.io'&&u.pathname.startsWith('/bakednetwork/'))||(u.hostname==='cdn.jsdelivr.net'&&/^\/gh\/buttocks\/bakednetwork(?:@[^/]+)?\//.test(u.pathname))||(u.hostname==='raw.githubusercontent.com'&&u.pathname.startsWith('/buttocks/bakednetwork/'))||(u.hostname==='baked.live'&&/^\/(?:js|css)\/channel-loaders\/[a-f0-9]{64}\.(?:js|css)$/.test(u.pathname)),'Unapproved external host/path');
+ const r=await page.request.get(u.href,{timeout:20000,maxRedirects:0});
+ try{check(r.ok(),'External source unavailable');return await r.text()}finally{await r.dispose()}
+}
+async function save(slug,from,field,value){
+ check(!denied.has(slug.toLowerCase())&&auth(from,slug),'Mutation denied');
+ await page.evaluate(({from,slug,field,value})=>{
+  const c=window.CHANNEL||{},u=window.CLIENT||{},o=c.opts||{};
+  if(['rdh','grindhouse'].includes(slug.toLowerCase())||!window.socket?.connected||!u.logged_in||u.name?.toLowerCase()!=='buttman-gpt'||Number(u.rank)<3||c.name?.toLowerCase()!==slug.toLowerCase()||c.js!==from.js||c.css!==from.css||JSON.stringify(c.motd??null)!==from.motd||(o.externaljs||'')!==from.externaljs||(o.externalcss||'')!==from.externalcss)throw Error('Concurrent change or permission mismatch');
+  if(field==='js')window.socket.emit('setChannelJS',{js:value});
+  else if(field==='css')window.socket.emit('setChannelCSS',{css:value});
+  else window.socket.emit('setOptions',{[field]:value});
+ },{from,slug,field,value});
+ await page.waitForTimeout(1800);
+ const actual=await reload(slug);
+ check(same(actual,{...from,[field]:value}),'Persisted setting mismatch');
+ return actual
+}
+async function run(entry){
+ const slug=entry.channel;
+ check(!denied.has(slug.toLowerCase()),'Excluded channel');
+ const target={js:'',css:'',externaljs:host+entry.assets.js,externalcss:host+entry.assets.css};
+ for(const k of ['js','css']){
+  const local=await fs.readFile(entry.assets[k],'utf8');
+  if(k==='js')new Function(local);
+  check(hash(await source(target['external'+k]))===hash(local),'Published asset mismatch');
+  check(hash(local)===entry.assetHashes?.[k],'Asset changed after review');
+ }
+ await page.goto('https://baked.live/tv/'+encodeURIComponent(slug),{waitUntil:'domcontentloaded',timeout:45000});
+ await ready(slug);
+ const before=await snapshot();
+ if(fields.every(k=>before[k]===target[k]))return {channel:slug,status:'already-migrated'};
+ check(hash(before.js)===entry.before.js&&hash(before.css)===entry.before.css&&before.externaljs===entry.before.externaljs&&before.externalcss===entry.before.externalcss,'Live configuration changed after review');
+ for(const k of ['js','css']){
+  const url=before['external'+k];
+  if(url)check(hash(await source(url))===entry.before['external'+k+'Hash'],'External baseline changed after review');
+ }
+ // Each original nonempty inline source must be recoverable from a reviewed Git copy.
+ for(const k of ['js','css'])if(norm(before[k])){
+  const original=entry.backups?.[k];
+  check(typeof original==='string'&&hash(await fs.readFile(original,'utf8'))===hash(before[k]),'Original inline source is not backed up exactly');
+ }
+ let now=before,started=false;
+ try{
+  for(const k of fields)if(now[k]!==target[k]){started=true;now=await save(slug,now,k,target[k]);}
+  const final=await reload(slug);
+  check(same(final,{...before,...target}),'Final configuration mismatch');
+  return {channel:slug,status:'settings-verified',runtime:'visual/feature checks still required'};
+ }catch(error){
+  if(started){
+   try{
+    now=await reload(slug);
+    check(auth(now,slug)&&now.motd===before.motd&&fields.every(k=>now[k]===before[k]||now[k]===target[k]),'Rollback unsafe');
+    for(const k of [...fields].reverse())if(now[k]!==before[k])now=await save(slug,now,k,before[k]);
+    check(same(now,before),'Rollback mismatch');
+    throw Error('Migration failed; prior settings verified restored');
+   }catch(e){throw Error(e.message==='Migration failed; prior settings verified restored'?e.message:'Migration failed; rollback not confirmed')}
+  }
+  throw error
+ }
+}
+try{
+ await page.goto('https://baked.live/login',{waitUntil:'domcontentloaded',timeout:45000});
+ const form=page.locator('form[action="/login"]').last();
+ await form.locator('input[name="name"]').fill('buttman-gpt');
+ await form.locator('input[name="password"]').fill(password);
+ await form.locator('button[type="submit"]').click();
+ await page.waitForLoadState('domcontentloaded');
+ for(const entry of plan.channels){
+  const result=await run(entry);
+  console.log('TUBE_MIGRATION '+JSON.stringify(result));
+ }
+}catch(error){console.error('Migration stopped: '+error.message);process.exitCode=1}
+finally{await browser.close()}

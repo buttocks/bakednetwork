@@ -681,6 +681,22 @@
           "duration": 2678,
           "source": "Internet Archive",
           "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "WCW Monday Nitro Pre-Show - El Paso, TX - 2 9 98",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20El%20Paso%2C%20TX%20-%202_9_98.mp4",
+          "duration": 757,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "WCW Monday Nitro Pre-Show - Gainesville, FL - 4 19 99",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Gainesville%2C%20FL%20-%204_19_99.mp4",
+          "duration": 2368,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
         }
       ]
     }

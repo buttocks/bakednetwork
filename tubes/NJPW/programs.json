@@ -72,22 +72,6 @@
           "source_channel": "NJPW World Pro-Wrestling"
         },
         {
-          "title": "1982.01.08d-NJPW-Tiger Toguchi VS Wahoo McDaniel",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.01.08d-NJPW-Tiger%20Toguchi%20VS%20Wahoo%20McDaniel.mp4",
-          "duration": 714,
-          "source": "Internet Archive",
-          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
-        },
-        {
-          "title": "1982.01.08e-NJPW-Antonio Inoki, Tatsumi Fujinami, Tiger Mask VS Abdullah the Butcher, Dynamite Kid, Baby Face",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.01.08e-NJPW-Antonio%20Inoki%2C%20Tatsumi%20Fujinami%2C%20Tiger%20Mask%20VS%20Abdullah%20the%20Butcher%2C%20Dynamite%20Kid%2C%20Baby%20Face.mp4",
-          "duration": 1358,
-          "source": "Internet Archive",
-          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
-        },
-        {
           "title": "1990.06.18c-NJPW-Stan Hansen, Riki Choshu VS Big Van Vader, Animal Hamaguchi",
           "episode": "Archived match",
           "url": "https://archive.org/download/njpw-crush-the-super-heavy-burning-wave-series-wrestling-scramble-wpw/1990.06.18c-NJPW-Stan%20Hansen%2C%20Riki%20Choshu%20VS%20Big%20Van%20Vader%2C%20Animal%20Hamaguchi.mp4",
@@ -756,6 +740,22 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/fighting-spirit-98-hyper-battle-98-and-antonio-inoki-retirement-match-world-pro-wrestling/1998.03.14e-NJPW-Tatsumi%20Fujinami%20%26%20Kazuo%20Yamazaki%20VS%20Keiji%20Muto%20%26%20Hiroyoshi%20Tenzan.mp4",
           "duration": 950,
+          "source": "Internet Archive",
+          "source_channel": "NJPW Fighting Spirit '98, Hyper Battle '98 & Antonio Inoki Retirement Match ~ World Pro-Wr"
+        },
+        {
+          "title": "1998.03.22e-NJPW-Shinya Hashimoto & Satoshi Kojima VS Keiji Muto & Michael Wallstreet",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/fighting-spirit-98-hyper-battle-98-and-antonio-inoki-retirement-match-world-pro-wrestling/1998.03.22e-NJPW-Shinya%20Hashimoto%20%26%20Satoshi%20Kojima%20VS%20Keiji%20Muto%20%26%20Michael%20Wallstreet.mp4",
+          "duration": 762,
+          "source": "Internet Archive",
+          "source_channel": "NJPW Fighting Spirit '98, Hyper Battle '98 & Antonio Inoki Retirement Match ~ World Pro-Wr"
+        },
+        {
+          "title": "1998.03.22f-NJPW-Tatsumi Fujinami & Kensuke Sasaki VS Masahiro Chono & Big Titan",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/fighting-spirit-98-hyper-battle-98-and-antonio-inoki-retirement-match-world-pro-wrestling/1998.03.22f-NJPW-Tatsumi%20Fujinami%20%26%20Kensuke%20Sasaki%20VS%20Masahiro%20Chono%20%26%20Big%20Titan.mp4",
+          "duration": 784,
           "source": "Internet Archive",
           "source_channel": "NJPW Fighting Spirit '98, Hyper Battle '98 & Antonio Inoki Retirement Match ~ World Pro-Wr"
         }
@@ -1435,6 +1435,22 @@
           "duration": 10321,
           "source": "Internet Archive",
           "source_channel": "NJPW World Tag League 2026 Day 5 28-11-26"
+        },
+        {
+          "title": "NJPW.Bound.For.Unbound.2026.11.20.720p.WEB.h264-FoX",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw.-bound.-for.-unbound.-2026.11.20.720p.-web.h-264-fo-x/NJPW.Bound.For.Unbound.2026.11.20.720p.WEB.h264-FoX.mp4",
+          "duration": 10805,
+          "source": "Internet Archive",
+          "source_channel": "NJPW. Bound. For. Unbound. 2026.11.20.720p. WEB.h 264 Fo X"
+        },
+        {
+          "title": "english IOEB2s4rj1BbaK9a saveclips.org-6b0dabb868a0d",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw.-bound.-for.-unbound.-2026.11.20.720p.-web.h-264-fo-x/english%20IOEB2s4rj1BbaK9a%20saveclips.org-6b0dabb868a0d.mp4",
+          "duration": 9788,
+          "source": "Internet Archive",
+          "source_channel": "NJPW. Bound. For. Unbound. 2026.11.20.720p. WEB.h 264 Fo X"
         }
       ]
     }

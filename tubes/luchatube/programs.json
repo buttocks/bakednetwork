@@ -439,6 +439,31 @@
           "duration": 646,
           "source": "YouTube",
           "source_channel": "Lucha Libre AAA"
+        },
+        {
+          "title": "LUCHA COMPLETA: Penta y Fénix vs. Hijo del Vikingo y Laredo Kid | Lucha Libre AAA",
+          "episode": "Lucha Libre AAA · official programming",
+          "url": "https://www.youtube.com/watch?v=S1EPVYogT44",
+          "youtube_id": "S1EPVYogT44",
+          "duration": 989,
+          "source": "YouTube",
+          "source_channel": "Lucha Libre AAA"
+        },
+        {
+          "title": "Lucha Libre AAA Heroes Del Ring - Rudos Story Mode Playthrough",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/lucha-libre-aaa-heroes-del-ring-story-mode-longplay/Lucha%20Libre%20AAA%20Heroes%20Del%20Ring%20-%20Rudos%20Story%20Mode%20Playthrough.mp4",
+          "duration": 5256,
+          "source": "Internet Archive",
+          "source_channel": "Lucha Libre AAA Heroes Del Ring Story Mode Longplay"
+        },
+        {
+          "title": "Lucha Libre AAA Heroes Del Ring - Story Mode Longplay",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/lucha-libre-aaa-heroes-del-ring-story-mode-longplay/Lucha%20Libre%20AAA%20Heroes%20Del%20Ring%20-%20Story%20Mode%20Longplay.mp4",
+          "duration": 11591,
+          "source": "Internet Archive",
+          "source_channel": "Lucha Libre AAA Heroes Del Ring Story Mode Longplay"
         }
       ]
     }

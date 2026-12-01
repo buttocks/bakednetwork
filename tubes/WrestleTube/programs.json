@@ -8,42 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "FULL MATCH: Will Ospreay vs Bryan Danielson | AEW Dynasty 2024",
-          "episode": "All Elite Wrestling · official full match",
-          "url": "https://www.youtube.com/watch?v=6O86F7-_14o",
-          "youtube_id": "6O86F7-_14o",
-          "duration": 2130,
-          "source": "YouTube",
-          "source_channel": "All Elite Wrestling"
-        },
-        {
-          "title": "FULL MATCH: Kenny Omega & Hangman Page vs. The Young Bucks | AEW Revolution 2020",
-          "episode": "All Elite Wrestling · official full match",
-          "url": "https://www.youtube.com/watch?v=ooYS5qHmZSA",
-          "youtube_id": "ooYS5qHmZSA",
-          "duration": 1791,
-          "source": "YouTube",
-          "source_channel": "All Elite Wrestling"
-        },
-        {
-          "title": "FULL MATCH: Kenny Omega & Chris Jericho vs The Young Bucks | AEW Full Gear 2023",
-          "episode": "All Elite Wrestling · official full match",
-          "url": "https://www.youtube.com/watch?v=iQpZv6H_CEc",
-          "youtube_id": "iQpZv6H_CEc",
-          "duration": 1258,
-          "source": "YouTube",
-          "source_channel": "All Elite Wrestling"
-        },
-        {
-          "title": "FULL MATCH: Will Ospreay vs PAC – AEW International Title | AEW All Out 2024",
-          "episode": "All Elite Wrestling · official full match",
-          "url": "https://www.youtube.com/watch?v=uOcQrGygjcA",
-          "youtube_id": "uOcQrGygjcA",
-          "duration": 1520,
-          "source": "YouTube",
-          "source_channel": "All Elite Wrestling"
-        },
-        {
           "title": "FULL MATCH: MJF vs Will Ospreay – AEW American Championship Match | AEW All In London 2024",
           "episode": "All Elite Wrestling · official full match",
           "url": "https://www.youtube.com/watch?v=kmmLTxHGff4",
@@ -1071,6 +1035,40 @@
           "duration": 10331,
           "source": "Internet Archive",
           "source_channel": "WWE 30 Years of Summerslam Released During the Year of  2018.DVDRip"
+        },
+        {
+          "title": "Booker T's SURPRISE TNA DEBUT w/ Sting vs. Kurt Angle and Kevin Nash (FULL MATCH) | TNA Genesis 2007",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=-6J1MVxORtI",
+          "youtube_id": "-6J1MVxORtI",
+          "duration": 1379,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "Zaria vs. Léi Yǐng Lee: Knockouts World Title (FULL MATCH) | TNA Genesis 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=uYDRJ61MATk",
+          "youtube_id": "uYDRJ61MATk",
+          "duration": 1271,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "Lucha Libre AAA Heroes Del Ring - Rudos Story Mode Playthrough",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/lucha-libre-aaa-heroes-del-ring-story-mode-longplay/Lucha%20Libre%20AAA%20Heroes%20Del%20Ring%20-%20Rudos%20Story%20Mode%20Playthrough.mp4",
+          "duration": 5256,
+          "source": "Internet Archive",
+          "source_channel": "Lucha Libre AAA Heroes Del Ring Story Mode Longplay"
+        },
+        {
+          "title": "Lucha Libre AAA Heroes Del Ring - Story Mode Longplay",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/lucha-libre-aaa-heroes-del-ring-story-mode-longplay/Lucha%20Libre%20AAA%20Heroes%20Del%20Ring%20-%20Story%20Mode%20Longplay.mp4",
+          "duration": 11591,
+          "source": "Internet Archive",
+          "source_channel": "Lucha Libre AAA Heroes Del Ring Story Mode Longplay"
         }
       ]
     }

@@ -35,11 +35,29 @@ let writesStarted=false;
 const auth=(s,slug)=>s.connected&&s.loggedIn&&s.user?.toLowerCase()==='buttocks'&&s.channel?.toLowerCase()===slug.toLowerCase()&&Number(s.rank)>=3;
 const snapshot=()=>page.evaluate(()=>{const c=window.CHANNEL||{},u=window.CLIENT||{};return {channel:c.name,user:u.name,rank:u.rank,connected:!!window.socket?.connected,loggedIn:!!u.logged_in,js:c.js,css:c.css,externaljs:c.opts?.externaljs||'',externalcss:c.opts?.externalcss||'',motd:JSON.stringify(c.motd??null)}});
 async function ready(slug){
- await page.waitForFunction(s=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()==='buttocks'&&window.CHANNEL?.name?.toLowerCase()===s.toLowerCase()&&typeof window.CHANNEL?.js==='string'&&typeof window.CHANNEL?.css==='string',slug,{timeout:30000});
+ await page.waitForFunction(s=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()==='buttocks'&&window.CHANNEL?.name?.toLowerCase()===s.toLowerCase(),slug,{timeout:35000});
+ const allow=page.getByRole('button',{name:'Allow',exact:true});
+ if(await allow.count()===1&&await allow.isVisible())await allow.click({timeout:5000});
+ await page.waitForFunction(()=>typeof window.CHANNEL?.js==='string'&&typeof window.CHANNEL?.css==='string',null,{timeout:15000});
  await page.waitForTimeout(1500);
  check(auth(await snapshot(),slug),'Admin not verified');
 }
-async function reload(slug){await page.reload({waitUntil:'domcontentloaded',timeout:45000});await ready(slug);return snapshot()}
+async function reload(slug){
+ for(let attempt=1;attempt<=4;attempt++){
+  try{
+   await page.goto('https://baked.live/tv/'+encodeURIComponent(slug),{waitUntil:'domcontentloaded',timeout:45000});
+   await ready(slug);
+   const state=await snapshot();
+   check(auth(state,slug),'Admin not verified after reconnect');
+   return state;
+  }catch(e){
+   const observed=await snapshot().catch(()=>({}));
+   console.log('MIGRATION_RECONNECT '+slug+' '+JSON.stringify({attempt,connected:!!observed.connected,loggedIn:!!observed.loggedIn,accountMatches:observed.user?.toLowerCase()==='buttocks',channelMatches:observed.channel?.toLowerCase()===slug.toLowerCase(),rank:observed.rank??null,jsAvailable:typeof observed.js==='string',cssAvailable:typeof observed.css==='string'}));
+   if(attempt===4)throw Error('Independent persisted-settings verification unavailable after four reconnects');
+   await page.waitForTimeout(2000*attempt);
+  }
+ }
+}
 async function source(url){
  const u=new URL(url,'https://baked.live');
  check(u.protocol==='https:'&&!u.username&&!u.password&&!u.search&&!u.hash,'Unreviewed external URL');

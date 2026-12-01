@@ -1,0 +1,33 @@
+name: Stage recovered Beavis and rollout assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/stage-recovered-rollout.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: screened-public-rollout-sources
+          path: reviewed-rollout-artifact
+          run-id: '46697255571'
+          github-token: ${{ github.token }}
+      - run: node tubes/bridge/stage-recovered-rollout.mjs
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c reviewed-rollout-beavis-batch
+          git add tubes/BeavisButthead/original-public.css tubes/BeavisButthead/beavisnbutthead-live.css tubes/BeavisButthead/beavisnbutthead-live.js tubes/BeavisButthead/permanent-plan.json
+          git add tubes/Gallios_Lair/reviewed-public-originals tubes/ScaryTube/reviewed-public-originals tubes/Trek/reviewed-public-originals tubes/WID/reviewed-public-originals
+          git commit -m 'Stage hash-verified Beavis permanent assets and recovered public originals'
+          git push origin HEAD:refs/heads/reviewed-rollout-beavis-batch

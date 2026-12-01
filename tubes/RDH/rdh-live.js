@@ -1,4 +1,4 @@
-/* RDH v1.8.10: consolidated external-only GIPHY and playlist layout/timer fix. */
+/* RDH v1.8.11: consolidated external-only GIPHY and playlist layout/timer fix. */
 /* RDH custom-only channel layer. No Xaekai modules or native playlist overrides. */
 (function(w,d){
 "use strict";
@@ -7,7 +7,7 @@ function init(){
  if(!w.CHANNEL?.name||!w.CLIENT||!w.jQuery||!w.socket||!d.body)return false;
  if(w.__rdhCustomOnly)return true;
  const $=w.jQuery, RDH=w[w.CHANNEL.name]=w[w.CHANNEL.name]||{};
- w.__rdhCustomOnly={version:"1.8.10-mod-context-menu",ready:false};
+ w.__rdhCustomOnly={version:"1.8.11-inline-public-actions",ready:false};
  try{
      if (!RDH.favicon) {
         $("#favicon").remove();
@@ -688,21 +688,21 @@ w.addEventListener("paste",e=>{
 },true);
 })(window,document);
 
-/* RDH playlist layout and countdown fix v1.1.3.
+/* RDH playlist layout and countdown fix v1.1.4.
  * Append after the existing RDH custom JavaScript. Remove this block to revert.
  * Only modifies presentation in the RDH channel; never changes queue contents.
  */
 (function (w, d) {
   'use strict';
   if (!/^\/(tv|r)\/rdh\/?$/i.test(w.location.pathname) || w.__rdhPlaylistMetaFix) return;
-  w.__rdhPlaylistMetaFix = { version: '1.1.3' };
+  w.__rdhPlaylistMetaFix = { version: '1.1.4' };
   const style = d.createElement('style');
   style.id = 'rdh-playlist-meta-fix';
   style.textContent = `
     /* Featured-show source actions are public, independent of native mod permissions. */
     #queue li.queue_entry.rdh-featured .rdh-url-line {
       order: 1 !important; align-items: center !important; gap: 4px !important;
-      flex: 0 1 auto !important; flex-wrap: nowrap !important; min-width: 0 !important;
+      flex: 0 0 auto !important; flex-wrap: nowrap !important; min-width: 0 !important;
       margin: 0 !important; white-space: nowrap !important;
       visibility: visible !important; pointer-events: auto !important;
     }
@@ -771,7 +771,7 @@ w.addEventListener("paste",e=>{
       height: auto !important; min-height: 23px !important;
     }
     #queue li.queue_entry.rdh-compact-row .rdh-compact-titleline > .qe_title {
-      flex: 1 1 0 !important; min-width: 0 !important; width: auto !important; max-width: none !important;
+      flex: 0 1 auto !important; min-width: 0 !important; width: auto !important; max-width: none !important;
       display: block !important; overflow: hidden !important; text-overflow: ellipsis !important;
       white-space: nowrap !important; float: none !important; margin: 0 !important;
     }

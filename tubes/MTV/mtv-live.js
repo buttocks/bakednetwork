@@ -1,3 +1,28 @@
+/* Preserve Baked's own emote-list sizing control when a legacy module adds another. */
+(function(w,d){
+ if(!/^\/(?:tv|r)\/mtv\/?$/i.test(w.location.pathname)||w.__mtvEmbiggenGuard)return;
+ w.__mtvEmbiggenGuard=true;
+ const selector='button,a,[role="button"],input[type="button"]';
+ const label=e=>(e.textContent.trim()||e.value||'').replace(/\s+/g,' ').trim();
+ const buttons=()=>[...d.querySelectorAll(selector)].filter(e=>/^(?:embiggen|ensmallen|shrink|restore|unembiggen) emote list$/i.test(label(e)));
+ const existing=new WeakSet(buttons());
+ let scheduled=false;
+ function reconcile(){
+  scheduled=false;
+  const controls=buttons();
+  if(controls.length<2)return;
+  const baseline=controls.filter(e=>existing.has(e));
+  const explicit=controls.filter(e=>/^native[-_]/i.test(e.id)||[...e.classList].some(c=>/^native[-_]/i.test(c)));
+  const keep=baseline.length===1?baseline[0]:explicit.length===1?explicit[0]:null;
+  if(!keep)return;
+  for(const e of controls)if(e!==keep&&e.parentElement===keep.parentElement)e.hidden=true,e.style.setProperty('display','none','important');
+ }
+ function schedule(){if(!scheduled){scheduled=true;w.requestAnimationFrame(reconcile)}}
+ const observer=new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches?.(selector)||n.querySelector?.(selector)))))schedule()});
+ if(d.body)observer.observe(d.body,{childList:true,subtree:true});
+ schedule();
+})(window,document);
+
 if (!this[CHANNEL.name]) {
     this[CHANNEL.name] = {}
 }

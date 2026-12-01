@@ -1,36 +1,42 @@
-/* Temporary compatibility fix for Baked classic's one-shot Embiggen control.
-   Retain the native handler; restore only when native code removes the control.
-   Remove this module when the upstream fix is available. */
+/* Temporary compatibility fix for the classic one-shot Embiggen control.
+   Keep the existing button and normal emote modal; no duplicate controls.
+   Remove when Baked fixes the native handler. */
 (function(w,d){
  'use strict';
  if(w.BakedEmbiggenLifecycleFix||!w.jQuery||!w.CHANNEL)return;
  const $=w.jQuery;
- let saved=null,anchor=null,parent=null,next=null;
- let restored=0;
- const find=()=>d.querySelector('#leftcontrols #ugh');
+ let original=null,uses=0;
+ const button=()=>d.querySelector('#leftcontrols #ugh');
  const modal=()=>d.getElementById('emotelist');
- const active=()=>{const m=modal();return !!m&&(m.classList.contains('in')||m.classList.contains('show')||m.getAttribute('aria-hidden')==='false'&&getComputedStyle(m).display!=='none')};
- function capture(e){
-  const btn=e.target?.closest?.('#leftcontrols #ugh');
-  if(!btn||btn!==find()||active())return;
-  // jQuery.remove() discards its events, so capture a deep event-preserving
-  // clone before the native click handler executes.
-  saved=$(btn).clone(true,true);
-  parent=btn.parentElement;next=btn.nextSibling;anchor=btn.previousElementSibling;
- }
  function restore(){
-  if(!saved||active())return;
-  if(find()){saved=null;return;} // native fixed: leave its control alone
-  const container=d.getElementById('leftcontrols');
-  if(!container)return;
-  const node=saved[0];
-  if(parent===container&&next?.parentNode===container)container.insertBefore(node,next);
-  else if(anchor?.parentNode===container)anchor.after(node);
-  else if(d.getElementById('emotelistbtn')?.parentNode===container)d.getElementById('emotelistbtn').after(node);
-  else container.appendChild(node);
-  saved=null;restored++;
+  if(!original)return;
+  const s=original;original=null;
+  if(s.dialog.isConnected){
+   s.dialog.classList.toggle('modal-dialog-nonfluid',s.nonfluid);
+   s.dialog.classList.toggle('modal-dialog-fluid',s.fluid);
+  }
+  if(s.list){s.list.cols=s.cols;s.list.itemsPerPage=s.items}
  }
- d.addEventListener('click',capture,true);
- $(d).on('hidden.bs.modal.bakedEmbiggenLifecycle','#emotelist',function(){restore()});
- w.BakedEmbiggenLifecycleFix={version:'1.0.0',get restored(){return restored},dispose(){d.removeEventListener('click',capture,true);$(d).off('.bakedEmbiggenLifecycle');saved=null;delete w.BakedEmbiggenLifecycleFix}};
+ function click(e){
+  const btn=e.target?.closest?.('#leftcontrols #ugh');
+  if(!btn||btn!==button())return;
+  const m=modal(),dialog=m?.querySelector('.modal-dialog'),normal=d.getElementById('emotelistbtn'),list=w.EMOTELIST;
+  if(!m||!dialog||!normal||!list||typeof list.cols!=='number'||typeof list.itemsPerPage!=='number')return;
+  if(m.classList.contains('in')||m.classList.contains('show'))return;
+  // Only replace the inherited one-shot handler. If it is changed upstream,
+  // leave the native behavior in charge.
+  const events=typeof $._data==='function'?$._data(btn,'events'):null;
+  const handlers=(events?.click||[]).map(x=>String(x.handler||''));
+  if(!handlers.some(s=>/\.remove\s*\(/.test(s)&&/emotelist|EMOTELIST|embiggen/i.test(s)))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  restore();
+  original={dialog,nonfluid:dialog.classList.contains('modal-dialog-nonfluid'),fluid:dialog.classList.contains('modal-dialog-fluid'),list,cols:list.cols,items:list.itemsPerPage};
+  dialog.classList.remove('modal-dialog-nonfluid');dialog.classList.add('modal-dialog-fluid');
+  list.cols=10;list.itemsPerPage=80;
+  uses++;
+  $(normal).trigger('click');
+ }
+ d.addEventListener('click',click,true);
+ $(d).on('hidden.bs.modal.bakedEmbiggenLifecycle','#emotelist',restore);
+ w.BakedEmbiggenLifecycleFix={version:'1.0.1',get uses(){return uses},dispose(){restore();d.removeEventListener('click',click,true);$(d).off('.bakedEmbiggenLifecycle');delete w.BakedEmbiggenLifecycleFix}};
 })(window,document);

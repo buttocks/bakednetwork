@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/tube-permanent-assets-migrate.yml']
+    paths: ['.github/workflows/tube-permanent-assets-migrate.yml', 'tubes/bridge/permanent-assets-migrate.mjs']
 permissions:
   contents: read
 concurrency:

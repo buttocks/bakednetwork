@@ -1,0 +1,28 @@
+name: Audit duplicate emote controls
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tube-emote-control-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      RDH_OWNER_PASSWORD: ${{ secrets.RDH_OWNER_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: node tubes/bridge/audit-emote-controls.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: emote-control-audit
+          path: emote-control-audit.json
+          retention-days: 30

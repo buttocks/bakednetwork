@@ -1,12 +1,28 @@
 from pathlib import Path
 from PIL import Image, ImageOps
 import urllib.request, io, json, colorsys
-url="https://unsplash.com/photos/rydQVdwcgUQ/download?force=true"
-req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0","Accept":"image/*"})
-with urllib.request.urlopen(req,timeout=45) as r:
-    raw=r.read(35*1024*1024+1)
-    if len(raw)>35*1024*1024: raise ValueError("Photo exceeds review limit")
-    if not r.headers.get("Content-Type","").startswith("image/"): raise ValueError("Photo endpoint did not return an image")
+# Exact photo ID and photographer confirmed by the published image filename.
+urls=[
+ "https://unsplash.com/photos/rydQVdwcgUQ/download?force=true",
+ "https://images.squarespace-cdn.com/content/v1/5956b911be6594360273ddb0/1618103483383-0TFK4OKIIOCADIIW8QSW/simon-berger-rydQVdwcgUQ-unsplash.jpg?format=2500w",
+ "https://images.squarespace-cdn.com/content/v1/5956b911be6594360273ddb0/1618103483383-0TFK4OKIIOCADIIW8QSW/simon-berger-rydQVdwcgUQ-unsplash.jpg"
+]
+raw=None
+for url in urls:
+    try:
+        req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0","Accept":"image/*"})
+        with urllib.request.urlopen(req,timeout=45) as r:
+            data=r.read(35*1024*1024+1)
+            if len(data)>35*1024*1024: raise ValueError("Photo exceeds review limit")
+            if not r.headers.get("Content-Type","").startswith("image/"): raise ValueError("Endpoint did not return an image")
+        with Image.open(io.BytesIO(data)) as candidate:
+            candidate.verify()
+        raw=data
+        print("SCARY_PHOTO_SOURCE "+url)
+        break
+    except Exception as e:
+        print("Photo source unavailable: "+type(e).__name__)
+if raw is None: raise RuntimeError("Exact photo unavailable; no substitute used")
 im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
 if min(im.size)<400: raise ValueError("Photo resolution too small")
 im.thumbnail((2560,2560),Image.Resampling.LANCZOS)
@@ -25,7 +41,7 @@ panel=blend(base,(12,13,16),.82)
 surface=blend(base,(16,17,20),.7)
 border=blend(base,(124,119,119),.62)
 ink=blend(base,(245,242,236),.94)
-highlight=blend(accent,(223,164,149),.72)
+highlight=blend(accent,(223,116,111),.86)
 print("SCARY_PHOTO "+json.dumps({"width":im.width,"height":im.height,"palette":[rgb(c) for _,c in swatches],"surface":rgb(surface),"accent":rgb(highlight)}))
 css=r'''
 /* BEGIN SCARYTUBE PHOTOGRAPHIC SKIN */
@@ -33,7 +49,7 @@ body:has(#horror-banner):not(.cinemachat){
  --sc-photo-ink:INK;--sc-photo-panel:PANEL;--sc-photo-surface:SURFACE;
  --sc-photo-edge:EDGE;--sc-photo-accent:ACCENT;
  background-color:PANEL!important;
- background-image:linear-gradient(180deg,rgba(10,10,14,.14),rgba(10,10,14,.30)),url("https://buttocks.github.io/bakednetwork/tubes/ScaryTube/assets/rydQVdwcgUQ.webp")!important;
+ background-image:linear-gradient(180deg,rgba(10,10,14,.06),rgba(10,10,14,.18)),url("https://buttocks.github.io/bakednetwork/tubes/ScaryTube/assets/rydQVdwcgUQ.webp")!important;
  background-size:cover!important;background-position:center center!important;
  background-repeat:no-repeat!important;background-attachment:fixed!important;
 }
@@ -68,4 +84,4 @@ body:has(#horror-banner):not(.cinemachat) :is(#horror-effects-dropdown,#scary-in
 for k,c in {"INK":ink,"PANEL":panel,"SURFACE":surface,"EDGE":border,"ACCENT":highlight}.items():
     css=css.replace(k,rgb(c))
 Path("tubes/ScaryTube/photo-skin-candidate.css").write_text(css.strip()+"\n")
-Path("tubes/ScaryTube/assets/PHOTO-SOURCE.md").write_text("Background photograph: https://unsplash.com/photos/rydQVdwcgUQ\n\nOwner-selected Unsplash photograph, resized and encoded as WebP for channel use. Source ID: rydQVdwcgUQ. No original artwork modification beyond resizing and encoding.\n")
+Path("tubes/ScaryTube/assets/PHOTO-SOURCE.md").write_text("Photograph by Simon Berger: https://unsplash.com/photos/rydQVdwcgUQ\n\nOwner-selected photo, resized and encoded as WebP. Retrieved from: "+url+"\n")

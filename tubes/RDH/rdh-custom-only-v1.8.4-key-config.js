@@ -43,7 +43,11 @@ function init(){
  try{
     let attempts = 0;
     function loadRdhGiphy(){
-        const key = w.__rdhGiphyChannelKey;
+        // External and inline channel scripts may execute in either order.
+        const configured = w.CHANNEL && typeof w.CHANNEL.js === "string"
+            ? w.CHANNEL.js.match(/^\/\* RDH GIPHY channel key \*\/\r?\nwindow\.__rdhGiphyChannelKey = "([A-Za-z0-9_-]{16,100})";\r?\n\/\* END RDH GIPHY channel key \*\//)
+            : null;
+        const key = w.__rdhGiphyChannelKey || (configured && configured[1]);
         if (typeof key !== "string" || !key.trim()) {
             if (++attempts < 120) w.setTimeout(loadRdhGiphy, 250);
             else console.warn("[RDH GIPHY] Channel key not configured.");

@@ -1,0 +1,32 @@
+/* Beavis & Butt-Head bright skin — scoped to existing channel header.
+   Background supplied by channel owner; navbar intentionally excluded. */
+body:has(#motd .bbtv-banner):not(.cinemachat){
+ background-color:#54a8ae!important;
+ background-image:url("https://i.imgur.com/XUOa8S9.png")!important;
+ background-size:cover!important;
+ background-position:center center!important;
+ background-repeat:no-repeat!important;
+ background-attachment:fixed!important;
+}
+body:has(#motd .bbtv-banner):not(.cinemachat) #wrap{background:transparent!important}
+#motd .bbtv-banner{
+ border-color:#e9b92e!important;border-left-color:#ffe51b!important;
+ background:linear-gradient(110deg,#16434bea,#216d75ed 56%,#185461f5)!important;
+ color:#fff7dc!important;box-shadow:0 4px 0 #25272a,0 7px 16px #0005!important;
+}
+#motd .bbtv-welcome{border-left-color:#ffe36b!important}
+#motd .bbtv-kicker{color:#ffe51b!important}
+#motd .bbtv-welcome strong{color:#fffbe5!important}
+#motd .bbtv-welcome small{color:#d6f3ec!important}
+#motd .bbtv-rules summary{background:#ffda42!important;border:2px solid #302926!important;color:#25211a!important;box-shadow:0 2px 0 #302926!important}
+#motd .bbtv-rules summary:hover,#motd .bbtv-rules summary:focus-visible{background:#ffed8b!important;color:#211a15!important;outline-color:#df4b3c!important}
+#motd .bbtv-rules ol{background:#234a50fa!important;color:#fff8e4!important;border:2px solid #ffe05b!important}
+#motd .bbtv-rules li::marker{color:#ffe51b!important}
+body:has(#motd .bbtv-banner):not(.cinemachat) :is(#leftpane,#rightpane,#chatwrap,#messagebuffer,#userlist,#queue){background:#233f45ed!important;color:#fff9e6!important;border-color:#87c3bf!important}
+body:has(#motd .bbtv-banner):not(.cinemachat) #videowrap{background:#101719!important;border-color:#ffdc4a!important}
+body:has(#motd .bbtv-banner):not(.cinemachat) :is(#videowrap-header,#chatheader,#currenttitle){background:#216c75!important;color:#fff6ce!important;border-color:#f2cb43!important}
+body:has(#motd .bbtv-banner) li.queue_entry{background:#31545a!important;border-color:#759fa1!important;color:#fff8e4!important}
+body:has(#motd .bbtv-banner) li.queue_entry.queue_active{background:#725030!important;border-color:#ffe51b!important;box-shadow:inset 4px 0 #e84432!important}
+body:has(#motd .bbtv-banner) li.queue_entry .qe_title{color:#fff8e4!important}
+body:has(#motd .bbtv-banner) :is(#leftpane,#rightpane,#videowrap,#motdwrap,#chatwrap,#queue) .btn-default{background:#f2ce4d!important;border-color:#292b24!important;color:#25231e!important}
+body:has(#motd .bbtv-banner) :is(#leftpane,#rightpane,#videowrap,#motdwrap,#chatwrap,#queue) .btn-default:hover{background:#ffea85!important;color:#25231e!important}

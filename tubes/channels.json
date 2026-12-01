@@ -12,6 +12,15 @@
       "skinReview": "pending"
     },
     {
+      "slug": "beavisnbutthead",
+      "directory": "tubes/BeavisButthead",
+      "stage": "established",
+      "adminVerified": false,
+      "backupVerified": false,
+      "skinReview": "existing-header-reskin-pending",
+      "feedAlias": "Beavis & Butt-Head"
+    },
+    {
       "slug": "boxing",
       "directory": "tubes/Boxing",
       "stage": "onboarding",

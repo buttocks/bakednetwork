@@ -32,7 +32,7 @@ try{
      await page.waitForFunction(()=>window.socket?.connected&&window.CHANNEL?.name?.toLowerCase()==='rdh'&&document.querySelector('#queue .queue_entry'),null,{timeout:35000});
      const allow=page.getByRole('button',{name:'Allow',exact:true});
      if(await allow.count()===1&&await allow.isVisible())await allow.click({timeout:5000});
-     await page.waitForFunction(()=>window.__rdhPlaylistMetaFix?.version==='1.1.2'&&document.querySelector('#queue .rdh-featured .rdh-url-line'),null,{timeout:25000});
+     await page.waitForFunction(()=>window.__rdhPlaylistMetaFix?.version==='1.1.3'&&document.querySelector('#queue .rdh-featured .rdh-url-line'),null,{timeout:25000});
      break;
     }catch(e){if(i===3)throw e}
    }
@@ -60,11 +60,32 @@ try{
    assert.ok(state.uploader&&center(state.uploader)>center(state.title),'Uploader not on second row');
    assert.ok(state.row.h<=80,'Featured row unexpectedly tall');
    if(state.clock)assert.ok(Math.abs(center(state.clock)-center(state.uploader))<10,'Countdown not on uploader row');
-   if(moderator){assert.ok(state.moderatorToolbar&&state.toolbar,'Moderator controls missing');assert.ok(Math.abs(center(state.toolbar)-center(state.uploader))<10,'Moderator controls not on second row');}
-   else assert.ok(!state.moderatorToolbar,'Unexpected visible moderator toolbar for guest');
+   assert.ok(!state.moderatorToolbar,'Moderator toolbar must remain hidden on hover for every rank');
+   const toolbarVisible=()=>row.evaluate(e=>{
+    return [...e.querySelectorAll('.rdh-compact-controls,.btn-group:has(.qbtn-play,.qbtn-next,.qbtn-delete,.qbtn-tmp,.qbtn-original,.qbtn-mark),.native-queue-actions,.native-queue-buttons')].some(n=>n.getClientRects().length>0&&getComputedStyle(n).visibility!=='hidden'&&getComputedStyle(n).display!=='none');
+   });
+   assert.ok(!await toolbarVisible(),'Native toolbar unexpectedly visible on hover');
+   await row.locator('.qe_title').click({button:'right',timeout:5000});
+   await page.waitForTimeout(1400);
+   if(moderator){
+    assert.ok(await toolbarVisible(),'Moderator right-click did not open toolbar');
+    const placement=await row.evaluate(e=>{const t=e.querySelector('.rdh-compact-controls')?.getBoundingClientRect(),u=e.querySelector('.native-queue-uploader')?.getBoundingClientRect();return !!t&&!!u&&Math.abs(t.y+t.height/2-u.y-u.height/2)<10});
+    assert.ok(placement,'Moderator toolbar not on second row');
+    await page.keyboard.press('Escape');
+    assert.ok(!await toolbarVisible(),'Escape did not close toolbar');
+    await row.locator('.qe_title').click({button:'right',timeout:5000});
+    await page.waitForTimeout(300);
+    assert.ok(await toolbarVisible(),'Second right-click did not reopen toolbar');
+    await row.locator('.qe_title').click({button:'right',timeout:5000});
+    assert.ok(!await toolbarVisible(),'Repeat right-click did not close toolbar');
+   }else{
+    assert.ok(!await toolbarVisible(),'Guest right-click exposed moderator controls');
+   }
+   console.log('RDH_CONTEXT_MENU_PASS '+(moderator?'moderator':'guest'));
    await context.grantPermissions(['clipboard-read','clipboard-write'],{origin});
+   const expectedURL=await row.locator('.rdh-open-video-pill').evaluate(e=>e.href);
    await row.locator('.rdh-video-url-pill').click({timeout:5000});
-   const copied=await page.evaluate(async()=>{try{return (await navigator.clipboard.readText())===document.querySelector('#queue .queue_entry:hover .rdh-open-video-pill')?.href}catch{return false}});
+   const copied=await page.evaluate(async expected=>{try{return (await navigator.clipboard.readText())===expected}catch{return false}},expectedURL);
    assert.ok(copied,'Copy action did not copy the original URL');
    console.log('RDH_PUBLIC_PASS '+(moderator?'moderator':'guest'));
   }finally{await context.close()}

@@ -25,7 +25,7 @@ try{
    await p.addScriptTag({content:source});
    assert.ok(await p.evaluate(()=>!!window.BakedEmbiggenLifecycleFix));
    const modal=p.locator('#emotelist');
-   const diagnostic=()=>p.evaluate(()=>{const b=document.getElementById('ugh'),m=document.getElementById('emotelist'),list=window.EMOTELIST;return {button:!!b,modalClass:m?.className,ariaHidden:m?.getAttribute('aria-hidden'),dialog:m?.querySelector('.modal-dialog')?.className,cols:list?.cols,items:list?.itemsPerPage,uses:window.BakedEmbiggenLifecycleFix?.uses,handlerShape:(b&&window.jQuery?window.jQuery._data(b,'events')?.click||[]:[]).map(x=>({removes:/\.remove\s*\(/.test(String(x.handler)),emote:/emotelist|EMOTELIST|embiggen/i.test(String(x.handler))})),modalOptions:{keyboard:window.jQuery?.(m).data('bs.modal')?.options?.keyboard,backdrop:window.jQuery?.(m).data('bs.modal')?.options?.backdrop}}});
+   const diagnostic=()=>p.evaluate(()=>{const b=document.getElementById('ugh'),m=document.getElementById('emotelist'),list=window.EMOTELIST;return {button:!!b,modalClass:m?.className,ariaHidden:m?.getAttribute('aria-hidden'),dialog:m?.querySelector('.modal-dialog')?.className,cols:list?.cols,items:list?.itemsPerPage,uses:window.BakedEmbiggenLifecycleFix?.uses,closes:window.BakedEmbiggenLifecycleFix?.closes,busy:window.BakedEmbiggenLifecycleFix?.busy,handlerShape:(b&&window.jQuery?window.jQuery._data(b,'events')?.click||[]:[]).map(x=>({removes:/\.remove\s*\(/.test(String(x.handler)),emote:/emotelist|EMOTELIST|embiggen/i.test(String(x.handler))})),modalOptions:{keyboard:window.jQuery?.(m).data('bs.modal')?.options?.keyboard,backdrop:window.jQuery?.(m).data('bs.modal')?.options?.backdrop}}});
    console.log('EMBIGGEN_STATE '+JSON.stringify({channel,phase:'initial',...await diagnostic()}));
    async function close(method){
     phase='close-'+method;
@@ -33,9 +33,11 @@ try{
     else if(method==='backdrop')await modal.click({position:{x:5,y:5}});
     else await modal.locator('.modal-header button.close,.modal-header [data-dismiss="modal"]').first().click();
     await modal.waitFor({state:'hidden',timeout:8000});
+    await p.waitForFunction(()=>!window.BakedEmbiggenLifecycleFix?.busy&&!document.querySelector('.modal-backdrop')&&!document.body.classList.contains('modal-open'),null,{timeout:8000});
     console.log('EMBIGGEN_STATE '+JSON.stringify({channel,phase,...await diagnostic()}));
     await p.locator('#leftcontrols #ugh').waitFor({state:'visible',timeout:8000});
     assert.equal(await p.locator('#ugh').count(),1);
+    assert.ok(await p.evaluate(()=>window.EMOTELIST.cols===5&&window.EMOTELIST.itemsPerPage===25&&document.querySelector('#emotelist .modal-dialog').classList.contains('modal-dialog-nonfluid')),'Normal emote sizing not restored');
    }
    const widths=[];
    for(const method of ['button','escape','backdrop']){
@@ -50,7 +52,7 @@ try{
    assert.ok(widths.every(w=>w>0&&Math.abs(w-widths[0])<=2),'Expanded dialog width changed across opens');
    await p.locator('#emotelistbtn').click();
    await modal.waitFor({state:'visible',timeout:8000});await close('button');
-   const uses=await p.evaluate(()=>window.BakedEmbiggenLifecycleFix.uses);assert.equal(uses,3);
+   const uses=await p.evaluate(()=>window.BakedEmbiggenLifecycleFix.uses);assert.equal(uses,3);assert.equal(await p.evaluate(()=>window.BakedEmbiggenLifecycleFix.closes),3);
    result={channel,status:'verified',expandedCycles:3,normalCycle:1,buttons:await p.locator('#ugh').count(),widths,uses};
   }catch(e){result.phase=phase;result.error=String(e.message||e).slice(0,320)}
   finally{await ctx.close()}

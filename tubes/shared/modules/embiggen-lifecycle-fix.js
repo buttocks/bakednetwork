@@ -1,13 +1,14 @@
-/* Temporary compatibility fix for the classic one-shot Embiggen control.
-   Keep the existing button and normal emote modal; no duplicate controls.
-   Remove when Baked fixes the native handler. */
+/* Temporary classic Embiggen compatibility fix. Keep the native button.
+   Wait for the Bootstrap modal's complete hide lifecycle before reopening.
+   Remove when the upstream one-shot handler is fixed. */
 (function(w,d){
  'use strict';
  if(w.BakedEmbiggenLifecycleFix||!w.jQuery||!w.CHANNEL)return;
- const $=w.jQuery;
- let original=null,uses=0;
+ const $=w.jQuery,ns='.bakedEmbiggenLifecycle';
+ let original=null,uses=0,closes=0,pending=false,bound=null,watch=null,timer=null;
  const button=()=>d.querySelector('#leftcontrols #ugh');
  const modal=()=>d.getElementById('emotelist');
+ const visible=m=>!!m&&getComputedStyle(m).display!=='none';
  function restore(){
   if(!original)return;
   const s=original;original=null;
@@ -15,28 +16,44 @@
    s.dialog.classList.toggle('modal-dialog-nonfluid',s.nonfluid);
    s.dialog.classList.toggle('modal-dialog-fluid',s.fluid);
   }
-  if(s.list){s.list.cols=s.cols;s.list.itemsPerPage=s.items}
+  s.list.cols=s.cols;s.list.itemsPerPage=s.items;
+ }
+ function finish(){
+  if(!original)return;
+  clearTimeout(timer);timer=null;restore();closes++;
+  if(pending){pending=false;setTimeout(()=>{const b=button();if(b&&!visible(modal()))b.click()},0)}
+ }
+ function scheduleFallback(){
+  clearTimeout(timer);
+  // Some legacy modal handlers do not dispatch a bubbling hidden event.
+  // Only use the fallback when the dialog AND its backdrop have gone.
+  timer=setTimeout(()=>{if(!original)return;if(!visible(modal())&&!d.querySelector('.modal-backdrop')&&!d.body.classList.contains('modal-open'))finish();else scheduleFallback()},180);
+ }
+ function bind(m){
+  if(bound===m)return;
+  if(bound)$(bound).off(ns);
+  watch?.disconnect();bound=m;
+  $(m).on('hidden.bs.modal'+ns,finish);
+  watch=new MutationObserver(()=>{if(original&&!visible(m))scheduleFallback()});
+  watch.observe(m,{attributes:true,attributeFilter:['class','style','aria-hidden']});
  }
  function click(e){
   const btn=e.target?.closest?.('#leftcontrols #ugh');
   if(!btn||btn!==button())return;
   const m=modal(),dialog=m?.querySelector('.modal-dialog'),normal=d.getElementById('emotelistbtn'),list=w.EMOTELIST;
   if(!m||!dialog||!normal||!list||typeof list.cols!=='number'||typeof list.itemsPerPage!=='number')return;
-  if(m.classList.contains('in')||m.classList.contains('show'))return;
-  // Only replace the inherited one-shot handler. If it is changed upstream,
-  // leave the native behavior in charge.
   const events=typeof $._data==='function'?$._data(btn,'events'):null;
   const handlers=(events?.click||[]).map(x=>String(x.handler||''));
   if(!handlers.some(s=>/\.remove\s*\(/.test(s)&&/emotelist|EMOTELIST|embiggen/i.test(s)))return;
   e.preventDefault();e.stopImmediatePropagation();
-  restore();
+  if(original){if(!m.classList.contains('in')&&!m.classList.contains('show'))pending=true;return}
+  if(visible(m))return;
+  bind(m);
   original={dialog,nonfluid:dialog.classList.contains('modal-dialog-nonfluid'),fluid:dialog.classList.contains('modal-dialog-fluid'),list,cols:list.cols,items:list.itemsPerPage};
   dialog.classList.remove('modal-dialog-nonfluid');dialog.classList.add('modal-dialog-fluid');
-  list.cols=10;list.itemsPerPage=80;
-  uses++;
+  list.cols=10;list.itemsPerPage=80;uses++;
   $(normal).trigger('click');
  }
  d.addEventListener('click',click,true);
- $(d).on('hidden.bs.modal.bakedEmbiggenLifecycle','#emotelist',restore);
- w.BakedEmbiggenLifecycleFix={version:'1.0.1',get uses(){return uses},dispose(){restore();d.removeEventListener('click',click,true);$(d).off('.bakedEmbiggenLifecycle');delete w.BakedEmbiggenLifecycleFix}};
+ w.BakedEmbiggenLifecycleFix={version:'1.0.2',get uses(){return uses},get closes(){return closes},get busy(){return !!original},dispose(){pending=false;clearTimeout(timer);watch?.disconnect();if(bound)$(bound).off(ns);restore();d.removeEventListener('click',click,true);delete w.BakedEmbiggenLifecycleFix}};
 })(window,document);

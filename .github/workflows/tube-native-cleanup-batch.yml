@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      RDH_OWNER_PASSWORD: ${{ secrets.RDH_OWNER_PASSWORD }}
+      BAKED_LIVE_PASSWORD: ${{ secrets.BAKED_LIVE_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
         with:

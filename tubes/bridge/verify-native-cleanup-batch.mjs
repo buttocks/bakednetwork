@@ -22,19 +22,26 @@ try{
    if(!spec.production)await context.route(base+spec.path+'*',route=>{intercepted++;return route.fulfill({status:200,contentType:'application/javascript',body:source})});
    await page.goto('https://baked.live/login',{waitUntil:'domcontentloaded',timeout:45000});
    const f=page.locator('form[action="/login"]').last();
-   await f.locator('input[name="name"]').fill('buttocks');
-   await f.locator('input[name="password"]').fill(process.env.RDH_OWNER_PASSWORD);
+   await f.locator('input[name="name"]').fill('buttman-gpt');
+   await f.locator('input[name="password"]').fill(process.env.BAKED_LIVE_PASSWORD);
    await f.locator('button[type="submit"]').click();
    for(let attempt=1;attempt<=4;attempt++){
     try{
      await page.goto('https://baked.live/tv/'+spec.channel,{waitUntil:'domcontentloaded',timeout:45000});
-     await page.waitForFunction(c=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()==='buttocks'&&window.CHANNEL?.name?.toLowerCase()===c.toLowerCase(),spec.channel,{timeout:30000});
-     const allow=page.getByRole('button',{name:'Allow',exact:true}).first();
-     if(await allow.isVisible())await allow.click({timeout:5000});
-     await page.waitForFunction(()=>window[window.CHANNEL?.name]?.branding&&document.querySelector('#queue .queue_entry')&&document.querySelector('#messagebuffer'),null,{timeout:15000});
+     await page.waitForFunction(c=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()==='buttman-gpt'&&window.CHANNEL?.name?.toLowerCase()===c.toLowerCase(),spec.channel,{timeout:30000});
+     // Consent may appear after channel data. Wait for the actual prompt; never bypass it.
+     let ready=false;
+     for(let poll=0;poll<40;poll++){
+      const allow=page.getByRole('button',{name:'Allow',exact:true}).first();
+      if(await allow.isVisible().catch(()=>false))await allow.click({timeout:3000}).catch(()=>{});
+      ready=await page.evaluate(()=>!!window[window.CHANNEL?.name]?.branding&&!!document.querySelector('#queue .queue_entry')&&!!document.querySelector('#messagebuffer')).catch(()=>false);
+      if(ready)break;
+      await page.waitForTimeout(750);
+     }
+     if(!ready)throw Error('Channel custom script did not initialize after consent checks');
      if(!spec.production)assert.ok(intercepted);
      break;
-    }catch(e){if(attempt===4)throw e}
+    }catch(e){const diagnostics=await page.evaluate(()=>({connected:!!window.socket?.connected,loggedIn:!!window.CLIENT?.logged_in,channel:window.CHANNEL?.name||'',branding:!!window[window.CHANNEL?.name]?.branding,queue:!!document.querySelector('#queue .queue_entry'),chat:!!document.querySelector('#messagebuffer'),ignoreChannelJs:!!window.USEROPTS?.ignore_channeljs,legacyLoader:!!window.CLIENT?.modules,allowVisible:[...document.querySelectorAll('button')].some(e=>e.textContent.trim()==='Allow'&&e.getClientRects().length)})).catch(()=>({}));console.log('NATIVE_BATCH_CONNECT '+JSON.stringify({channel:spec.channel,attempt,intercepted,...diagnostics}));if(attempt===4)throw e}
    }
    if(spec.playlistTools)await page.waitForFunction(()=>window.BakedPlaylistToolsV1&&document.getElementById('bpt-root'),null,{timeout:15000});
    await page.waitForTimeout(4000);

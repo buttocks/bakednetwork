@@ -2,9 +2,10 @@ import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
 import {requireRegisteredChannel} from './registration-guard.mjs';
+import {verifyWidRuntime} from './verify-wid-runtime.mjs';
 
 const registry=JSON.parse(await fs.readFile('tubes/channels.json','utf8')).channels;
-const plan=JSON.parse(await fs.readFile('tubes/bridge/permanent-assets-plan.json','utf8'));
+const plan=JSON.parse(await fs.readFile(process.argv.includes('--wid-variants')?'tubes/bridge/wid-permanent-assets-plan.json':'tubes/bridge/permanent-assets-plan.json','utf8'));
 const host='https://buttocks.github.io/bakednetwork/';
 const norm=s=>String(s??'').replace(/\r\n/g,'\n').trim();
 const hash=s=>createHash('sha256').update(norm(s)).digest('hex');
@@ -20,7 +21,8 @@ for(const entry of plan.channels){
  check(!seen.has(slug),'Duplicate migration entry');
  seen.add(slug);
  const c=registry.find(x=>x.slug===entry.channel);
- check(c?.adminVerified&&c?.backupVerified,'Verified admin and backup required');
+ const exactScopedBackup=process.argv.includes('--wid-variants')&&entry.runtime==='wid-variant'&&entry.backupScope==='exact-reviewed-public-css-js-only'&&['WIDALT','WID2','WID3'].includes(entry.channel)&&entry.before.externaljs===''&&entry.before.externalcss===''&&['js','css'].every(k=>entry.backups?.[k]===c?.directory+'/reviewed-public-originals/channel.'+k);
+ check(c?.adminVerified&&(c?.backupVerified||exactScopedBackup),'Verified admin and backup required');
  for(const k of fields)check(typeof entry.before?.[k]==='string','Missing reviewed baseline');
  for(const k of ['js','css'])check(/^[a-f0-9]{64}$/.test(entry.before[k]),'Invalid baseline hash');
  for(const k of ['js','css']){
@@ -124,7 +126,10 @@ async function run(entry){
   }
  }
  check(auth(before,slug),'Admin not verified');
- if(fields.every(k=>before[k]===target[k]))return {channel:slug,status:'already-migrated'};
+ if(fields.every(k=>before[k]===target[k])){
+  if(entry.runtime==='wid-variant')await verifyWidRuntime(page,entry,target);
+  return {channel:slug,status:'already-migrated',runtime:entry.runtime==='wid-variant'?'verified':'not-checked'};
+ }
  check(hash(before.js)===entry.before.js&&hash(before.css)===entry.before.css&&before.externaljs===entry.before.externaljs&&before.externalcss===entry.before.externalcss,'Live configuration changed after review');
  for(const k of ['js','css']){
   const url=before['external'+k];
@@ -140,7 +145,8 @@ async function run(entry){
   for(const k of fields)if(now[k]!==target[k]){started=true;now=await save(slug,now,k,target[k]);}
   const final=await reload(slug);
   check(same(final,{...before,...target}),'Final configuration mismatch');
-  return {channel:slug,status:'settings-verified',runtime:'visual/feature checks still required'};
+  if(entry.runtime==='wid-variant')await verifyWidRuntime(page,entry,target);
+  return {channel:slug,status:'settings-verified',runtime:entry.runtime==='wid-variant'?'verified':'visual/feature checks still required'};
  }catch(error){
   console.error('MIGRATION_FAILURE '+slug+' '+error.message);
   if(started){

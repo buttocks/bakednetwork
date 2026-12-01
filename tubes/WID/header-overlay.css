@@ -1,0 +1,5 @@
+/* WID header: preserve the closed banner geometry when House Rules opens. */
+#motdwrap:has(.wid-compact),#motd:has(.wid-compact),#motdrow:has(.wid-compact){overflow:visible!important;position:relative!important;z-index:1020!important}
+#motdwrap #motd .wid-compact{overflow:visible!important;z-index:1020!important}
+#motdwrap #motd .wid-compact .wid-compact-rules[open]{padding-top:0!important;min-height:28px!important}
+#motdwrap #motd .wid-compact-rules[open]>ol{position:absolute!important;top:calc(100% + 5px)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;z-index:1021!important;width:min(454px,calc(100vw - 32px),100%)!important;max-width:none!important;max-height:min(58vh,540px)!important;overflow:auto!important;overscroll-behavior:contain;margin:0!important;box-shadow:0 12px 32px #000b!important;background:#14181c!important;pointer-events:auto!important}

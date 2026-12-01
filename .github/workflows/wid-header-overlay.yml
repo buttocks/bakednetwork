@@ -1,0 +1,35 @@
+name: Fix and verify WID floating House Rules
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tubes/WID/header-overlay.css','tubes/WID/deploy-header-overlay.mjs','.github/workflows/wid-header-overlay.yml']
+permissions:
+  contents: read
+concurrency:
+  group: baked-skin-review
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BAKED_LIVE_PASSWORD: ${{ secrets.BAKED_LIVE_PASSWORD }}
+      RDH_OWNER_PASSWORD: ${{ secrets.RDH_OWNER_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check tubes/WID/deploy-header-overlay.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Wait for exact published overlay
+        run: |
+          for i in {1..40}; do
+            curl -fsS --max-time 15 https://buttocks.github.io/bakednetwork/tubes/WID/header-overlay.css -o /tmp/overlay && cmp -s /tmp/overlay tubes/WID/header-overlay.css && exit 0
+            sleep 10
+          done
+          exit 1
+      - run: node tubes/WID/deploy-header-overlay.mjs

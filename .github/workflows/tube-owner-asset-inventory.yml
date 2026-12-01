@@ -1,0 +1,29 @@
+name: Refresh pending tube inventory with owner account
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tube-owner-asset-inventory.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      RDH_OWNER_PASSWORD: ${{ secrets.RDH_OWNER_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check tubes/bridge/owner-asset-inventory.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: node tubes/bridge/owner-asset-inventory.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: owner-asset-inventory
+          path: owner-asset-inventory.json
+          retention-days: 30

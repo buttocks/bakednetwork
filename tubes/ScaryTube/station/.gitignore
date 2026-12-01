@@ -1,0 +1,26 @@
+# Runtime and private deployment state
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.token
+admin-token
+data/
+cache/
+logs/
+*.log
+*.db
+*.sqlite*
+rotation.json
+*.m3u8
+*.ts
+*.m4s
+*.mp4
+*.mkv
+*.webm
+*.bak*
+*.zip
+__pycache__/
+*.pyc
+*.service.d/

@@ -32,7 +32,7 @@ try{
      await page.waitForFunction(()=>window.socket?.connected&&window.CHANNEL?.name?.toLowerCase()==='rdh'&&document.querySelector('#queue .queue_entry'),null,{timeout:35000});
      const allow=page.getByRole('button',{name:'Allow',exact:true});
      if(await allow.count()===1&&await allow.isVisible())await allow.click({timeout:5000});
-     await page.waitForFunction(()=>window.__rdhPlaylistMetaFix?.version==='1.1.4'&&document.querySelector('#queue .rdh-featured .rdh-url-line'),null,{timeout:25000});
+     await page.waitForFunction(()=>window.__rdhPlaylistMetaFix?.version==='1.1.5'&&document.querySelector('#queue .rdh-featured .rdh-url-line'),null,{timeout:25000});
      break;
     }catch(e){if(i===3)throw e}
    }
@@ -72,6 +72,8 @@ try{
     assert.ok(await toolbarVisible(),'Moderator right-click did not open toolbar');
     const placement=await row.evaluate(e=>{const t=e.querySelector('.rdh-compact-controls')?.getBoundingClientRect(),u=e.querySelector('.native-queue-uploader')?.getBoundingClientRect();return !!t&&!!u&&Math.abs(t.y+t.height/2-u.y-u.height/2)<10});
     assert.ok(placement,'Moderator toolbar not on second row');
+    const gap=await row.evaluate(e=>{const toolbar=e.querySelector('.rdh-compact-controls');const details=toolbar?.parentElement;if(!details)return null;const tr=toolbar.getBoundingClientRect();const prev=[...details.children].filter(n=>n!==toolbar&&n.getClientRects().length&&getComputedStyle(n).display!=='none').map(n=>n.getBoundingClientRect()).filter(r=>r.width>0&&r.right<=tr.left+2);return prev.length?tr.left-Math.max(...prev.map(r=>r.right)):null});
+    assert.ok(gap!==null&&gap>=-2&&gap<=12,'Moderator toolbar is not adjacent to lower metadata');
     await page.keyboard.press('Escape');
     assert.ok(!await toolbarVisible(),'Escape did not close toolbar');
     await row.locator('.qe_title').click({button:'right',timeout:5000});

@@ -67,7 +67,19 @@ try{
     if(existing){row.sources[k]={status:'exact-git-match',path:existing.path,sha256:h};continue}
     const publicSource=!visitor.logged&&[visitor[k],...visitor.scripts,...visitor.styles,...responseBodies].find(s=>hash(s)===h);
     if(typeof publicSource!=='string'){row.sources[k]={status:'no-verifiable-public-copy'};continue}
-    const issue=screen(publicSource,k);if(issue){row.sources[k]={status:'review-required',reason:issue};continue}
+    const issue=screen(publicSource,k);
+    if(issue){
+     row.sources[k]={status:'review-required',reason:issue};
+     // Relative URLs are a compatibility issue, not a credential finding.
+     // Keep exact visitor-delivered CSS in a review-only artifact, never deploy it directly.
+     if(k==='css'&&issue==='relative CSS URL'&&process.env.ROLLOUT_RELATIVE_CSS_REVIEW==='1'){
+      const d=root+'/'+c.slug;await fs.mkdir(d,{recursive:true});await fs.writeFile(d+'/channel-relative-review.css',publicSource);
+      row.sources[k].sha256=h;
+      row.sources[k].baseURI=await g.evaluate(()=>document.baseURI);
+      row.sources[k].reviewArtifact=true;
+     }
+     continue
+    }
     const d=root+'/'+c.slug;await fs.mkdir(d,{recursive:true});await fs.writeFile(d+'/channel.'+k,publicSource);
     row.sources[k]={status:'public-visitor-copy',sha256:h};
    }

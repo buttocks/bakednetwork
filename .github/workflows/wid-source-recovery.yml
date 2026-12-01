@@ -12,7 +12,8 @@ jobs:
     timeout-minutes: 20
     env:
       BAKED_LIVE_PASSWORD: ${{ secrets.BAKED_LIVE_PASSWORD }}
-      ROLLOUT_CHANNELS: WID,WIDALT,WID1,WID2,WID3
+      ROLLOUT_CHANNELS: WIDALT,WID2,WID3
+      ROLLOUT_RELATIVE_CSS_REVIEW: '1'
     steps:
       - uses: actions/checkout@v4
         with:

@@ -1,0 +1,30 @@
+{
+  "channel": "Trek",
+  "directory": "tubes/Trek",
+  "status": "originals-recovered",
+  "adminVerified": true,
+  "local": {
+    "js": {
+      "bytes": 10187,
+      "sha256": "903ce56f0085c277d1495866bf145d10eeb5a15935c4f3f34789aa48d788e208"
+    },
+    "css": {
+      "bytes": 65,
+      "sha256": "e83af5710930a8ee50474b1703af3e61036ade69afad14893100d6ae977c8d0a"
+    }
+  },
+  "external": {
+    "js": true,
+    "css": true
+  },
+  "sources": {
+    "js": {
+      "status": "public-visitor-copy",
+      "sha256": "903ce56f0085c277d1495866bf145d10eeb5a15935c4f3f34789aa48d788e208"
+    },
+    "css": {
+      "status": "public-visitor-copy",
+      "sha256": "e83af5710930a8ee50474b1703af3e61036ade69afad14893100d6ae977c8d0a"
+    }
+  }
+}

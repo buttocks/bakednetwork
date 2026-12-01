@@ -1,0 +1,22 @@
+@keyframes platinumTealLoop {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 200% 0%;
+  }
+}
+
+.chat-msg-Gallios .username{
+  background: linear-gradient(
+    90deg,
+    #e5e4e2 0%,
+    #008080 50%,
+    #e5e4e2 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: platinumTealLoop 6s linear infinite;
+  display: inline-block;
+}

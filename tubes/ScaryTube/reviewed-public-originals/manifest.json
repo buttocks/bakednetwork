@@ -1,0 +1,30 @@
+{
+  "channel": "ScaryTube",
+  "directory": "tubes/ScaryTube",
+  "status": "originals-recovered",
+  "adminVerified": true,
+  "local": {
+    "js": {
+      "bytes": 6498,
+      "sha256": "55d259d206459e446d3de2cd1dece139a235fd4e7ddd8676a5d241af8165f0d1"
+    },
+    "css": {
+      "bytes": 6743,
+      "sha256": "a7c6d43ad18bc9c20d8f26372a3ffd724948fa36f8291cfe05d3ebb9ca138bc5"
+    }
+  },
+  "external": {
+    "js": true,
+    "css": true
+  },
+  "sources": {
+    "js": {
+      "status": "public-visitor-copy",
+      "sha256": "55d259d206459e446d3de2cd1dece139a235fd4e7ddd8676a5d241af8165f0d1"
+    },
+    "css": {
+      "status": "public-visitor-copy",
+      "sha256": "a7c6d43ad18bc9c20d8f26372a3ffd724948fa36f8291cfe05d3ebb9ca138bc5"
+    }
+  }
+}

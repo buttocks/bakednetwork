@@ -1,0 +1,29 @@
+{
+  "channel": "Gallios_Lair",
+  "directory": "tubes/Gallios_Lair",
+  "status": "originals-recovered",
+  "adminVerified": true,
+  "local": {
+    "js": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "css": {
+      "bytes": 428,
+      "sha256": "b95688be1d98b58ec4dd227b1a866b918686e38344fb61fe125335cb7e62848d"
+    }
+  },
+  "external": {
+    "js": false,
+    "css": true
+  },
+  "sources": {
+    "js": {
+      "status": "empty"
+    },
+    "css": {
+      "status": "public-visitor-copy",
+      "sha256": "b95688be1d98b58ec4dd227b1a866b918686e38344fb61fe125335cb7e62848d"
+    }
+  }
+}

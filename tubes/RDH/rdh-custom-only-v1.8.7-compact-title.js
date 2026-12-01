@@ -729,59 +729,75 @@ w.addEventListener("paste",e=>{
     }
     #queue .queue_entry .rdh-fixed-button:hover,
     #queue .queue_entry .rdh-fixed-button:focus-visible { color: white; background: #194653; border-color: #7df3ff; }
-    /* Compact title row: use original native action nodes, not duplicate buttons. */
-    #queue .queue_entry .rdh-compact-titleline {
-      display: flex !important; align-items: center !important; gap: 5px;
-      width: 100%; min-width: 0; margin: 0 !important; padding: 0 !important;
-      min-height: 22px;
+    /* Override the native multi-column grid only for compact rows. */
+    #queue li.queue_entry.rdh-compact-row {
+      display: grid !important; grid-template-columns: minmax(0, 1fr) !important;
+      grid-template-rows: auto auto !important; grid-auto-rows: auto !important;
+      grid-template-areas: none !important; align-items: center !important;
+      row-gap: 1px !important; column-gap: 0 !important;
+      min-height: 0 !important; height: auto !important;
     }
-    #queue .queue_entry .rdh-compact-titleline > .qe_title {
-      flex: 1 1 0 !important; min-width: 0; width: auto !important; max-width: none !important;
-      display: block !important; overflow: hidden; text-overflow: ellipsis;
+    #queue li.queue_entry.rdh-compact-row > * {
+      grid-column: 1 / -1 !important; grid-row: auto !important; grid-area: auto / 1 / auto / -1 !important;
+      min-width: 0 !important;
+    }
+    #queue li.queue_entry.rdh-compact-row > .rdh-compact-titleline {
+      display: flex !important; align-items: center !important; gap: 5px !important;
+      width: 100% !important; margin: 0 !important; padding: 0 !important;
+      height: auto !important; min-height: 23px !important;
+    }
+    #queue li.queue_entry.rdh-compact-row .rdh-compact-titleline > .qe_title {
+      flex: 1 1 0 !important; min-width: 0 !important; width: auto !important; max-width: none !important;
+      display: block !important; overflow: hidden !important; text-overflow: ellipsis !important;
       white-space: nowrap !important; float: none !important; margin: 0 !important;
     }
-    #queue .queue_entry .rdh-compact-titleline > .qe_time {
-      float: none !important; flex: 0 0 auto; margin: 0 0 0 auto !important;
-      white-space: nowrap;
+    #queue li.queue_entry.rdh-compact-row .rdh-compact-titleline > .qe_time {
+      float: none !important; flex: 0 0 auto !important; margin: 0 0 0 auto !important;
+      white-space: nowrap !important;
     }
-    #queue .queue_entry .rdh-compact-titleline > .rdh-compact-controls {
-      float: none !important; clear: none !important; width: auto !important;
-      min-width: 0; max-width: 62%; margin: 0 !important; padding: 0 !important;
-      flex: 0 1 auto !important; align-items: center; overflow-x: auto; scrollbar-width: thin;
-      white-space: nowrap;
+    #queue li.queue_entry.rdh-compact-row .rdh-compact-titleline > .rdh-compact-controls {
+      display: none !important; float: none !important; clear: none !important;
+      width: auto !important; min-width: 0 !important; max-width: 68% !important;
+      margin: 0 !important; padding: 0 !important; height: auto !important;
+      flex: 0 1 auto !important; align-items: center !important; flex-wrap: nowrap !important;
+      overflow-x: auto !important; overflow-y: hidden !important; scrollbar-width: thin;
+      white-space: nowrap !important;
     }
-    #queue .queue_entry:hover .rdh-compact-titleline > .rdh-compact-controls,
-    #queue .queue_entry:focus-within .rdh-compact-titleline > .rdh-compact-controls {
-      display: inline-flex !important; flex-wrap: nowrap !important;
+    #queue li.queue_entry.rdh-compact-row:hover .rdh-compact-titleline > .rdh-compact-controls,
+    #queue li.queue_entry.rdh-compact-row:focus-within .rdh-compact-titleline > .rdh-compact-controls {
+      display: inline-flex !important;
     }
-    #queue .queue_entry .rdh-compact-controls .btn,
-    #queue .queue_entry .rdh-compact-controls button,
-    #queue .queue_entry .rdh-compact-controls .qbtn-original {
+    #queue li.queue_entry.rdh-compact-row .rdh-compact-controls > .btn,
+    #queue li.queue_entry.rdh-compact-row .rdh-compact-controls > button,
+    #queue li.queue_entry.rdh-compact-row .rdh-compact-controls > a {
+      display: inline-flex !important; align-items: center !important; float: none !important;
       flex: 0 0 auto !important; min-width: 0 !important; width: auto !important;
-      white-space: nowrap !important; padding: 1px 5px !important; margin-top: 0 !important;
-      margin-bottom: 0 !important; line-height: 18px !important;
+      white-space: nowrap !important; padding: 1px 4px !important;
+      margin: 0 !important; line-height: 18px !important; height: 22px !important;
     }
-    #queue .queue_entry .rdh-compact-controls .qbtn-original { padding-inline: 4px !important; }
-    #queue .queue_entry.rdh-compact-row .rdh-fixed-details {
-      display: flex !important; flex-wrap: wrap !important; gap: 2px 8px !important;
-      min-height: 19px; padding-top: 0 !important; padding-bottom: 0 !important;
-      margin: 0 !important;
+    #queue li.queue_entry.rdh-compact-row .rdh-compact-controls .qbtn-original { padding-inline: 3px !important; }
+    #queue li.queue_entry.rdh-compact-row .native-queue-details,
+    #queue li.queue_entry.rdh-compact-row .rdh-fixed-details {
+      display: flex !important; flex-wrap: nowrap !important; align-items: center !important;
+      justify-content: flex-start !important; gap: 2px 8px !important;
+      min-height: 19px !important; padding: 0 !important; margin: 0 !important;
+      width: 100% !important; min-width: 0 !important;
     }
-    #queue .queue_entry.rdh-compact-row .rdh-fixed-meta {
+    #queue li.queue_entry.rdh-compact-row .rdh-fixed-meta {
       flex: 0 0 auto !important; flex-wrap: nowrap !important; gap: 3px !important;
     }
-    #queue .queue_entry.rdh-compact-row .rdh-fixed-actions { display: none !important; }
-    #queue .queue_entry.rdh-compact-row .native-queue-uploader {
+    #queue li.queue_entry.rdh-compact-row .rdh-fixed-actions { display: none !important; }
+    #queue li.queue_entry.rdh-compact-row .native-queue-uploader {
       flex: 0 0 auto !important; width: auto !important; max-width: 100% !important;
-      margin: 0 !important; white-space: nowrap;
+      margin: 0 !important; white-space: nowrap !important;
     }
-    #queue .queue_entry.rdh-compact-row .rdh-compact-empty { display: none !important; }
+    #queue li.queue_entry.rdh-compact-row > .qe_clear,
+    #queue li.queue_entry.rdh-compact-row .rdh-compact-empty { display: none !important; }
     @media (hover:none), (pointer:coarse) {
-      #queue .queue_entry .rdh-compact-titleline > .rdh-compact-controls {
-        display: inline-flex !important; max-width: 57%;
+      #queue li.queue_entry.rdh-compact-row .rdh-compact-titleline > .rdh-compact-controls {
+        display: inline-flex !important; max-width: 57% !important;
       }
-      #queue .queue_entry .rdh-compact-controls .btn,
-      #queue .queue_entry .rdh-compact-controls button { min-height: 32px; }
+      #queue li.queue_entry.rdh-compact-row .rdh-compact-controls > .btn { min-height: 32px !important; }
     }
     #queue .queue_entry .rdh-hidden-native-time { display: none !important; }
     @media (hover: none), (pointer: coarse) {
@@ -865,8 +881,8 @@ w.addEventListener("paste",e=>{
       original.setAttribute('title','Open original video');
       // Keep the actual icon and event handlers; replace only the label.
       for (const node of [...original.childNodes]) {
-        if (node.nodeType === 3 && /open\\s+original/i.test(node.textContent)) node.textContent = ' Original';
-        else if (node.nodeType === 1 && !node.matches('i,svg,.glyphicon,.fa,[class*="icon"]') && /^\\s*open\\s+original\\s*$/i.test(node.textContent)) node.textContent = 'Original';
+        if (node.nodeType === 3 && /open\s+original/i.test(node.textContent)) node.textContent = ' Original';
+        else if (node.nodeType === 1 && !node.matches('i,svg,.glyphicon,.fa,[class*="icon"]') && /^\s*open\s+original\s*$/i.test(node.textContent)) node.textContent = 'Original';
       }
     }
     const probe = original || row.querySelector('.qbtn-play,.qbtn-next,.qbtn-delete,.qbtn-tmp');

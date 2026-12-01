@@ -1,0 +1,28 @@
+name: Verify ScaryTube and WID family assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/wid-family-review.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BAKED_LIVE_PASSWORD: ${{ secrets.BAKED_LIVE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: node tubes/bridge/review-wid-family.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wid-family-review
+          path: wid-family-review/manifest.json
+          retention-days: 7

@@ -1,0 +1,31 @@
+name: RDH compact playlist browser test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/rdh-compact-title-test.yml', 'tubes/RDH/test-compact-title.mjs', 'tubes/RDH/rdh-custom-only-v1.8.7-compact-title.js']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      RDH_OWNER_PASSWORD: ${{ secrets.RDH_OWNER_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check tubes/RDH/rdh-custom-only-v1.8.7-compact-title.js
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: node tubes/RDH/test-compact-title.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rdh-compact-layout-check
+          path: rdh-compact-review/
+          if-no-files-found: ignore
+          retention-days: 7

@@ -1,0 +1,35 @@
+name: Verify live ScaryTube photographic skin
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tubes/ScaryTube/scarytube-live.css','.github/workflows/scary-photo-live.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      BAKED_LIVE_PASSWORD: ${{ secrets.BAKED_LIVE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Verify published CSS and photograph
+        run: |
+          for i in {1..40}; do
+            if curl -fsS --max-time 15 https://buttocks.github.io/bakednetwork/tubes/ScaryTube/scarytube-live.css -o /tmp/scary.css && cmp -s /tmp/scary.css tubes/ScaryTube/scarytube-live.css && curl -fsS --max-time 15 https://buttocks.github.io/bakednetwork/tubes/ScaryTube/assets/rydQVdwcgUQ.webp -o /tmp/scary.webp && cmp -s /tmp/scary.webp tubes/ScaryTube/assets/rydQVdwcgUQ.webp; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - run: node tubes/ScaryTube/verify-photo-live.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scary-photo-review
+          path: scary-photo-review
+          if-no-files-found: ignore
+          retention-days: 7

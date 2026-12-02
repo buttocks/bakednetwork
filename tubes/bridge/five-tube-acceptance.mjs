@@ -20,25 +20,35 @@ async function connect(p,slug){
   await p.waitForFunction(s=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()==='buttocks'&&window.CHANNEL?.name?.toLowerCase()===s.toLowerCase()&&typeof CHANNEL.js==='string'&&typeof CHANNEL.css==='string',slug,{timeout:30000});
   await requireRegisteredChannel(p);
   for(let n=0;n<30;n++){const allow=p.getByRole('button',{name:'Allow',exact:true}).first();if(await allow.isVisible().catch(()=>false))await allow.click({timeout:3000}).catch(()=>{});await p.waitForTimeout(500);if(n>=15&&await p.evaluate(()=>!!window.BakedEmbiggenLifecycleFix)&&!await allow.isVisible().catch(()=>false))break}
-  const s=await snapshot(p);assert.ok(auth(s,slug));return s;
- }catch(e){if(i===2||String(e.message).startsWith('Unregistered channel'))throw e;}
+  await p.waitForTimeout(5000);const s=await snapshot(p);assert.ok(auth(s,slug));return s;
+ }catch(e){if(i===2||String(e.message).startsWith('Unregistered channel'))throw e;await p.waitForTimeout(5000*(i+1));}
 }
 async function headers(p,cls){
  const checks=[];
  for(const width of [1440,900,390]){
   await p.setViewportSize({width,height:1000});
-  const menu=p.locator('#motd details.'+cls);
-  assert.equal(await menu.count(),1);
-  const summary=menu.locator(':scope > summary');
-  if(await menu.evaluate(e=>e.open))await summary.click();
-  await summary.scrollIntoViewIfNeeded();
-  const measure=()=>p.evaluate(()=>['#motdwrap','#videowrap','#chatwrap','#queue'].map(q=>{const r=document.querySelector(q)?.getBoundingClientRect();return r?[r.top+scrollY,r.height]:null}));
-  const a=await measure();await summary.click();await p.waitForTimeout(180);
-  const b=await measure(),panel=await menu.locator(':scope > ol').evaluate(e=>{const r=e.getBoundingClientRect();const x=Math.max(1,Math.min(innerWidth-1,r.left+8)),y=Math.max(1,Math.min(innerHeight-1,r.top+8));return {visible:r.width>0&&r.height>0,position:getComputedStyle(e).position,within:r.left>=-1&&r.right<=innerWidth+1,hit:e.contains(document.elementFromPoint(x,y))}});
-  await summary.click();
-  checks.push({width,pass:panel.visible&&panel.within&&panel.hit&&['absolute','fixed'].includes(panel.position)&&a.every((x,i)=>x&&b[i]&&x.every((v,j)=>Math.abs(v-b[i][j])<3))});
+  await p.waitForTimeout(1500);
+  const menu=p.locator('#motd details.'+cls),summary=menu.locator(':scope > summary');
+  if(await menu.count()!==1){checks.push({width,pass:false,reason:'menu count'});continue}
+  try{
+   if(await menu.evaluate(e=>e.open))await summary.click({timeout:5000});
+   await summary.scrollIntoViewIfNeeded();
+   await p.waitForTimeout(1000);
+   const measure=()=>p.evaluate(()=>['#motdwrap','#videowrap','#chatwrap','#queue'].map(q=>{const r=document.querySelector(q)?.getBoundingClientRect();return r?[r.top+scrollY,r.height]:null}));
+   const a=await measure();
+   await summary.click({timeout:5000});await p.waitForTimeout(1200);
+   const b=await measure(),panel=await menu.locator(':scope > ol').evaluate(e=>{const r=e.getBoundingClientRect();const x=Math.max(1,Math.min(innerWidth-1,r.left+8)),y=Math.max(1,Math.min(innerHeight-1,r.top+8));return {visible:r.width>0&&r.height>0,position:getComputedStyle(e).position,within:r.left>=-1&&r.right<=innerWidth+1,hit:e.contains(document.elementFromPoint(x,y)),rect:{left:r.left,right:r.right,top:r.top,height:r.height}}});
+   const stable=a.every((x,i)=>x&&b[i]&&x.every((v,j)=>Math.abs(v-b[i][j])<3));
+   await summary.click({timeout:5000});
+   checks.push({width,pass:panel.visible&&panel.within&&panel.hit&&['absolute','fixed'].includes(panel.position)&&stable,panel,stable});
+  }catch{
+   const hit=await summary.evaluate(e=>{const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,t=document.elementFromPoint(x,y);return {visible:r.width>0&&r.height>0,open:e.parentElement.open,hit:t===e||e.contains(t),blockingTag:t?.tagName||null,blockingId:t?.id||null}}).catch(()=>null);
+   checks.push({width,pass:false,reason:'summary click or panel verification failed',hit});
+   // Reset only the local DOM to allow the next preview, never count this as a pass.
+   await menu.evaluate(e=>{e.open=false}).catch(()=>{});
+  }
  }
- await p.setViewportSize({width:1440,height:1000});return checks;
+ await p.setViewportSize({width:1440,height:1000});await p.waitForTimeout(1500);return checks;
 }
 async function emotes(p){
  const b=p.locator('#leftcontrols #ugh'),m=p.locator('#emotelist');
@@ -58,10 +68,10 @@ async function get(p,url,expected){
  const r=await p.request.get(url,{timeout:20000,maxRedirects:0});try{assert.ok(r.ok());assert.equal(hash(await r.text()),hash(expected))}finally{await r.dispose()}
 }
 async function save(p,slug,from,value){
- assert.ok(auth(from,slug)&&same(await snapshot(p),from));await requireRegisteredChannel(p);
+ await p.waitForTimeout(5000);assert.ok(auth(from,slug)&&same(await snapshot(p),from));await requireRegisteredChannel(p);
  await p.evaluate(({slug,from,value})=>{const c=CHANNEL,u=CLIENT,o=c.opts||{};if(!socket.connected||!u.logged_in||u.rank<3||u.name?.toLowerCase()!=='buttocks'||c.name?.toLowerCase()!==slug.toLowerCase()||c.css!==from.css||c.js!==from.js||c.motd!==from.motd||(o.externalcss||'')!==from.externalcss||(o.externaljs||'')!==from.externaljs)throw Error('Concurrent change');socket.emit('setOptions',{externalcss:value})},{slug,from,value});
  await p.waitForFunction(v=>CHANNEL.opts?.externalcss===v,value,{timeout:20000});
- const after=await connect(p,slug);assert.ok(same(after,{...from,externalcss:value}));return after;
+ await p.waitForTimeout(10000);const after=await connect(p,slug);assert.ok(same(after,{...from,externalcss:value}));return after;
 }
 let halt=false;
 try{
@@ -88,7 +98,7 @@ try{
     if(preview.every(x=>x.pass)){
      assert.ok(same(await connect(p,slug),before));attempted=true;await save(p,slug,before,target);
      geometry=await headers(p,cls);assert.ok(geometry.every(x=>x.pass),'Live header regression');await emotes(p);row.checks.header=geometry;row.headerRepair='verified';
-    }else row.headerRepair='preview-blocked';
+    }else {row.headerRepair='preview-blocked';row.preview=preview;}
    }
    const controls=await inspectNativeControls(p);row.checks.controls=controls;
    assert.ok(controls.nativeAudio===1&&controls.nativeControls>=5&&controls.embiggen===1&&controls.macros===1&&controls.legacyAudio<=baseline.legacyAudio,'Control regression');
@@ -104,6 +114,7 @@ try{
   }finally{await ctx.close()}
   results.push(row);console.log('FIVE_TUBE_RESULT '+JSON.stringify(row));
   await fs.writeFile('five-tube-report.json',JSON.stringify(results,null,2));
+  await new Promise(resolve=>setTimeout(resolve,5000));
  }
 }finally{await browser.close()}
 console.log('FIVE_TUBE_SUMMARY '+JSON.stringify({requested:5,reported:results.length,results}));

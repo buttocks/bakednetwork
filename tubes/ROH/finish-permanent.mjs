@@ -41,9 +41,9 @@ async function connect(){
    const ready=await p.evaluate(()=>!!window.EMOTELIST&&!!document.querySelector('#leftcontrols #ugh')&&typeof window.CHANNEL?.js==='string'&&typeof window.CHANNEL?.css==='string'&&(!window.CHANNEL?.opts?.externaljs||!!window.BakedEmbiggenLifecycleFix));
    if(n>=15&&ready&&!await a.isVisible().catch(()=>false))break;
   }
-  await p.locator('#leftcontrols #ugh').waitFor({state:'visible',timeout:10000});await p.waitForTimeout(1500);
+  await p.locator('#leftcontrols #ugh').waitFor({state:'visible',timeout:10000});await p.waitForTimeout(5000);
   const s=await snapshot();assert.ok(auth(s)&&fields.every(k=>typeof s[k]==='string'));return s;
- }catch(e){if(i===3||String(e.message).startsWith('Unregistered channel'))throw e;await p.waitForTimeout(i*1500)}
+ }catch(e){if(i===3||String(e.message).startsWith('Unregistered channel'))throw e;await p.waitForTimeout(i*5000)}
 }
 const diagnostic=()=>p.evaluate(()=>{
  const b=document.getElementById('ugh'),m=document.getElementById('emotelist'),l=window.EMOTELIST;
@@ -76,13 +76,14 @@ async function cycles(phase){
 }
 async function headers(){
  for(const width of [1440,900,390]){
-  await p.setViewportSize({width,height:1000});
+  await p.setViewportSize({width,height:1000});await p.waitForTimeout(1500);
   const d=p.locator('#motd details.roh-rules');assert.equal(await d.count(),1);
   const measure=()=>p.evaluate(()=>['#motdwrap','#videowrap','#chatwrap','#queue'].map(s=>{const b=document.querySelector(s)?.getBoundingClientRect();return b?[b.top,b.height]:null}));
   if(await d.evaluate(e=>e.open))await d.locator('summary').click();
-  await p.waitForTimeout(200);const a=await measure();await d.locator('summary').click();await p.waitForTimeout(200);
+  await p.waitForTimeout(1200);const a=await measure();await d.locator('summary').click();await p.waitForTimeout(1200);
   const b=await measure(),panel=await d.locator('.roh-rules-content').evaluate(e=>{const r=e.getBoundingClientRect();return {position:getComputedStyle(e).position,w:r.width,h:r.height,left:r.left,right:r.right}});
-  assert.ok(panel.position==='absolute'&&panel.w>0&&panel.h>0&&panel.left>=-1&&panel.right<=width+1);
+  console.log('ROH_HEADER_GEOMETRY '+JSON.stringify({width,panel,stable:a.every((x,i)=>x&&b[i]&&x.every((v,j)=>Math.abs(v-b[i][j])<=2))}));
+  assert.ok(panel.position==='absolute'&&panel.w>0&&panel.h>0&&panel.left>=-1&&panel.right<=width+1,'Floating header geometry');
   assert.ok(a.every((x,i)=>x&&b[i]&&x.every((v,j)=>Math.abs(v-b[i][j])<=2)));
   await d.locator('summary').click();
  }
@@ -90,6 +91,7 @@ async function headers(){
 }
 const assetFields=['externaljs','externalcss','js','css'];
 async function save(from,field,value){
+ await p.waitForTimeout(5000);
  assert.ok(auth(from)&&same(await snapshot(),from),'Concurrent change before save');
  await requireRegisteredChannel(p);
  await p.evaluate(({from,field,value})=>{
@@ -100,6 +102,7 @@ async function save(from,field,value){
   else socket.emit('setOptions',{[field]:value});
  },{from,field,value});
  await p.waitForFunction(({field,value})=>(field.startsWith('external')?(window.CHANNEL?.opts?.[field]||''):window.CHANNEL?.[field])===value,{field,value},{timeout:20000});
+ await p.waitForTimeout(10000);
  const actual=await connect(),expected={...from,[field]:value};
  if(!same(actual,expected)){console.log('ROH_PERSISTENCE_DIFF '+JSON.stringify({field,...diff(actual,expected),observed:describe(actual)}));throw Error('Persistence mismatch '+field)}
  console.log('ROH_ASSET_WRITE '+field+' verified');return actual;
@@ -114,7 +117,7 @@ async function published(){
 }
 async function runtime(phase,baseline){
  await p.waitForFunction(()=>window.BakedEmbiggenLifecycleFix?.version==='1.0.3'&&!!window[CHANNEL.name]?.branding,null,{timeout:20000});
- await cycles(phase);await headers();
+ await cycles(phase);await p.waitForTimeout(1500);await headers();
  const controls=await inspectNativeControls(p);
  assert.ok(!controls.legacyLoader&&controls.nativeAudio===1&&controls.nativeControls>=5&&controls.embiggen===1&&controls.macros===1,'Native controls regression');
  assert.ok(controls.legacyAudio<=baseline.legacyAudio,'Legacy audio regression');
@@ -139,6 +142,7 @@ try{
  const baseline=await inspectNativeControls(p);
  assert.ok(baseline.nativeAudio===1&&baseline.nativeControls>=5,'Baseline native controls unavailable');
  if(assetFields.every(k=>before[k]===target[k])){
+  phase='acceptance';console.log('ROH_RECONCILED_STATE '+JSON.stringify(describe(before)));
   const live=await runtime('existing',baseline);
   console.log('ROH_PERMANENT_RESULT '+JSON.stringify({status:'already-externalized',localJsBytes:0,localCssBytes:0,...live,fullTubeAcceptance:false,giphy:'pending approved configuration'}));
  }else{

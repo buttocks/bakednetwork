@@ -1,0 +1,76 @@
+name: Publish seasonal schedules (authorized)
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: 'Publish reviewed JSON or disable all effects'
+        type: choice
+        options: [disable-all, publish]
+        default: disable-all
+        required: true
+      config_json:
+        description: 'Paste exported configuration JSON (publish only)'
+        type: string
+        required: false
+      confirm:
+        description: 'Type PUBLISH or DISABLE to confirm the selected operation'
+        type: string
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: seasonal-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'buttocks/bakednetwork'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPERATION: ${{ inputs.operation }}
+      CONFIRM: ${{ inputs.confirm }}
+      CONFIG_JSON: ${{ inputs.config_json }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate explicit authorization and reviewed configuration
+        run: |
+          set -euo pipefail
+          path=tubes/shared/seasonal/published-config.json
+          gh api "repos/$GITHUB_REPOSITORY/contents/$path?ref=main" > /tmp/current.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const prior=JSON.parse(fs.readFileSync('/tmp/current.json','utf8'));
+          let next;
+          if(process.env.OPERATION==='disable-all'){
+            assert.equal(process.env.CONFIRM,'DISABLE','Confirmation required');
+            next=JSON.parse(Buffer.from(prior.content,'base64').toString('utf8'));next.enabled=false;
+          }else{
+            assert.equal(process.env.OPERATION,'publish');assert.equal(process.env.CONFIRM,'PUBLISH','Confirmation required');
+            next=JSON.parse(process.env.CONFIG_JSON);
+          }
+          fs.writeFileSync('/tmp/proposed.json',JSON.stringify(next));
+          NODE
+          node tubes/shared/seasonal/validate-config.mjs /tmp/proposed.json > /tmp/validated.json
+      - name: Publish validated configuration with optimistic concurrency guard
+        run: |
+          set -euo pipefail
+          path=tubes/shared/seasonal/published-config.json
+          node --input-type=module <<'NODE' > /tmp/update.json
+          import fs from 'node:fs';
+          const prior=JSON.parse(fs.readFileSync('/tmp/current.json','utf8'));
+          const content=fs.readFileSync('/tmp/validated.json');
+          console.log(JSON.stringify({message:'Seasonal configuration: '+process.env.OPERATION,branch:'main',sha:prior.sha,content:content.toString('base64')}));
+          NODE
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$path" --input /tmp/update.json --jq '.commit.sha'
+          gh api "repos/$GITHUB_REPOSITORY/contents/$path?ref=main" --jq '.content' | tr -d '\n' | base64 -d > /tmp/verified.json
+          cmp /tmp/validated.json /tmp/verified.json
+          echo 'SEASONAL_PUBLISH_VERIFIED'
+          echo 'Only installed seasonal runtimes consume this configuration. No channel editor settings changed.'

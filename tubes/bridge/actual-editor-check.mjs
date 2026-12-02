@@ -1,7 +1,8 @@
 import fs from 'node:fs/promises';
 import {chromium} from 'playwright';
 import {requireRegisteredChannel} from './registration-guard.mjs';
-const targets=['joshi','Noah','rizin','WCW','WWF-WWE'];
+const targets=['WCW','WWF-WWE','RetroWrestling','NJPW','boxing'];
+const reviewedCandidates={WCW:'tubes/WCW', 'WWF-WWE':'tubes/WWE-WWF'};
 const host='https://buttocks.github.io/bakednetwork/';
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const rows=[];
@@ -29,10 +30,11 @@ try{
    if(!await clickExact(m,'Admin Settings'))throw Error('Admin tab unavailable');
    await p.waitForTimeout(1500);
    row.external=await m.evaluate(e=>{
-    function read(label){const l=[...e.querySelectorAll('label')].find(x=>x.textContent.trim().toLowerCase()===label.toLowerCase());let input=l?.htmlFor?document.getElementById(l.htmlFor):null;if(!input)input=l?.parentElement?.querySelector('input');if(!input)input=l?.closest('.form-group')?.querySelector('input');if(!input)return {found:false};const v=input.value;let approvedPath=null;try{const u=new URL(v);if(u.origin==='https://buttocks.github.io'&&u.pathname.startsWith('/bakednetwork/')&&!u.search&&!u.hash)approvedPath=u.pathname.slice('/bakednetwork/'.length)}catch{}return {found:true,empty:v==='',approvedPath}}
+    function read(label){const l=[...e.querySelectorAll('label')].find(x=>x.textContent.trim().toLowerCase()===label.toLowerCase());let input=l?.htmlFor?document.getElementById(l.htmlFor):null;if(!input)input=l?.parentElement?.querySelector('input');if(!input)input=l?.closest('.form-group')?.querySelector('input');if(!input)return {found:false};const v=input.value;let approvedPath=null,reviewedRepoRef=null;try{const u=new URL(v);if(u.origin==='https://buttocks.github.io'&&u.pathname.startsWith('/bakednetwork/')&&!u.search&&!u.hash)approvedPath=u.pathname.slice('/bakednetwork/'.length);if(!u.search&&!u.hash&&!u.username&&!u.password&&u.protocol==='https:'&&u.hostname==='cdn.jsdelivr.net'&&/^\/gh\/buttocks\/bakednetwork@[a-f0-9]{40}\/tubes\/[A-Za-z0-9_./-]+\.(?:css|js)$/.test(u.pathname))reviewedRepoRef=u.pathname.slice('/gh/buttocks/bakednetwork@'.length)}catch{}return {found:true,empty:v==='',approvedPath,reviewedRepoRef}}
     return {css:read('External CSS'),js:read('External Javascript')};
    });
    row.editors={};
+   row.reviewedSourceMatches={};
    for(const [key,label] of [['js','JS editor'],['css','CSS editor']]){
     if(!await clickExact(m,'Edit'))throw Error('Edit dropdown unavailable');
     await p.waitForTimeout(500);
@@ -52,6 +54,16 @@ try{
      const boxes=[...e.querySelectorAll('textarea')].filter(x=>x.getClientRects().length);
      return {heading:!!heading,count:boxes.length,bytes:boxes.length===1?new TextEncoder().encode(boxes[0].value).length:null};
     },label);
+    if(reviewedCandidates[slug]&&row.editors[key].heading&&row.editors[key].count===1){
+     const path=reviewedCandidates[slug]+'/inline-rules.'+key;
+     const candidate=(await fs.readFile(path,'utf8')).replace(/\r\n/g,'\n').trim();
+     const match=await m.evaluate((e,candidate)=>{
+      const boxes=[...e.querySelectorAll('textarea')].filter(x=>x.getClientRects().length);
+      if(boxes.length!==1)return false;
+      return boxes[0].value.replace(/\r\n/g,'\n').trim()===candidate;
+     },candidate);
+     row.reviewedSourceMatches[key]={path,exactNormalizedMatch:match};
+    }
    }
    row.runtime=await p.evaluate(()=>({jsBytes:typeof CHANNEL.js==='string'?new TextEncoder().encode(CHANNEL.js).length:null,cssBytes:typeof CHANNEL.css==='string'?new TextEncoder().encode(CHANNEL.css).length:null}));
    row.status=['js','css'].every(k=>row.editors[k]?.heading&&row.editors[k].count===1&&row.editors[k].bytes===0)&&Object.values(row.external).every(x=>x.found&&x.approvedPath)?'ui-external-only-confirmed':'ui-mismatch-or-incomplete';

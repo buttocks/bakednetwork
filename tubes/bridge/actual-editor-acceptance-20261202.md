@@ -25,3 +25,15 @@ Next batch: RDH, ddt, DG, indies, joshi. Verify actual editor fields before deci
 | joshi | unknown | unknown | BLOCKED, visible settings trigger unavailable |
 
 Repository review: DDT, DragonGate, Indies and Joshi directories contain header fragments and deployment scripts, not reviewed complete matching CSS/JS asset pairs. Do not replace the full skins with header-only files. Full migration is blocked pending reviewed matching sources. Next five checks: joshi (retry visible settings trigger), Noah, rizin, WCW, WWF-WWE. WCW and WWF-WWE have existing skin assets to evaluate against the results. No live writes.
+
+## Batch 5 — run 46952416009
+
+| Channel | Visible CSS bytes | Visible JS bytes | Asset gate |
+|---|---:|---:|---|
+| joshi | unknown | unknown | BLOCKED, visible settings trigger unavailable |
+| Noah | unknown | unknown | BLOCKED, visible settings trigger unavailable |
+| rizin | 19934 | 6511 | FAIL, both external URLs empty |
+| WCW | 3576 | 1053 | FAIL, both external URLs noncanonical |
+| WWF-WWE | 4684 | 1505 | FAIL, both external URLs noncanonical |
+
+WCW and WWF-WWE have repository inline-rules helpers and skin files. Exact source match is not yet established. The next comparison checks only known repository inline-rules files against the visible owner editors and identifies commit-pinned public repository URLs. No source export. Next five: WCW and WWF-WWE source comparison, RetroWrestling, NJPW, boxing. No live writes.

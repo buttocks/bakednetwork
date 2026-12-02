@@ -43,7 +43,7 @@ For JavaScript, use WrestleTube as reference baseline **without overwriting** tu
 
 ## WrestleTube chat configuration synchronization
 
-Master: `/Wrestling`. Mirrors: `/wrestling2`, `/wrestling3`, `/Wrestling4`, `/wrestling5`. No other tube participates.
+Master: `/Wrestling`. Monthly mirrors: `/wrestling2`, `/wrestling3`, `/Wrestling4`, `/wrestling5`, `/WWF-WWE`, `/NWA-TNA`, `/RetroWrestling`, `/shoot`, `/indies`, `/roh`. No other tube participates.
 
 - Configuration: `../shared/wrestling-chat-sync.json`.
 - Read-only inventory: `chat-sync-inventory.mjs`.
@@ -52,7 +52,7 @@ Master: `/Wrestling`. Mirrors: `/wrestling2`, `/wrestling3`, `/Wrestling4`, `/wr
 - Preserve ordered filters and all macro definitions, including duplicate names.
 - Verify exact returned lists after import; attempt rollback only when the observed live state can safely be attributed to the import.
 - Do not change skins, playlists, or permissions.
-- Automatic writes are enabled for the four mirrors only. The scheduled workflow runs monthly on the first day at 09:13 UTC, subject to GitHub Actions scheduling delays. It skips exact matches and stops on the first failed destination. Set `automaticWrites` to `false` in the shared configuration to disable scheduled writes.
+- Automatic writes are enabled for these ten mirrors only. The scheduled workflow runs monthly on the first day at 09:13 UTC, subject to GitHub Actions scheduling delays. It skips exact matches and stops on the first failed destination. Set `automaticWrites` to `false` in the shared configuration to disable scheduled writes.
 
 ### Verified baseline — 2026-11-25
 
@@ -66,3 +66,7 @@ Master: `/Wrestling`. Mirrors: `/wrestling2`, `/wrestling3`, `/Wrestling4`, `/wr
 
 Each list contains one conflicting duplicate macro name. Inventory preserves those entries rather than choosing a winner. Native import controls were verified in [run 45700407481](https://github.com/buttocks/bakednetwork/actions/runs/45700407481). Wrestling 2 pilot passed in [run 45700731231](https://github.com/buttocks/bakednetwork/actions/runs/45700731231). All four mirrors were verified exact in [run 45701361511](https://github.com/buttocks/bakednetwork/actions/runs/45701361511), with 206 filters and 7973 macro definitions per channel. Monthly synchronization is configured; manual workflow dispatch remains available.
 
+
+### Expanded monthly scope — 2026-12-02
+
+Nine destinations were verified exact against 193 filters and 7969 macro definitions in [run 46935360416](https://github.com/buttocks/bakednetwork/actions/runs/46935360416). Wrestling5 was confirmed up to date by the owner after a connection timeout. The monthly job now includes all ten explicitly authorized destinations and retains the existing schedule and fail-closed behavior. Counts are read from the fresh master on every run; they are not fixed targets.

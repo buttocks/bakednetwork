@@ -5,18 +5,16 @@
     "wrestling2",
     "wrestling3",
     "Wrestling4",
-    "wrestling5"
-  ],
-  "mode": "exact-one-way",
-  "filterOrder": "preserve-master",
-  "macroConflict": "master-wins",
-  "automaticWrites": true,
-  "manualImportTargets": [
+    "wrestling5",
     "WWF-WWE",
     "NWA-TNA",
     "RetroWrestling",
     "shoot",
     "indies",
     "roh"
-  ]
+  ],
+  "mode": "exact-one-way",
+  "filterOrder": "preserve-master",
+  "macroConflict": "master-wins",
+  "automaticWrites": true
 }

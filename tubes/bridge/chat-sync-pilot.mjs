@@ -19,7 +19,7 @@ function validateSnapshot(s,channel){
  }
 }
 export async function pilotChatSync({page,request,initial}){
- const approved=request.action==='import_wrestletube_chat'?[...config.targets,...(config.manualImportTargets||[])]:['wrestling2','wrestling3','Wrestling4','wrestling5'].filter(c=>config.targets.includes(c));
+ const approved=request.action==='import_wrestletube_chat'?[...config.targets,...(config.manualImportTargets||[])]:['wrestling2','wrestling3','Wrestling4','wrestling5','WWF-WWE','NWA-TNA','RetroWrestling','shoot','indies','roh'].filter(c=>config.targets.includes(c));
  if(!approved.includes(request.channel)||config.master!=='Wrestling'||config.mode!=='exact-one-way')throw Error('Outside approved WrestleTube scope');
  const master=JSON.parse(await fs.readFile(root+'/'+config.master+'.json','utf8'));
  validateSnapshot(master,config.master);

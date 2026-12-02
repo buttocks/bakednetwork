@@ -33,7 +33,7 @@ jobs:
           node --input-type=module <<'JS'
           import fs from 'node:fs';
           const cfg=JSON.parse(fs.readFileSync('tubes/shared/wrestling-chat-sync.json','utf8'));
-          const allowed=['wrestling2','wrestling3','Wrestling4','wrestling5'];
+          const allowed=['wrestling2','wrestling3','Wrestling4','wrestling5','WWF-WWE','NWA-TNA','RetroWrestling','shoot','indies','roh'];
           if(cfg.schema!==1||cfg.master!=='Wrestling'||cfg.mode!=='exact-one-way'||JSON.stringify(cfg.targets)!==JSON.stringify(allowed))throw Error('Unapproved synchronization scope');
           const enabled=cfg.automaticWrites===true;
           fs.appendFileSync(process.env.GITHUB_OUTPUT,'enabled='+enabled+'\n');
@@ -55,7 +55,7 @@ jobs:
         run: |
           npm install --no-save --ignore-scripts playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Reconcile four mirrors against fresh master
+      - name: Reconcile ten wrestling tubes against fresh master
         if: steps.gate.outputs.enabled == 'true'
         run: node tubes/bridge/bridge.mjs
       - name: Attach synchronization report and backups

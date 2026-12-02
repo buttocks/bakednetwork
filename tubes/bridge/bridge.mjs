@@ -97,7 +97,7 @@ function validate(raw){
     return {schema:1,channel:raw.channel,action:raw.action,request_id:raw.request_id};
   }
   if(raw.action==='sync_wrestletube_chat'){
-    if(!['wrestling2','wrestling3','Wrestling4','wrestling5'].includes(raw.channel)||!REGISTRY.some(c=>c.slug===raw.channel&&c.adminVerified&&c.backupVerified)||typeof raw.request_id!=='string'||!/^[a-zA-Z0-9_-]{6,80}$/.test(raw.request_id)||Object.keys(raw).some(k=>!['schema','request_id','channel','action'].includes(k)))throw Error('Invalid WrestleTube sync request');
+    if(!MANUAL_CHAT_IMPORT_CHANNELS.has(raw.channel)||!REGISTRY.some(c=>c.slug===raw.channel&&c.adminVerified&&c.backupVerified)||typeof raw.request_id!=='string'||!/^[a-zA-Z0-9_-]{6,80}$/.test(raw.request_id)||Object.keys(raw).some(k=>!['schema','request_id','channel','action'].includes(k)))throw Error('Invalid WrestleTube sync request');
     return {schema:1,channel:raw.channel,action:raw.action,request_id:raw.request_id};
   }
   if(raw.action==='pilot_chat_sync'){
@@ -900,6 +900,10 @@ async function run(request,session=null){
 }
 function selfTest(){
   legacyNativeSelfTest();
+  const monthlyTargets=['wrestling2','wrestling3','Wrestling4','wrestling5','WWF-WWE','NWA-TNA','RetroWrestling','shoot','indies','roh'];
+  assert.equal(MANUAL_CHAT_IMPORT_CHANNELS.size,monthlyTargets.length);
+  for(const channel of monthlyTargets)assert.equal(validate({schema:1,request_id:'monthly_scope_test',channel,action:'sync_wrestletube_chat'}).channel,channel);
+  for(const channel of ['Wrestling','grindhouse','RDH','NJPW'])assert.throws(()=>validate({schema:1,request_id:'monthly_scope_test',channel,action:'sync_wrestletube_chat'}));
   assert.equal(validate({schema:1,request_id:'test_queue_attribution',channel:'MTV',action:'fix_queue_attribution'}).action,'fix_queue_attribution');
   const nativeInventory=validate({schema:1,request_id:'native_inventory_test',channel:'MTV',action:'inventory_legacy_native'});
   assert.equal(nativeInventory.action,'inventory_legacy_native');
@@ -954,7 +958,7 @@ else{
   try{
     const raw=JSON.parse(await fs.readFile(REQUEST_PATH,'utf8'));
     if(Array.isArray(raw)){
-      if(!raw.length||raw.length>(raw.every(r=>r?.action==='import_wrestletube_chat'||r?.action==='inventory_chat_sync')&&raw.some(r=>r?.action==='import_wrestletube_chat')?11:raw.every(r=>r?.action==='fix_queue_attribution'||r?.action==='inventory_chat_sync'||r?.action==='inventory_legacy_native'||r?.action==='retire_legacy_native'||r?.action==='add_iframe')?30:10))throw Error('Invalid audit batch size');
+      if(!raw.length||raw.length>(raw.every(r=>['import_wrestletube_chat','sync_wrestletube_chat','inventory_chat_sync'].includes(r?.action))&&raw.some(r=>['import_wrestletube_chat','sync_wrestletube_chat'].includes(r?.action))?11:raw.every(r=>r?.action==='fix_queue_attribution'||r?.action==='inventory_chat_sync'||r?.action==='inventory_legacy_native'||r?.action==='retire_legacy_native'||r?.action==='add_iframe')?30:10))throw Error('Invalid audit batch size');
       const requests=raw.map(validate);
       if(requests.some(r=>r.action==='import_wrestletube_chat')){
         const targets=requests.slice(1);
@@ -962,7 +966,7 @@ else{
       }
       if(requests.some(r=>r.action==='sync_wrestletube_chat')){
         const targets=requests.slice(1);
-        if(requests[0].action!=='inventory_chat_sync'||requests[0].channel!=='Wrestling'||targets.length<1||targets.length>4||targets.some(r=>r.action!=='sync_wrestletube_chat')||new Set(targets.map(r=>r.channel)).size!==targets.length)throw Error('Sync requires fresh master followed by unique approved mirrors');
+        if(requests[0].action!=='inventory_chat_sync'||requests[0].channel!=='Wrestling'||targets.length<1||targets.length>MANUAL_CHAT_IMPORT_CHANNELS.size||targets.some(r=>r.action!=='sync_wrestletube_chat')||new Set(targets.map(r=>r.channel)).size!==targets.length)throw Error('Sync requires fresh master followed by unique approved mirrors');
       }
       if(requests.some(r=>r.action==='pilot_chat_sync')&&!(requests.length===2&&requests[0].action==='inventory_chat_sync'&&requests[0].channel==='Wrestling'&&requests[1].action==='pilot_chat_sync'&&requests[1].channel==='wrestling2'))throw Error('Pilot requires fresh master inventory followed by Wrestling 2 only');
       if(requests.some(r=>!['audit_legacy_paths','backup_skin','audit_skin','audit_emotes','audit_playlist_media','clean_dead_playlist','plan_legacy_options','migrate_legacy_options','clean_dead_emotes','repair_dg_logo','fix_queue_attribution','inventory_chat_sync','inventory_legacy_native','retire_legacy_native','pilot_chat_sync','sync_wrestletube_chat','import_wrestletube_chat','add_iframe'].includes(r.action)))throw Error('Unsupported batch operation');
@@ -987,7 +991,7 @@ else{
       if(results.some(r=>r.status==='failed'))process.exitCode=1;
     }else{
       const request=validate(raw);
-      if(request.action==='import_wrestletube_chat')throw Error('Manual import requires a fresh master batch');
+      if(['import_wrestletube_chat','sync_wrestletube_chat'].includes(request.action))throw Error('Chat synchronization requires a fresh master batch');
       const result=await run(request);
       await writeResult(result);
     }

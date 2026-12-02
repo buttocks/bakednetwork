@@ -6,9 +6,14 @@ import {requireRegisteredChannel} from '../bridge/registration-guard.mjs';
 import {inspectNativeControls} from '../bridge/native-control-gate.mjs';
 const source=await fs.readFile('tubes/shared/modules/embiggen-lifecycle-fix.js','utf8');
 new Function(source);
-const moduleUrl='https://buttocks.github.io/bakednetwork/tubes/shared/modules/embiggen-lifecycle-fix.js';
+const bootstrap=await fs.readFile('tubes/ROH/embiggen-ready.js','utf8');
+assert.ok(bootstrap.includes(source));new Function(bootstrap);
+const moduleUrl='https://buttocks.github.io/bakednetwork/tubes/ROH/embiggen-ready.js';
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const ctx=await browser.newContext({viewport:{width:1440,height:1000}}),p=await ctx.newPage();
+let loads=[];
+p.on('response',r=>{if(r.url().split('?')[0]===moduleUrl)loads.push({status:r.status()})});
+p.on('requestfailed',r=>{if(r.url().split('?')[0]===moduleUrl)loads.push({failed:true})});
 const fields=['css','js','motd','externalcss','externaljs'];
 const same=(a,b)=>fields.every(k=>a[k]===b[k]);
 const hash=s=>createHash('sha256').update(s).digest('hex');
@@ -16,10 +21,11 @@ const snapshot=()=>p.evaluate(()=>{const c=window.CHANNEL||{},u=window.CLIENT||{
 const auth=s=>s.name?.toLowerCase()==='roh'&&s.user?.toLowerCase()==='buttocks'&&s.rank>=3&&s.logged&&s.connected;
 async function connect(){
  for(let i=1;i<=3;i++)try{
+  loads=[];
   await p.goto('https://baked.live/tv/roh',{waitUntil:'domcontentloaded',timeout:45000});
   await p.waitForFunction(()=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()==='buttocks'&&window.CHANNEL?.name?.toLowerCase()==='roh',null,{timeout:30000});
   await requireRegisteredChannel(p);
-  for(let n=0;n<20;n++){const a=p.getByRole('button',{name:'Allow',exact:true}).first();if(await a.isVisible().catch(()=>false))await a.click({timeout:3000}).catch(()=>{});if(await p.evaluate(()=>!!window.EMOTELIST&&!!document.querySelector('#leftcontrols #ugh')&&typeof window.CHANNEL?.js==='string'&&typeof window.CHANNEL?.css==='string'))break;await p.waitForTimeout(500)}
+  for(let n=0;n<20;n++){const a=p.getByRole('button',{name:'Allow',exact:true}).first();if(await a.isVisible().catch(()=>false))await a.click({timeout:3000}).catch(()=>{});if(await p.evaluate(()=>!!window.EMOTELIST&&!!document.querySelector('#leftcontrols #ugh')&&typeof window.CHANNEL?.js==='string'&&typeof window.CHANNEL?.css==='string'&&(!window.CHANNEL?.opts?.externaljs||!!window.BakedEmbiggenLifecycleFix)))break;await p.waitForTimeout(500)}
   await p.locator('#leftcontrols #ugh').waitFor({state:'visible',timeout:10000});await p.waitForTimeout(1500);
   const s=await snapshot();assert.ok(auth(s)&&fields.every(k=>typeof s[k]==='string'));return s;
  }catch(e){if(i===3||String(e.message).startsWith('Unregistered channel'))throw e;await p.waitForTimeout(i*1500)}
@@ -87,9 +93,9 @@ try{
   assert.ok(!initial.version&&initial.count===1&&initial.handlers.some(h=>h.removes&&h.emote),'Unrecognized Embiggen handler; no writes');
   assert.ok(!before.js.includes('BakedEmbiggenLifecycleFix'),'Existing fix requires review');
   assert.equal(before.externaljs,'','Existing external script requires separate review');
-  const response=await p.request.get(moduleUrl,{timeout:15000,maxRedirects:0});assert.ok(response.ok());assert.equal((await response.text()).trim(),source.trim());
+  const response=await p.request.get(moduleUrl,{timeout:15000,maxRedirects:0});assert.ok(response.ok());assert.equal((await response.text()).trim(),bootstrap.trim());
   next=moduleUrl;
-  await p.addScriptTag({url:moduleUrl});await cycles('external-preview');await headers();
+  await p.addScriptTag({url:moduleUrl});await p.waitForFunction(()=>window.BakedEmbiggenLifecycleFix?.version==='1.0.3',null,{timeout:5000});await cycles('external-preview');await headers();
   phase='persist';const current=await connect();assert.ok(same(current,before),'Settings changed');
   console.log('ROH_EMBIGGEN_DELTA '+JSON.stringify({beforeInlineHash:hash(before.js),operation:'set previously empty external JS URL',asset:moduleUrl}));
   attempted=true;await write(current,next);
@@ -101,7 +107,7 @@ try{
  assert.ok(controls.embiggen===1&&controls.macros===1&&controls.nativeAudio===1&&controls.nativeControls>=5);
  console.log('ROH_EMBIGGEN_RESULT '+JSON.stringify({status:'verified',writes:attempted?1:0,header:'pass',controls,playlistWrites:0,fullTubeAcceptance:false}));
 }catch(e){
- console.log('ROH_EMBIGGEN_BLOCKED '+JSON.stringify({phase,reason:String(e.message||e).slice(0,150)}));
+ console.log('ROH_EMBIGGEN_BLOCKED '+JSON.stringify({phase,reason:String(e.message||e).slice(0,150),moduleResponses:loads,bootstrap:await p.evaluate(()=>window.__rohEmbiggenBootstrap||null).catch(()=>null),allowVisible:await p.getByRole('button',{name:'Allow',exact:true}).first().isVisible().catch(()=>false)}));
  if(attempted){try{const current=await connect();if(same(current,{...before,externaljs:next}))await write(current,before.externaljs);else assert.ok(same(current,before));assert.ok(same(await connect(),before));console.log('ROH_EMBIGGEN_ROLLBACK verified');}catch{console.log('ROH_EMBIGGEN_ROLLBACK unconfirmed');}}
  process.exitCode=1;
 }finally{await browser.close()}

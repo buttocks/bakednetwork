@@ -3,7 +3,9 @@ import {chromium} from 'playwright';
 import {requireRegisteredChannel} from './registration-guard.mjs';
 import {inspectNativeControls} from './native-control-gate.mjs';
 const registry=JSON.parse(await fs.readFile('tubes/channels.json','utf8')).channels;
-const targets=registry.filter(c=>c.adminVerified&&c.slug.toLowerCase()!=='grindhouse');
+const preview=process.argv.includes('--preview-audio-retirement');
+const targets=registry.filter(c=>c.adminVerified&&c.slug.toLowerCase()!=='grindhouse'&&(!preview||['wrestling','mtv','wid2'].includes(c.slug.toLowerCase())));
+const patch=preview?await fs.readFile('tubes/shared/modules/legacy-audio-retirement.js','utf8'):null;
 const browser=await chromium.launch({channel:'chrome',headless:true});
 async function inspect(c){
  const ctx=await browser.newContext({viewport:{width:1440,height:1000}}),p=await ctx.newPage();
@@ -14,6 +16,19 @@ async function inspect(c){
   }catch(e){if(i===2||String(e.message).startsWith('Unregistered channel'))throw e;await p.waitForTimeout(2000)}
   for(let i=0;i<24;i++){const a=p.getByRole('button',{name:'Allow',exact:true}).first();if(await a.isVisible().catch(()=>false))await a.click({timeout:3000}).catch(()=>{});if(await p.evaluate(()=>!!document.querySelector('#emotelistbtn')&&!!document.querySelector('#leftcontrols #ugh')))break;await p.waitForTimeout(500)}
   await p.waitForTimeout(2500);
+  if(preview){
+   const before=await inspectNativeControls(p);
+   const shape=await p.evaluate(()=>{
+    const n=window[window.CHANNEL?.name]?.audioNotice,s=window.socket;
+    const events={Squee:'chatMsg',Poll:'newPoll',Priv:'pm',Video:'changeMedia',Marked:'setCurrent'};
+    return {object:!!n,initialized:!!n?.initialized,controlsMatch:n?.controls?.[0]===document.getElementById('AudioNoticeControls'),listenersAvailable:typeof s?.listeners==='function',matches:Object.entries(events).map(([k,event])=>({type:k,exact:typeof s?.listeners==='function'?s.listeners(event).filter(fn=>String(fn).replace(/\s+/g,'').replace(/'/g,'"')==='data=>{this.handler["'+k+'"](data)}').length:0}))};
+   });
+   await p.addScriptTag({content:patch});
+   const after=await inspectNativeControls(p);
+   const retirement=await p.evaluate(()=>({status:window.BakedLegacyAudioRetirement?.status,retired:window.BakedLegacyAudioRetirement?.retired,removed:window.BakedLegacyAudioRetirement?.removed}));
+   console.log('LEGACY_AUDIO_PREVIEW '+JSON.stringify({channel:c.slug,before,shape,after,retirement,pass:retirement.status==='retired'&&retirement.removed===5&&after.nativeAudio===1&&after.legacyAudio===0&&after.nativeControls===before.nativeControls&&after.embiggen===before.embiggen&&after.macros===before.macros}));
+   return;
+  }
   const s=await inspectNativeControls(p);
   const config=await p.evaluate(()=>({inlineJsBytes:typeof CHANNEL.js==='string'?CHANNEL.js.length:null,inlineCssBytes:typeof CHANNEL.css==='string'?CHANNEL.css.length:null,externalJs:!!CHANNEL.opts?.externaljs,externalCss:!!CHANNEL.opts?.externalcss}));
   console.log('NATIVE_CONTROL_AUDIT '+JSON.stringify({channel:c.slug,status:'checked',...s,...config,pass:s.nativeAudio===1&&s.legacyAudio===0&&s.nativeControls>=5&&s.embiggen===1&&s.macros===1&&!s.legacyLoader}));

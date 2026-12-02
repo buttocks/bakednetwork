@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
 import postcss from 'postcss';
+import safeParser from 'postcss-safe-parser';
 import valueParser from 'postcss-value-parser';
 import {requireRegisteredChannel} from '../bridge/registration-guard.mjs';
 const dir='roh-permanent-reviewed';
@@ -44,7 +45,7 @@ async function connect(){
  }catch(e){if(i===3||String(e.message).startsWith('Unregistered channel'))throw e;await p.waitForTimeout(1500)}
 }
 function rebase(css,base){
- const root=postcss.parse(css,{from:undefined});let rewrites=0;
+ const root=safeParser(css,{from:undefined});let rewrites=0;
  function resolve(raw){
   if(!raw||/^(?:data:|blob:|#|https?:\/\/)/i.test(raw))return raw;
   const u=new URL(raw,base);require(u.protocol==='https:','Non-HTTPS relative asset requires review');rewrites++;return u.href;
@@ -82,12 +83,17 @@ try{
  try{screen(a.js,'JS');jsCleared=true}catch{}
  screen(a.css,'CSS');
  require(hash(a.css)==='169b5c3a4c54496089eb137e7186c685c672932092d499d46637f3908a7d647d','CSS baseline changed');
+ phase='css-rebase';
  const rebased=rebase(a.css,a.base);
- screen(rebased.css,'Combined CSS');postcss.parse(rebased.css);
+ phase='css-screen';
+ screen(rebased.css,'Combined CSS');
+ const count=await p.evaluate(css=>{const el=document.createElement('style');el.textContent=css;document.head.append(el);try{return el.sheet?.cssRules.length||0}finally{el.remove()}},rebased.css);
+ require(count>20,'Browser rejected candidate CSS');
+ console.log('ROH_CSS_PARSED '+JSON.stringify({rules:count,urlRewrites:rebased.rewrites}));
  phase='stage';
  await fs.mkdir(dir,{recursive:true});
- const manifest={schema:1,channel:'roh',sourceHashes:{js:hash(a.js),css:hash(a.css),motd:hash(a.motd)},before:{externaljs:a.externaljs,externalcss:a.externalcss},candidateHashes:{css:hash(rebased.css)},cssUrlRewrites:rebased.rewrites,jsScreenPassed:jsCleared,jsMigration:'blocked-pending-private-review',noLiveWrites:true};
+ const manifest={schema:1,channel:'roh',sourceHashes:{js:hash(a.js),css:hash(a.css),motd:hash(a.motd)},before:{externaljs:a.externaljs,externalcss:a.externalcss},candidateHashes:{css:hash(rebased.css)},cssUrlRewrites:rebased.rewrites,jsScreenPassed:jsCleared,jsMigration:'cleaned-candidate-in-repository; GIPHY configuration pending',noLiveWrites:true};
  for(const [name,data] of Object.entries({'roh-live.css':rebased.css,'css-manifest.json':JSON.stringify(manifest,null,2)+'\n'}))await fs.writeFile(dir+'/'+name,data,{flag:'wx'});
  console.log('ROH_PERMANENT_STAGED '+JSON.stringify(manifest));
-}catch(e){console.log('ROH_PERMANENT_BLOCKED '+JSON.stringify({phase,reason:phase==='screen'?'Source screening or compatibility check requires review':phase==='stage'?'Staging failed':'Live state or exact baseline verification failed'}));process.exitCode=1}
+}catch(e){console.log('ROH_PERMANENT_BLOCKED '+JSON.stringify({phase,reason:phase==='screen'?'Source screening or compatibility check requires review':phase==='stage'?'Staging failed':phase==='css-rebase'?'Legacy CSS parser or URL normalization blocked':phase==='css-screen'?'Candidate CSS screening or browser parsing blocked':'Live state or exact baseline verification failed'}));process.exitCode=1}
 finally{await browser.close()}

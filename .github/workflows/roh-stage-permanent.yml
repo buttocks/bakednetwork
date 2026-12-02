@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --check tubes/ROH/stage-permanent.mjs
-      - run: npm install --no-save --ignore-scripts playwright@1.56.1 postcss@8.5.6 postcss-value-parser@4.2.0
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1 postcss@8.5.6 postcss-value-parser@4.2.0 postcss-safe-parser@7.0.1
       - run: node tubes/ROH/stage-permanent.mjs
       - name: Stage screened CSS only on review branch
         run: |

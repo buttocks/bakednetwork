@@ -6,6 +6,7 @@ import {requireRegisteredChannel} from '../bridge/registration-guard.mjs';
 import {inspectNativeControls} from '../bridge/native-control-gate.mjs';
 const source=await fs.readFile('tubes/shared/modules/embiggen-lifecycle-fix.js','utf8');
 new Function(source);
+const moduleUrl='https://buttocks.github.io/bakednetwork/tubes/shared/modules/embiggen-lifecycle-fix.js';
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const ctx=await browser.newContext({viewport:{width:1440,height:1000}}),p=await ctx.newPage();
 const fields=['css','js','motd','externalcss','externaljs'];
@@ -66,14 +67,14 @@ async function headers(){
  }
  await p.setViewportSize({width:1440,height:1000});console.log('ROH_HEADER_REGRESSION_PASS');
 }
-async function write(expected,js){
+async function write(expected,externaljs){
  await requireRegisteredChannel(p);
- await p.evaluate(({expected,js})=>{
+ await p.evaluate(({expected,externaljs})=>{
   const c=window.CHANNEL,u=window.CLIENT,o=c?.opts||{};
   if(!window.socket?.connected||!u?.logged_in||u.rank<3||u.name?.toLowerCase()!=='buttocks'||c?.name?.toLowerCase()!=='roh'||c.js!==expected.js||c.css!==expected.css||c.motd!==expected.motd||(o.externaljs||'')!==expected.externaljs||(o.externalcss||'')!==expected.externalcss)throw Error('Concurrent change or unauthorized');
-  window.socket.emit('setChannelJS',{js});
- },{expected,js});
- await p.waitForFunction(v=>window.CHANNEL?.js===v,js,{timeout:20000});
+  window.socket.emit('setOptions',{externaljs});
+ },{expected,externaljs});
+ await p.waitForFunction(v=>(window.CHANNEL?.opts?.externaljs||'')===v,externaljs,{timeout:20000});
 }
 let before,next,attempted=false,phase='connect';
 try{
@@ -85,19 +86,22 @@ try{
  else{
   assert.ok(!initial.version&&initial.count===1&&initial.handlers.some(h=>h.removes&&h.emote),'Unrecognized Embiggen handler; no writes');
   assert.ok(!before.js.includes('BakedEmbiggenLifecycleFix'),'Existing fix requires review');
-  next=before.js+'\n;\n/* BEGIN SHARED EMBIGGEN FIX */\n'+source+'\n/* END SHARED EMBIGGEN FIX */\n';
-  assert.ok(Buffer.byteLength(next)<19980,'Inline size limit');new Function(next);
-  await p.addScriptTag({content:source});await cycles('local-preview');await headers();
+  assert.equal(before.externaljs,'','Existing external script requires separate review');
+  const response=await p.request.get(moduleUrl,{timeout:15000,maxRedirects:0});assert.ok(response.ok());assert.equal((await response.text()).trim(),source.trim());
+  next=moduleUrl;
+  await p.addScriptTag({url:moduleUrl});await cycles('external-preview');await headers();
   phase='persist';const current=await connect();assert.ok(same(current,before),'Settings changed');
-  console.log('ROH_EMBIGGEN_DELTA '+JSON.stringify({beforeHash:hash(before.js),afterHash:hash(next),operation:'append reviewed module'}));
+  console.log('ROH_EMBIGGEN_DELTA '+JSON.stringify({beforeInlineHash:hash(before.js),operation:'set previously empty external JS URL',asset:moduleUrl}));
   attempted=true;await write(current,next);
-  phase='live';const final=await connect();assert.ok(same(final,{...before,js:next}));await cycles('live');await headers();
+  phase='live';const final=await connect();assert.ok(same(final,{...before,externaljs:next}));
+  await p.waitForFunction(()=>window.BakedEmbiggenLifecycleFix?.version==='1.0.3',null,{timeout:25000});
+  await cycles('live');await headers();
  }
  const controls=await inspectNativeControls(p);
  assert.ok(controls.embiggen===1&&controls.macros===1&&controls.nativeAudio===1&&controls.nativeControls>=5);
  console.log('ROH_EMBIGGEN_RESULT '+JSON.stringify({status:'verified',writes:attempted?1:0,header:'pass',controls,playlistWrites:0,fullTubeAcceptance:false}));
 }catch(e){
  console.log('ROH_EMBIGGEN_BLOCKED '+JSON.stringify({phase,reason:String(e.message||e).slice(0,150)}));
- if(attempted){try{const current=await connect();if(same(current,{...before,js:next}))await write(current,before.js);else assert.ok(same(current,before));assert.ok(same(await connect(),before));console.log('ROH_EMBIGGEN_ROLLBACK verified');}catch{console.log('ROH_EMBIGGEN_ROLLBACK unconfirmed');}}
+ if(attempted){try{const current=await connect();if(same(current,{...before,externaljs:next}))await write(current,before.externaljs);else assert.ok(same(current,before));assert.ok(same(await connect(),before));console.log('ROH_EMBIGGEN_ROLLBACK verified');}catch{console.log('ROH_EMBIGGEN_ROLLBACK unconfirmed');}}
  process.exitCode=1;
 }finally{await browser.close()}

@@ -1,0 +1,94 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {chromium} from 'playwright';
+import {requireRegisteredChannel} from '../../bridge/registration-guard.mjs';
+import {verifyWidRuntime} from '../../bridge/verify-wid-runtime.mjs';
+import {inspectNativeControls} from '../../bridge/native-control-gate.mjs';
+const specs=JSON.parse(await fs.readFile('tubes/WID/secondary/theme-rollout-plan.json','utf8'));
+assert.deepEqual(specs.map(x=>x.channel),['WID2','WID3']);
+const host='https://buttocks.github.io/bakednetwork/',hash=s=>createHash('sha256').update(String(s??'').replace(/\r\n/g,'\n').trim()).digest('hex');
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const fields=['externaljs','externalcss','motd','js','css'];
+let failures=0;
+try{
+ for(const spec of specs){
+  const slug=spec.channel,dir='tubes/WID/secondary/'+slug,n=slug.toLowerCase();
+  const old={externaljs:host+dir+'/'+n+'-live.js',externalcss:host+dir+'/'+n+'-live.css'};
+  const target={externaljs:host+dir+'/theme-v2/'+n+'-live.js',externalcss:host+dir+'/theme-v2/'+n+'-live.css',motd:(await fs.readFile(dir+'/compact-motd.html','utf8')).trim(),js:'',css:''};
+  const ctx=await browser.newContext({viewport:{width:1440,height:1000}}),p=await ctx.newPage();
+  const auth=s=>s.connected&&s.loggedIn&&s.user?.toLowerCase()==='buttocks'&&s.channel?.toLowerCase()===n&&s.rank>=3;
+  const snap=()=>p.evaluate(()=>({channel:CHANNEL.name,user:CLIENT.name,rank:CLIENT.rank,connected:!!socket.connected,loggedIn:!!CLIENT.logged_in,js:CHANNEL.js,css:CHANNEL.css,motd:CHANNEL.motd,externaljs:CHANNEL.opts?.externaljs||'',externalcss:CHANNEL.opts?.externalcss||''}));
+  const same=(a,b)=>fields.every(k=>a[k]===b[k]);
+  async function connect(){
+   for(let i=0;i<4;i++)try{
+    await p.goto('https://baked.live/tv/'+slug,{waitUntil:'domcontentloaded',timeout:45000});
+    await p.waitForFunction(c=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()==='buttocks'&&window.CHANNEL?.name?.toLowerCase()===c&&typeof CHANNEL.js==='string'&&typeof CHANNEL.css==='string'&&typeof CHANNEL.motd==='string'&&CHANNEL.motd.length>0,n,{timeout:35000});
+    await requireRegisteredChannel(p);
+    const a=p.getByRole('button',{name:'Allow',exact:true}).first();if(await a.isVisible().catch(()=>false))await a.click({timeout:5000});
+    await p.waitForTimeout(1800);const s=await snap();assert.ok(auth(s));return s;
+   }catch(e){if(i===3||String(e.message).startsWith('Unregistered channel'))throw e;await p.waitForTimeout(2000)}
+  }
+  async function save(from,field,value){
+   assert.ok(auth(from));await requireRegisteredChannel(p);assert.ok(same(await snap(),from),'Concurrent settings change');
+   const ack=await p.evaluate(({from,field,value,n})=>{
+    const c=window.CHANNEL,u=window.CLIENT,o=c.opts||{};
+    if(!socket.connected||!u.logged_in||u.name?.toLowerCase()!=='buttocks'||u.rank<3||c.name?.toLowerCase()!==n||c.js!==from.js||c.css!==from.css||c.motd!==from.motd||(o.externaljs||'')!==from.externaljs||(o.externalcss||'')!==from.externalcss)throw Error('Concurrent change or permission mismatch');
+    const event=field==='motd'?'setMotd':'channelOpts';
+    return new Promise(resolve=>{
+     const done=x=>{clearTimeout(timer);socket.off(event,onAck);socket.off('validationError',err);socket.off('errorMsg',err);resolve(x)};
+     const onAck=x=>{if(x===value||x?.[field]===value)done('acknowledged')};const err=()=>done('error');const timer=setTimeout(()=>done('timeout'),12000);
+     socket.on(event,onAck);socket.on('validationError',err);socket.on('errorMsg',err);
+     if(field==='motd')socket.emit('setMotd',{motd:value});else socket.emit('setOptions',{[field]:value});
+    });
+   },{from,field,value,n});
+   const actual=await connect();const expected={...from,[field]:value};const difference=fields.filter(k=>actual[k]!==expected[k]);
+   console.log('WID_THEME_WRITE '+JSON.stringify({channel:slug,field,ack,difference}));
+   assert.equal(difference.length,0,'Persisted mismatch '+field);return actual;
+  }
+  let before,started=false;
+  try{
+   assert.equal(hash(target.motd),spec.newMotdHash);
+   for(const k of ['js','css']){
+    const source=await fs.readFile(dir+'/theme-v2/'+n+'-live.'+k,'utf8');
+    assert.equal(hash(source),spec[k+'Hash']);if(k==='js')new Function(source);
+    let published=false;
+    for(let i=0;i<30;i++){try{const r=await p.request.get(target['external'+k],{timeout:15000});published=r.ok()&&hash(await r.text())===hash(source);await r.dispose()}catch{}if(published)break;await p.waitForTimeout(10000)}
+    assert.ok(published,'Asset not published');
+   }
+   await p.goto('https://baked.live/login',{waitUntil:'domcontentloaded',timeout:45000});
+   const f=p.locator('form[action="/login"]').last();await f.locator('input[name="name"]').fill('buttocks');await f.locator('input[name="password"]').fill(process.env.RDH_OWNER_PASSWORD);await f.locator('button[type="submit"]').click();
+   before=await connect();
+   assert.equal(before.js,'');assert.equal(before.css,'');
+   const baseline=await inspectNativeControls(p);
+   assert.ok(baseline.nativeAudio===1&&baseline.nativeControls>=5&&baseline.macros===1&&baseline.embiggen===1);
+   if(!same(before,target)){
+    for(const k of ['js','css']){
+     const field='external'+k;assert.ok(before[field]===old[field]||before[field]===target[field],'Unexpected asset URL');
+     const path=before[field]===old[field]?dir+'/'+n+'-live.'+k:dir+'/theme-v2/'+n+'-live.'+k;
+     const r=await p.request.get(before[field],{timeout:20000});assert.ok(r.ok());assert.equal(hash(await r.text()),hash(await fs.readFile(path,'utf8')));await r.dispose();
+    }
+    assert.ok(hash(before.motd)===spec.motdHash||hash(before.motd)===spec.newMotdHash,'MOTD changed since preview');
+    let current=await connect();assert.ok(same(current,before));
+    started=true;
+    for(const field of ['externalcss','externaljs','motd'])if(current[field]!==target[field])current=await save(current,field,target[field]);
+   }
+   const final=await connect();assert.ok(same(final,target),'Final persisted mismatch');
+   await p.locator('.wid-compact-logo').evaluate(e=>e.decode());
+   await verifyWidRuntime(p,spec,target);
+   const native=await inspectNativeControls(p);
+   assert.ok(native.nativeAudio===1&&native.nativeControls>=5&&native.legacyAudio<=baseline.legacyAudio&&native.macros===1&&native.embiggen===1&&!native.legacyLoader);
+   const scroll=await p.evaluate(()=>({native:document.querySelectorAll('#native-queue-current').length,old:document.querySelectorAll('#scroll-btn').length}));
+   assert.deepEqual(scroll,{native:1,old:0});
+   console.log('WID_THEME_RESULT '+JSON.stringify({channel:slug,status:'live-verified',previewRun:spec.preview,localJsBytes:final.js.length,localCssBytes:final.css.length,externaljs:final.externaljs,externalcss:final.externalcss,motdHash:hash(final.motd),native,scroll,fullyMigrated:native.legacyAudio===0}));
+  }catch(e){
+   failures++;console.error('WID_THEME_FAILURE '+slug+' '+String(e.message).slice(0,350));
+   if(started&&before)try{
+    let current=await connect();assert.ok(auth(current)&&fields.every(k=>current[k]===before[k]||current[k]===target[k]),'Unexpected concurrent settings change');
+    for(const field of ['motd','externaljs','externalcss'])if(current[field]!==before[field])current=await save(current,field,before[field]);
+    assert.ok(same(current,before));console.log('WID_THEME_ROLLBACK '+slug+' verified');
+   }catch(err){console.error('WID_THEME_ROLLBACK '+slug+' not confirmed');throw Error('Stop after unconfirmed rollback')}
+  }finally{await ctx.close()}
+ }
+}finally{await browser.close()}
+if(failures)process.exitCode=1;

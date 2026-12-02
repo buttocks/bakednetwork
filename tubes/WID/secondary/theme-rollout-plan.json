@@ -1,0 +1,18 @@
+[
+  {
+    "channel": "WID2",
+    "preview": 46796150619,
+    "motdHash": "2e365ba1cb5dd8f250732cd5b9b7decefa9308ba83644100a01ea2a0382683ac",
+    "newMotdHash": "18575e207041fddddc67bb8cb10cf9f97c391b737901052422fe3e6b13bce56b",
+    "jsHash": "ab59a38617a37f72366dcc62b84d49d1d88b63d4f9b86ef36f4a568f5ff0ae3f",
+    "cssHash": "b4c09591162564af8600d7ae6b5241deb2e188292a014306da67d9ec546c3f45"
+  },
+  {
+    "channel": "WID3",
+    "preview": 46796294185,
+    "motdHash": "5d934979d18ce28765b893ce7fc20a621f600841515d5fc755b314c66cb97390",
+    "newMotdHash": "353684f7bceb2246cba41d40bdeb6162c020dd4ca7e697179b96b97155d031d9",
+    "jsHash": "c7d389d3154eb615bfd3fc01c405c40797060afe231042fc85176343bb49377e",
+    "cssHash": "b4c09591162564af8600d7ae6b5241deb2e188292a014306da67d9ec546c3f45"
+  }
+]

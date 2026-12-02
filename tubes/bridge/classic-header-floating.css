@@ -1,0 +1,16 @@
+/* Scoped fallback for reviewed classic MOTD headers.
+   Only top-level native details with a single direct panel are eligible.
+   No markup, JS, player or chat changes. Installed only after per-channel preview. */
+#motdwrap#motdwrap:has(#motd details:not(details details)>summary),
+#motdwrap#motdwrap #motd:has(details:not(details details)>summary),
+#motdrow:has(#motd details:not(details details)>summary){
+ overflow:visible!important;position:relative!important;z-index:1020!important
+}
+#motdwrap#motdwrap #motd details:not(details details):has(>summary):has(>:not(summary)):not(:has(>:not(summary)~:not(summary))){
+ position:static!important;overflow:visible!important
+}
+#motdwrap#motdwrap #motd details:not(details details)[open]:has(>summary):has(>:not(summary)):not(:has(>:not(summary)~:not(summary)))>:not(summary){
+ position:absolute!important;top:calc(100% + 4px)!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+ z-index:1021!important;width:min(680px,100%,calc(100vw - 32px))!important;max-width:none!important;min-width:0!important;
+ max-height:min(58vh,540px)!important;margin:0!important;overflow:auto!important;overscroll-behavior:contain;box-sizing:border-box!important;pointer-events:auto!important;box-shadow:0 12px 32px #000b!important
+}

@@ -31,7 +31,11 @@ try{
    await p.evaluate(({from,field,value,n})=>{const c=CHANNEL,o=c.opts||{},u=CLIENT;if(!socket.connected||!u.logged_in||u.rank<3||u.name.toLowerCase()!=='buttocks'||c.name.toLowerCase()!==n||c.css!==from.css||c.js!==from.js||c.motd!==from.motd||(o.externalcss||'')!==from.externalcss||(o.externaljs||'')!==from.externaljs)throw Error('Concurrent settings change');if(field==='css')socket.emit('setChannelCSS',{css:value});else if(field==='motd')socket.emit('setMotd',{motd:value});else socket.emit('setOptions',{externalcss:value})},{from,field,value,n});
    await p.waitForTimeout(2000);const actual=await connect(),expected={...from,[field]:value};
    const diff=fields.filter(k=>actual[k]!==expected[k]);
-   if(field==='motd'&&diff.includes('motd')&&await canonical(actual.motd)===await canonical(value))diff.splice(diff.indexOf('motd'),1);
+   if(field==='motd'&&diff.includes('motd')){
+    const equivalent=await canonical(actual.motd)===await canonical(value);
+    if(equivalent)diff.splice(diff.indexOf('motd'),1);
+    else console.log('WT_NUMBERED_MOTD_DIAGNOSTIC '+JSON.stringify(await p.evaluate(({actual,expected})=>{const structure=html=>{const t=document.createElement('template');t.innerHTML=html;return [...t.content.querySelectorAll('*')].map(e=>[e.tagName,[...e.attributes].map(a=>a.name).sort()])};const a=structure(actual),b=structure(expected);return {actualCount:a.length,expectedCount:b.length,differences:a.flatMap((x,i)=>JSON.stringify(x)===JSON.stringify(b[i])?[]:[{i,actual:x,expected:b[i]}]).slice(0,12)}},{actual:actual.motd,expected:value})));
+   }
    console.log('WT_NUMBERED_WRITE '+JSON.stringify({slug,field,diff}));assert.equal(diff.length,0,'Persisted mismatch');return actual;
   }
   async function validate(baseline){
@@ -80,7 +84,7 @@ try{
     if(meaningful.length)throw Error('Additional header content requires review');
     const h=document.createElement('div');h.className='wt-broadcast-header';h.innerHTML='<div class="wt-identity"><div class="wt-kicker">THE BAKED NETWORK&#39;S</div><div class="wt-numbered-brand"><img class="wt-brand-logo" src="https://buttocks.github.io/bakednetwork/tubes/WrestleTube/assets/wordmark-web.png" alt="WrestleTube"><span class="wt-channel-number"></span></div><div class="wt-tagline">LIVE EVENTS · 24/7 WRESTLING · COMMUNITY PLAYLIST</div></div>';h.querySelector('.wt-channel-number').textContent=number;h.querySelector('img').alt='WrestleTube '+number;
     const nav=document.createElement('div');nav.className='wt-info-bar wt-sections-v5';
-    menus.forEach((m,i)=>{m.className=['wt-house-rules','wt-info-menu wt-playlist-menu','wt-info-menu wt-chat-menu'][i];m.removeAttribute('open');m.setAttribute('name','wt-numbered-menu');const body=[...m.children].find(e=>e.tagName!=='SUMMARY');if(!body||body.tagName!=='DIV')throw Error('Unrecognized menu body');body.className=i===0?'wt-rules-panel':i===2?'wt-info-panel wt-chat-guide':'wt-info-panel';nav.append(m)});
+    menus.forEach((m,i)=>{m.className=['wt-house-rules','wt-info-menu wt-playlist-menu','wt-info-menu wt-chat-menu'][i];m.removeAttribute('open');m.removeAttribute('name');const body=[...m.children].find(e=>e.tagName!=='SUMMARY');if(!body||body.tagName!=='DIV')throw Error('Unrecognized menu body');body.className=i===0?'wt-rules-panel':i===2?'wt-info-panel wt-chat-guide':'wt-info-panel';nav.append(m)});
     const result=document.createElement('div');result.append(h,nav);return result.innerHTML;
    },{html:before.motd,number});
    target={...before,externalcss:url,css:'',motd:next};
@@ -91,12 +95,13 @@ try{
    await p.addStyleTag({content:css});await validate(baseline);
    assert.ok(same(await snapshot(),before),'Settings changed during preview');console.log('WT_NUMBERED_PREVIEW '+slug+' verified');
    let current=await connect();assert.ok(same(current,before));started=true;
-   for(const field of ['externalcss','css','motd'])if(current[field]!==target[field]){current=await save(current,field,target[field]);if(field==='motd')target.motd=current.motd}
+   // Persist and verify the MOTD before changing CSS settings.
+   for(const field of ['motd','externalcss','css'])if(current[field]!==target[field]){current=await save(current,field,target[field]);if(field==='motd')target.motd=current.motd}
    const final=await connect();assert.ok(same(final,target));const native=await validate(baseline);
    console.log('WT_NUMBERED_RESULT '+JSON.stringify({slug,status:'live-verified',localCssBytes:final.css.length,localJsBytes:final.js.length,externalcss:final.externalcss,jsPreserved:final.js===before.js&&final.externaljs===before.externaljs,playlistWrites:0,native}));
   }catch(e){
    failures++;console.error('WT_NUMBERED_FAILURE '+slug+' '+String(e.message).slice(0,300));
-   if(started&&before)try{let cur=await connect();assert.ok(auth(cur)&&cur.js===before.js&&cur.externaljs===before.externaljs&&['externalcss','css'].every(k=>cur[k]===before[k]||cur[k]===target[k])&&(await canonical(cur.motd)===await canonical(before.motd)||await canonical(cur.motd)===await canonical(target.motd)));for(const k of ['motd','css','externalcss'])if(cur[k]!==before[k])cur=await save(cur,k,before[k]);assert.ok(cur.css===before.css&&cur.externalcss===before.externalcss&&await canonical(cur.motd)===await canonical(before.motd));console.log('WT_NUMBERED_ROLLBACK '+slug+' verified')}catch{throw Error('Rollback unconfirmed for '+slug)}
+   if(started&&before)try{let cur=await connect();assert.ok(auth(cur)&&cur.js===before.js&&cur.externaljs===before.externaljs&&['externalcss','css'].every(k=>cur[k]===before[k]||cur[k]===target[k])&&(await canonical(cur.motd)===await canonical(before.motd)||await canonical(cur.motd)===await canonical(target.motd)));for(const k of ['css','externalcss','motd'])if(cur[k]!==before[k])cur=await save(cur,k,before[k]);assert.ok(cur.css===before.css&&cur.externalcss===before.externalcss&&await canonical(cur.motd)===await canonical(before.motd));console.log('WT_NUMBERED_ROLLBACK '+slug+' verified')}catch(err){console.error('WT_NUMBERED_ROLLBACK_DETAIL '+slug+' '+String(err.message).slice(0,300));throw Error('Rollback unconfirmed for '+slug)}
   }finally{await ctx.close()}
  }
 }finally{await browser.close()}

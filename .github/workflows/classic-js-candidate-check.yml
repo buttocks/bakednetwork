@@ -1,0 +1,27 @@
+name: Validate staged classic JS candidates
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/classic-js-candidate-check.yml'
+      - 'tubes/bridge/classic-js-candidates.json'
+      - 'tubes/WCW/candidates/**'
+      - 'tubes/WWE-WWF/candidates/**'
+      - 'tubes/RetroWrestling/candidates/**'
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check tubes/WCW/candidates/wcw-external-only.js
+          node --check tubes/WWE-WWF/candidates/wwf-wwe-external-only.js
+          node --check tubes/RetroWrestling/candidates/retrowrestling-external-only.js

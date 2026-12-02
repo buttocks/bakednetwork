@@ -73,3 +73,9 @@ MTV, Shoot, NJPWALT, NWA-TNA: both visible editors zero bytes and canonical exte
 
 ## Batch 10 — run 46997818026
 ScaryTube, WID, WIDALT, WID2, WID3: both actual visible editor fields empty, canonical external CSS and JS URLs confirmed. 11 of 35 directly verified. No live writes. Next five: Wrestling main, beavisnbutthead, ajpw, joshi and Noah; use visible settings controls at additional viewport widths, no hidden control invocation or permission bypass. Joshi2 remains pending. Owner exclusions unchanged.
+
+## Batch 11 — run 46998574869
+Wrestling main: actual visible CSS and JS editors both zero bytes and canonical external URLs confirmed. Beavis & Butt-Head, AJPW, Joshi, NOAH: settings trigger unavailable at all tested widths. Total 12 of 35 directly verified. No further identical access retries. Gallios_Lair and Trek excluded.
+
+## Source candidate staging
+WCW, WWF-WWE and RetroWrestling: staged JS-only candidates from exact already-public pinned repository assets, previously matched normalized inline rules helpers and shared Embiggen 1.0.3. Candidate execution order and functionality require preview. CSS remains unmatched and no live deployment is authorized by this staging. No new private source copied. See candidate manifest.

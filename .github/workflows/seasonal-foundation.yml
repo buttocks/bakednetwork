@@ -10,6 +10,11 @@ on:
       - 'tubes/shared/seasonal/control-panel.*'
       - 'tubes/shared/seasonal/preview.html'
       - 'tubes/shared/seasonal/test-control-panel.mjs'
+      - 'tubes/shared/seasonal/runtime.js'
+      - 'tubes/shared/seasonal/validate-config.mjs'
+      - 'tubes/shared/seasonal/test-publishing.mjs'
+      - 'tubes/shared/seasonal/published-config.json'
+      - '.github/workflows/seasonal-publish.yml'
 permissions:
   contents: write
   actions: read
@@ -60,3 +65,5 @@ jobs:
         run: node tubes/shared/seasonal/test-seasonal.mjs
       - name: Validate staged control panel without accessing live channels
         run: node tubes/shared/seasonal/test-control-panel.mjs
+      - name: Validate publishing and runtime with isolated browser fixtures
+        run: node tubes/shared/seasonal/test-publishing.mjs

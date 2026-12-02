@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import {inventoryChatSync} from './chat-sync-inventory.mjs';
+import {requireRegisteredChannel} from './registration-guard.mjs';
 
 const root='tubes/bridge/backup/chat-sync';
 const config=JSON.parse(await fs.readFile('tubes/shared/wrestling-chat-sync.json','utf8'));
@@ -9,7 +10,7 @@ const macroView=x=>x.map(e=>({name:e.name,image:e.image,...(e.source===undefined
 const payload=(kind,x)=>kind==='macros'?x.map(e=>({name:e.name,image:e.image})):x;
 const events={macros:{send:'importEmotes',receive:'emoteList'},filters:{send:'importFilters',receive:'chatFilters'}};
 function validateSnapshot(s,channel){
- if(s.channel!==channel||!Array.isArray(s.filters)||!s.filters.length||!Array.isArray(s.macros)||!s.macros.length)throw Error('Incomplete snapshot: '+channel);
+ if(s.channel!==channel||!Array.isArray(s.filters)||!Array.isArray(s.macros)||(channel===config.master&&(!s.filters.length||!s.macros.length))||(!s.macros.length&&!s.emptyMacrosConfirmed))throw Error('Incomplete snapshot: '+channel);
  if(!s.macros.every(e=>typeof e.name==='string'&&e.name.length&&typeof e.image==='string'&&e.image.length))throw Error('Invalid macro export: '+channel);
  if(!s.filters.every(f=>typeof f.name==='string'&&typeof f.source==='string'&&typeof f.flags==='string'&&typeof f.replace==='string'&&typeof f.active==='boolean'&&typeof f.filterlinks==='boolean'))throw Error('Invalid filter export: '+channel);
  for(const [id,event] of [['cs-emotes-import','importEmotes'],['cs-chatfilters-import','importFilters']]){
@@ -65,6 +66,7 @@ export async function pilotChatSync({page,request,initial}){
    if(equal(current,desired)){report.steps.push({kind,status:'already-exact',count:desired.length});continue}
    const attempt={kind,original,desired,ack:false,observed:null};
    attempts.push(attempt);
+   await requireRegisteredChannel(page);
    const sent=await emit(kind,desired);
    attempt.ack=sent.ack;
    await page.waitForTimeout(300);
@@ -91,6 +93,7 @@ export async function pilotChatSync({page,request,initial}){
     if(!equal(now,a.desired)&&!(a.ack&&a.observed&&equal(now,a.observed))){
      report.rollback.push({kind:a.kind,status:'uncertain-live-state-manual-review'});continue;
     }
+    await requireRegisteredChannel(page);
     await emit(a.kind,a.original);
     await page.waitForTimeout(300);
     report.rollback.push({kind:a.kind,status:equal(await read(a.kind),a.original)?'restored':'restore-not-exact'});

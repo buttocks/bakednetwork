@@ -90,3 +90,7 @@ The verified classic workaround is maintained in `shared/modules/embiggen-lifecy
 ## Full migration completion gate
 
 A header-only import or external-JS-only repair is interim, not a completed migration. For every registered authorized channel, the target is **both permanent channel-specific GitHub Pages assets, empty local CSS and JS, no redundant legacy module loader, preserved channel-specific features, and successful live runtime verification**. Capture exact original inline and external sources before clearing either editor. Fold overlay rules and the temporary Embiggen repair into the permanent assets. Do not count a partial repair as migrated, or add new inline imports merely to bypass a migration blocker. Preserve existing unrelated settings. Inventory timeouts and unregistered channels are not completed migrations.
+
+### Native controls completion gate (all managed tubes)
+
+One native Audio notifications section in Channel Control; no legacy Audio Notifications Settings section or staged legacy AudioNoticeControls, and no duplicate notification handlers from legacy modules. Keep one native Embiggen and one Macros button. Do not hide duplicates with CSS or remove the native controls. Include already migrated channels in the read-only audit; a blocked or unverified channel is not a pass. Apply the shared native-control gate before accepting any permanent migration, and preserve channel-specific functions independently of the legacy loader.

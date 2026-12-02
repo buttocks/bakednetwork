@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
 import {requireRegisteredChannel} from './registration-guard.mjs';
 import {verifyWidRuntime} from './verify-wid-runtime.mjs';
+import {requireNativeControls} from './native-control-gate.mjs';
 
 const registry=JSON.parse(await fs.readFile('tubes/channels.json','utf8')).channels;
 const plan=JSON.parse(await fs.readFile(process.argv.includes('--wid-variants')?'tubes/bridge/wid-permanent-assets-plan.json':'tubes/bridge/permanent-assets-plan.json','utf8'));
@@ -128,6 +129,7 @@ async function run(entry){
  check(auth(before,slug),'Admin not verified');
  if(fields.every(k=>before[k]===target[k])){
   if(entry.runtime==='wid-variant')await verifyWidRuntime(page,entry,target);
+  await requireNativeControls(page,slug);
   return {channel:slug,status:'already-migrated',runtime:entry.runtime==='wid-variant'?'verified':'not-checked'};
  }
  check(hash(before.js)===entry.before.js&&hash(before.css)===entry.before.css&&before.externaljs===entry.before.externaljs&&before.externalcss===entry.before.externalcss,'Live configuration changed after review');
@@ -146,6 +148,7 @@ async function run(entry){
   const final=await reload(slug);
   check(same(final,{...before,...target}),'Final configuration mismatch');
   if(entry.runtime==='wid-variant')await verifyWidRuntime(page,entry,target);
+  await requireNativeControls(page,slug);
   return {channel:slug,status:'settings-verified',runtime:entry.runtime==='wid-variant'?'verified':'visual/feature checks still required'};
  }catch(error){
   console.error('MIGRATION_FAILURE '+slug+' '+error.message);

@@ -55,10 +55,16 @@ export async function verifyWidRuntime(p,entry,target){
    if(!(await summary.isVisible()))continue;
    if(await d.evaluate(e=>e.open))await summary.click();
    const measure=()=>p.evaluate(()=>Object.fromEntries(['#motdwrap','#header','#videowrap','#chatwrap','#queue'].map(s=>{const e=document.querySelector(s),r=e?.getBoundingClientRect();return [s,r?{top:r.top,height:r.height}:null]})));
-   const before=await measure();await summary.click();const after=await measure();
+   await summary.scrollIntoViewIfNeeded();
+   await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+   const before=await measure(),scrollBefore=await p.evaluate(()=>({x:scrollX,y:scrollY}));
+   await summary.click();
+   await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+   const after=await measure(),scrollAfter=await p.evaluate(()=>({x:scrollX,y:scrollY}));
    const panel=await d.evaluate(e=>{const child=[...e.children].find(c=>c.tagName!=='SUMMARY');const r=child?.getBoundingClientRect();return r?{position:getComputedStyle(child).position,left:r.left,right:r.right,visible:r.width>0&&r.height>0}:null});
    assert.ok(panel?.visible&&['absolute','fixed'].includes(panel.position)&&panel.left>=-1&&panel.right<=width+1,'Non-overlay header dropdown');
-   for(const k of Object.keys(before))if(before[k]&&after[k])assert.ok(Math.abs(before[k].top-after[k].top)<2&&Math.abs(before[k].height-after[k].height)<2,'Header dropdown changed '+k);
+   console.log('WID_HEADER_GEOMETRY '+JSON.stringify({channel,width,summary:await summary.innerText(),before,after,scrollBefore,scrollAfter,panel}));
+   for(const k of Object.keys(before))if(before[k]&&after[k])assert.ok(Math.abs(before[k].top+scrollBefore.y-after[k].top-scrollAfter.y)<2&&Math.abs(before[k].height-after[k].height)<2,'Header dropdown changed '+k);
    await summary.click();
   }
  }

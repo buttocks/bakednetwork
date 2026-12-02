@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/wid-main-preview.yml','tubes/WID/verify-main-permanent.mjs']
+    paths: ['.github/workflows/wid-main-preview.yml','tubes/WID/verify-main-permanent.mjs','tubes/bridge/verify-wid-runtime.mjs']
 permissions:
   contents: read
 jobs:

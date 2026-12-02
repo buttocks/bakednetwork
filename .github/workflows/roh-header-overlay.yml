@@ -1,0 +1,41 @@
+name: Repair ROH floating rules dropdown
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/roh-header-overlay.yml','tubes/ROH/header-overlay.css']
+permissions:
+  contents: read
+concurrency:
+  group: baked-skin-review
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BAKED_LIVE_PASSWORD: ${{ secrets.BAKED_LIVE_PASSWORD }}
+      RDH_OWNER_PASSWORD: ${{ secrets.RDH_OWNER_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check tubes/bridge/repair-header-overlays.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Scope existing guarded overlay repair to ROH only
+        run: |
+          cat > tubes/bridge/header-overlay-repair-plan.json <<'JSON'
+          [{"channel":"roh","selector":"#motd details.roh-rules","panel":".roh-rules-content","count":1,"path":"tubes/ROH/header-overlay.css"}]
+          JSON
+      - name: Verify published overlay matches reviewed source
+        run: |
+          for attempt in {1..40}; do
+            if curl -fsS --max-time 15 https://buttocks.github.io/bakednetwork/tubes/ROH/header-overlay.css -o /tmp/roh-overlay && cmp -s /tmp/roh-overlay tubes/ROH/header-overlay.css; then exit 0; fi
+            sleep 15
+          done
+          exit 1
+      - name: Preview, apply and verify floating rules without changing MOTD or JS
+        run: node tubes/bridge/repair-header-overlays.mjs

@@ -1,0 +1,139 @@
+name: Preserve and disable Wrestling4 seasonal effects
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/wrestling4-seasonal-recovery.yml']
+permissions:
+  contents: write
+concurrency:
+  group: baked-skin-review
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      RDH_OWNER_PASSWORD: ${{ secrets.RDH_OWNER_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Write guarded recovery script
+        run: |
+          cat > .wt4-recovery.mjs <<'NODE'
+          import fs from 'node:fs/promises';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import {chromium} from 'playwright';
+          import {inspectNativeControls} from './tubes/bridge/native-control-gate.mjs';
+          import {requireRegisteredChannel} from './tubes/bridge/registration-guard.mjs';
+          const mode=process.argv[2],dir='wt4-recovery';
+          const expected='abcf66c544f2b7efe968542016ec92e590f21eee57a0d4a4353619d14ae49dd3';
+          const hash=s=>createHash('sha256').update(s).digest('hex');
+          const keys=['js','css','motd','externaljs','externalcss'];
+          const equal=(a,b)=>keys.every(k=>a[k]===b[k]);
+          const browser=await chromium.launch({channel:'chrome',headless:true});
+          async function visit(slug){
+            const context=await browser.newContext({viewport:{width:1440,height:1000}}),p=await context.newPage();
+            try{
+              await p.goto('https://baked.live/login',{waitUntil:'domcontentloaded'});
+              const f=p.locator('form[action="/login"]').last();
+              await f.locator('input[name="name"]').fill('buttocks');
+              await f.locator('input[name="password"]').fill(process.env.RDH_OWNER_PASSWORD);
+              await f.locator('button[type="submit"]').click();
+              const snap=()=>p.evaluate(()=>({channel:CHANNEL.name,rank:CLIENT.rank,user:CLIENT.name,connected:!!socket.connected,loggedIn:!!CLIENT.logged_in,js:CHANNEL.js,css:CHANNEL.css,motd:CHANNEL.motd,externaljs:CHANNEL.opts?.externaljs||'',externalcss:CHANNEL.opts?.externalcss||''}));
+              const connect=async()=>{
+                await p.goto('https://baked.live/tv/'+slug,{waitUntil:'domcontentloaded',timeout:45000});
+                await p.waitForFunction(n=>window.socket?.connected&&window.CLIENT?.logged_in&&CLIENT.rank>=3&&CLIENT.name?.toLowerCase()==='buttocks'&&window.CHANNEL?.name?.toLowerCase()===n.toLowerCase()&&typeof CHANNEL.js==='string'&&typeof CHANNEL.css==='string'&&typeof CHANNEL.motd==='string',slug,{timeout:45000});
+                await requireRegisteredChannel(p);
+                const allow=p.getByRole('button',{name:'Allow',exact:true}).first();
+                if(await allow.isVisible().catch(()=>false))await allow.click();
+                await p.waitForTimeout(2500);
+                return snap();
+              };
+              const before=await connect();
+              return {p,context,snap,connect,before};
+            }catch(e){await context.close();throw e}
+          }
+          try{
+            if(mode==='capture'){
+              const siblings=[];
+              for(const slug of ['wrestling2','wrestling3','wrestling5']){
+                const v=await visit(slug);siblings.push(v.before);await v.context.close();
+              }
+              assert.ok(siblings.every(x=>x.js===siblings[0].js&&x.css===''&&x.externaljs===siblings[0].externaljs&&x.externalcss===siblings[0].externalcss),'Sibling baseline mismatch');
+              const v=await visit('Wrestling4');
+              const before=v.before,base=siblings[0].js;
+              assert.equal(hash(before.js),expected,'Wrestling4 script changed since audit');
+              assert.equal(before.css,'');assert.equal(before.externalcss,siblings[0].externalcss);assert.equal(before.externaljs,siblings[0].externaljs);
+              assert.equal(base.length,5982);assert.equal(before.js.length,7765);
+              let start=0;while(start<base.length&&base[start]===before.js[start])start++;
+              const end=start+before.js.length-base.length;
+              const added=before.js.slice(start,end);
+              assert.equal(before.js.slice(0,start)+before.js.slice(end),base,'Not a single exact insertion; no changes');
+              assert.ok(/spider/i.test(added),'Extra source not identified as spider effect');
+              assert.ok(!/password|api[_-]?key|access[_-]?token|authorization|document\.cookie|localStorage|sessionStorage|<\?php/i.test(added),'Archive requires manual privacy review');
+              new Function(base);new Function(before.js);
+              await fs.mkdir(dir,{recursive:true});
+              await fs.writeFile(dir+'/original.js',before.js);
+              await fs.writeFile(dir+'/clean.js',base);
+              await fs.writeFile(dir+'/seasonal-spider-original.txt',added);
+              await fs.writeFile(dir+'/manifest.json',JSON.stringify({source:'Wrestling4 internal JavaScript',originalHash:hash(before.js),cleanHash:hash(base),isolatedHash:hash(added),start,end,bytes:added.length,externaljs:before.externaljs,externalcss:before.externalcss,motdHash:hash(before.motd),backgroundReference:/background|\.css\(|\.css\s*=|url\(/i.test(added)},null,2));
+              console.log('WT4_CAPTURE '+JSON.stringify({bytes:added.length,hash:hash(added),backgroundReference:/background|\.css\(|url\(/i.test(added),singleExactInsertion:true,siblingMatch:true}));
+              await v.context.close();
+            }else if(mode==='clean'){
+              const original=await fs.readFile(dir+'/original.js','utf8'),base=await fs.readFile(dir+'/clean.js','utf8'),manifest=JSON.parse(await fs.readFile(dir+'/manifest.json','utf8'));
+              assert.equal(hash(original),expected);assert.equal(hash(base),manifest.cleanHash);
+              const v=await visit('Wrestling4');const {p,before,snap,connect}=v;
+              assert.equal(before.js,original);assert.equal(before.css,'');assert.equal(before.externaljs,manifest.externaljs);assert.equal(before.externalcss,manifest.externalcss);assert.equal(hash(before.motd),manifest.motdHash);
+              const native=await inspectNativeControls(p);
+              assert.ok(native.nativeAudio===1&&native.nativeControls>=5&&native.macros===1&&native.embiggen===1);
+              const save=async(from,js)=>{
+                assert.ok(equal(await snap(),from));await requireRegisteredChannel(p);
+                await p.evaluate(({from,js})=>{const c=CHANNEL,o=c.opts||{};if(!socket.connected||!CLIENT.logged_in||CLIENT.rank<3||CLIENT.name.toLowerCase()!=='buttocks'||c.name.toLowerCase()!=='wrestling4'||c.js!==from.js||c.css!==from.css||c.motd!==from.motd||(o.externaljs||'')!==from.externaljs||(o.externalcss||'')!==from.externalcss)throw Error('Concurrent change');socket.emit('setChannelJS',{js})},{from,js});
+                await p.waitForTimeout(2000);const actual=await connect();assert.ok(equal(actual,{...from,js}),'Persisted JS mismatch');return actual;
+              };
+              try{
+                const final=await save(before,base);
+                const controls=await inspectNativeControls(p);
+                assert.ok(controls.nativeAudio===native.nativeAudio&&controls.nativeControls>=native.nativeControls&&controls.macros===native.macros&&controls.embiggen===native.embiggen);
+                assert.equal(hash(final.js),manifest.cleanHash);assert.ok(!/spider/i.test(final.js));
+                const visual=await p.evaluate(()=>Object.fromEntries(['#chatwrap','#messagebuffer','#userlist'].map(s=>{const e=document.querySelector(s);return [s,e?getComputedStyle(e).backgroundImage:null]})));
+                console.log('WT4_CLEAN '+JSON.stringify({status:'live-verified',internalJsBytes:final.js.length,spiderCodeRemoved:true,chatBackgrounds:visual,controls,playlistWrites:0}));
+              }catch(e){
+                const current=await connect();
+                assert.ok(keys.filter(k=>k!=='js').every(k=>current[k]===before[k])&&(current.js===base||current.js===original),'Unrecognized state; no rollback write');
+                if(current.js===base)await save(current,original);
+                console.log('WT4_ROLLBACK verified');throw e;
+              }finally{await v.context.close()}
+            }else throw Error('Unknown mode');
+          }finally{await browser.close()}
+          NODE
+          node --check .wt4-recovery.mjs
+      - name: Capture exact source and compare sibling scripts
+        run: node .wt4-recovery.mjs capture
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wrestling4-seasonal-recovery
+          path: wt4-recovery/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Preserve inactive seasonal source in repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'NODE' > /tmp/wt4-archive.json
+          import fs from 'node:fs';
+          const src=fs.readFileSync('wt4-recovery/seasonal-spider-original.txt');
+          console.log(JSON.stringify({message:'Archive inactive Wrestling4 spider seasonal effect for future reuse',content:src.toString('base64'),branch:'main'}));
+          NODE
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/tubes/shared/seasonal/archive/wrestling4-spider-original.txt" --input /tmp/wt4-archive.json --jq '.commit.sha'
+          gh api "repos/${GITHUB_REPOSITORY}/contents/tubes/shared/seasonal/archive/wrestling4-spider-original.txt" --jq '.content' | tr -d '\n' | base64 -d > /tmp/wt4-archived.txt
+          cmp /tmp/wt4-archived.txt wt4-recovery/seasonal-spider-original.txt
+      - name: Disable only archived source and verify live
+        run: node .wt4-recovery.mjs clean

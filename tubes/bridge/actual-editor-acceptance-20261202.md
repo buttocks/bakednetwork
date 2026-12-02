@@ -70,3 +70,6 @@ Independently confirm visible editor fields on the five previously migrated firs
 
 ## Batch 9 — run 46960448841
 MTV, Shoot, NJPWALT, NWA-TNA: both visible editors zero bytes and canonical external CSS/JS URLs confirmed. Beavis & Butt-Head: visible settings trigger unavailable; prior runtime result remains provisional. Total directly verified: 6 of 35. Next five: ScaryTube, WID, WIDALT, WID2, WID3. No live writes; owner exclusions remain in force.
+
+## Batch 10 — run 46997818026
+ScaryTube, WID, WIDALT, WID2, WID3: both actual visible editor fields empty, canonical external CSS and JS URLs confirmed. 11 of 35 directly verified. No live writes. Next five: Wrestling main, beavisnbutthead, ajpw, joshi and Noah; use visible settings controls at additional viewport widths, no hidden control invocation or permission bypass. Joshi2 remains pending. Owner exclusions unchanged.

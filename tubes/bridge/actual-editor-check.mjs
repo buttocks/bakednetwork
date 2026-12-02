@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import {chromium} from 'playwright';
 import {requireRegisteredChannel} from './registration-guard.mjs';
 const excluded=new Set(['gallios_lair','trek']);
-const targets=['ScaryTube','WID','WIDALT','WID2','WID3'].filter(slug=>!excluded.has(slug.toLowerCase()));
+const targets=['Wrestling','beavisnbutthead','ajpw','joshi','Noah'].filter(slug=>!excluded.has(slug.toLowerCase()));
 const reviewedCandidates={};
 const host='https://buttocks.github.io/bakednetwork/';
 const browser=await chromium.launch({channel:'chrome',headless:true});
@@ -22,7 +22,20 @@ try{
    if(!await modal.count()){
     let opened=false;
     for(const name of ['Mod Menu','Channel Settings']){if(await clickExact(p,name)){opened=true;break}}
-    if(!opened){row.reason='Visible settings trigger unavailable';throw Error(row.reason)}
+    if(!opened){
+     for(const width of [1280,900,1600]){
+      await p.setViewportSize({width,height:1000});
+      await p.waitForTimeout(1000);
+      for(const name of ['Mod Menu','Channel Settings']){
+       if(await clickExact(p,name)){opened=true;break}
+       const control=p.getByRole('button',{name,exact:true});
+       for(const item of await control.all())if(await item.isVisible().catch(()=>false)){await item.click({timeout:5000});opened=true;break}
+       if(opened)break;
+      }
+      if(opened)break;
+     }
+    }
+    if(!opened){row.reason='Visible settings trigger unavailable at tested widths';throw Error(row.reason)}
     await p.waitForTimeout(1000);
     if(!await modal.count())await clickExact(p,'Channel Settings');
    }

@@ -61,3 +61,6 @@ WCW and WWF-WWE inline rules JS matches normalized repository source; pinned ext
 | puro | 12236 | 6579 | FAIL, external URLs empty |
 
 Next five: Gallios_Lair, grindhouse, joshi2, sumo, Trek. Grindhouse lacks verified backup and is read-only; no migration authorized without that gate. No live writes.
+
+## Batch 8 — run 46959311560
+Grindhouse: 16099 CSS / 955 JS bytes; backup unverified; read-only. Joshi2: visible settings trigger unavailable. Sumo: 14572 CSS / 6510 JS bytes, external URLs empty. Owner has removed Gallios_Lair and Trek from the modernization scope. Both were inspected in the previous read-only run before this instruction; zero writes. No future checks or changes on either.

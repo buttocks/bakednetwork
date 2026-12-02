@@ -19,3 +19,6 @@ Initial priority: ROH (reported Embiggen recurrence after verified header repair
 
 ## Owner-approved batch operation
 Process five tubes sequentially per batch as buttocks. Allow scripts to initialize, wait five seconds before settings commands, wait ten seconds after acknowledgment, reconnect and verify persistence before the next command. Retry connection failures with increasing delays; never blindly resend an unconfirmed mutation. Report once per batch. External blockers remain explicit and do not authorize destructive workarounds.
+
+## Owner exclusions (2026-12-02)
+Gallios_Lair and Trek are out of scope for this modernization project. Leave both alone: no audits, logins, previews, settings writes, asset changes, cleanup, or playlist changes. Exclude them from all future modernization batch target lists, including general network-wide operations. Active modernization scope: 35 of 37 registered tubes. Do not unregister them or alter unrelated services.

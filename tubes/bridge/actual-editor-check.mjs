@@ -1,7 +1,8 @@
 import fs from 'node:fs/promises';
 import {chromium} from 'playwright';
 import {requireRegisteredChannel} from './registration-guard.mjs';
-const targets=['Gallios_Lair','grindhouse','joshi2','sumo','Trek'];
+const excluded=new Set(['gallios_lair','trek']);
+const targets=['grindhouse','joshi2','sumo'].filter(slug=>!excluded.has(slug.toLowerCase()));
 const reviewedCandidates={};
 const host='https://buttocks.github.io/bakednetwork/';
 const browser=await chromium.launch({channel:'chrome',headless:true});

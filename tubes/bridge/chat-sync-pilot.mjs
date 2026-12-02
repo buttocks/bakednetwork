@@ -18,7 +18,8 @@ function validateSnapshot(s,channel){
  }
 }
 export async function pilotChatSync({page,request,initial}){
- if(!['wrestling2','wrestling3','Wrestling4','wrestling5'].includes(request.channel)||!config.targets.includes(request.channel)||config.master!=='Wrestling'||config.mode!=='exact-one-way')throw Error('Outside approved WrestleTube scope');
+ const approved=request.action==='import_wrestletube_chat'?[...config.targets,...(config.manualImportTargets||[])]:['wrestling2','wrestling3','Wrestling4','wrestling5'].filter(c=>config.targets.includes(c));
+ if(!approved.includes(request.channel)||config.master!=='Wrestling'||config.mode!=='exact-one-way')throw Error('Outside approved WrestleTube scope');
  const master=JSON.parse(await fs.readFile(root+'/'+config.master+'.json','utf8'));
  validateSnapshot(master,config.master);
  if(Date.now()-Date.parse(master.at)>10*60*1000)throw Error('Master snapshot expired');

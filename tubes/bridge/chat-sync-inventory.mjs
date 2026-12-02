@@ -26,7 +26,9 @@ function duplicateSummary(list){
  return {uniqueNames:groups.size,duplicateNames:duplicates.length,duplicateEntries:duplicates.reduce((n,[,v])=>n+v.length-1,0),conflictingNames:duplicates.filter(([,v])=>new Set(v.map(x=>sha(ordered(x)))).size>1).length};
 }
 export async function inventoryChatSync({page,request}){
- if(![config.master,...config.targets].includes(request.channel))throw Error('Outside wrestling sync scope');
+ if(![config.master,...config.targets,...(config.manualImportTargets||[])].includes(request.channel))throw Error('Outside wrestling sync scope');
+ const registration=await page.evaluate(()=>({unregistered:window.CHANNEL?.registered===false||/unregistered channel|this channel is not registered to a cytube account/i.test(document.body?.innerText||'')}));
+ if(registration.unregistered)throw Error('Unregistered channel; no import allowed');
  const state=await page.evaluate(()=>({channel:window.CHANNEL?.name,connected:!!window.socket?.connected,loggedIn:!!window.CLIENT?.logged_in,username:window.CLIENT?.name,rank:window.CLIENT?.rank,emotes:window.CHANNEL?.emotes}));
  if(!state.connected||!state.loggedIn||state.rank<3||String(state.username).toLowerCase()!=='buttman-gpt'||String(state.channel).toLowerCase()!==request.channel.toLowerCase())throw Error('Admin identity unverified');
  if(!Array.isArray(state.emotes))throw Error('Macro list unavailable');

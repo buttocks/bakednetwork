@@ -10,5 +10,13 @@
   "mode": "exact-one-way",
   "filterOrder": "preserve-master",
   "macroConflict": "master-wins",
-  "automaticWrites": true
+  "automaticWrites": true,
+  "manualImportTargets": [
+    "WWF-WWE",
+    "NWA-TNA",
+    "RetroWrestling",
+    "shoot",
+    "indies",
+    "roh"
+  ]
 }

@@ -1,44 +1,68 @@
 [
   {
     "schema": 1,
-    "request_id": "native_inventory_final_20261128_wrestling",
+    "request_id": "wrestling_import_20261202_master",
     "channel": "Wrestling",
-    "action": "inventory_legacy_native"
+    "action": "inventory_chat_sync"
   },
   {
     "schema": 1,
-    "request_id": "native_inventory_final_20261128_retro",
-    "channel": "RetroWrestling",
-    "action": "inventory_legacy_native"
-  },
-  {
-    "schema": 1,
-    "request_id": "native_inventory_final_20261128_wwfwwe",
+    "request_id": "wrestling_import_20261202_WWF-WWE",
     "channel": "WWF-WWE",
-    "action": "inventory_legacy_native"
+    "action": "import_wrestletube_chat"
   },
   {
     "schema": 1,
-    "request_id": "native_inventory_final_20261128_scary",
-    "channel": "ScaryTube",
-    "action": "inventory_legacy_native"
-  },
-  {
-    "schema": 1,
-    "request_id": "native_inventory_final_20261128_wid",
-    "channel": "WID",
-    "action": "inventory_legacy_native"
-  },
-  {
-    "schema": 1,
-    "request_id": "native_inventory_final_20261128_wcw",
-    "channel": "WCW",
-    "action": "inventory_legacy_native"
-  },
-  {
-    "schema": 1,
-    "request_id": "native_inventory_final_20261128_nwatna",
+    "request_id": "wrestling_import_20261202_NWA-TNA",
     "channel": "NWA-TNA",
-    "action": "inventory_legacy_native"
+    "action": "import_wrestletube_chat"
+  },
+  {
+    "schema": 1,
+    "request_id": "wrestling_import_20261202_RetroWrestling",
+    "channel": "RetroWrestling",
+    "action": "import_wrestletube_chat"
+  },
+  {
+    "schema": 1,
+    "request_id": "wrestling_import_20261202_shoot",
+    "channel": "shoot",
+    "action": "import_wrestletube_chat"
+  },
+  {
+    "schema": 1,
+    "request_id": "wrestling_import_20261202_indies",
+    "channel": "indies",
+    "action": "import_wrestletube_chat"
+  },
+  {
+    "schema": 1,
+    "request_id": "wrestling_import_20261202_roh",
+    "channel": "roh",
+    "action": "import_wrestletube_chat"
+  },
+  {
+    "schema": 1,
+    "request_id": "wrestling_import_20261202_wrestling2",
+    "channel": "wrestling2",
+    "action": "import_wrestletube_chat"
+  },
+  {
+    "schema": 1,
+    "request_id": "wrestling_import_20261202_wrestling3",
+    "channel": "wrestling3",
+    "action": "import_wrestletube_chat"
+  },
+  {
+    "schema": 1,
+    "request_id": "wrestling_import_20261202_Wrestling4",
+    "channel": "Wrestling4",
+    "action": "import_wrestletube_chat"
+  },
+  {
+    "schema": 1,
+    "request_id": "wrestling_import_20261202_wrestling5",
+    "channel": "wrestling5",
+    "action": "import_wrestletube_chat"
   }
 ]

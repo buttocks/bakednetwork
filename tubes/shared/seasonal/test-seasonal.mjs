@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+import {fileURLToPath} from 'node:url';
+const script=fileURLToPath(new URL('./seasonal-manager.js',import.meta.url));
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const p=await browser.newPage({viewport:{width:1024,height:768}});
+try{
+  await p.route('https://seasonal-test.invalid/**',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><html><head></head><body><button id="play">Play</button><div id="chat">Chat</div><div id="queue">Queue</div><script>window.clicks=0;document.querySelector("#play").onclick=()=>clicks++</script></body></html>'}));
+  await p.goto('https://seasonal-test.invalid/tv/wrestling4');
+  await p.addScriptTag({path:script});
+  const count=()=>p.locator('[data-baked-seasonal-layer]').count();
+  const before=await p.locator('#chat').boundingBox();
+  assert.equal(await count(),0);
+  assert.deepEqual(await p.evaluate(()=>BakedSeasonal.status()),{running:false,channel:'',active:null});
+  const config={enabled:true,channels:[{channel:'Wrestling4',enabled:true,preset:'halloween',start:'2026-01-01T00:00:00Z',end:'2099-01-01T00:00:00Z'}]};
+  const cases=await p.evaluate(c=>{
+    const t=Date.parse('2026-12-02T00:00:00Z');
+    return [BakedSeasonal.select(c,'wrestling4',t),BakedSeasonal.select(c,'wrestling3',t),BakedSeasonal.select({...c,enabled:false},'wrestling4',t),BakedSeasonal.select(c,'wrestling4',Date.parse(c.channels[0].end)),BakedSeasonal.select(c,'wrestling4',Date.parse(c.channels[0].start)-1),BakedSeasonal.select({...c,channels:[...c.channels,...c.channels]},'wrestling4',t),BakedSeasonal.select({...c,channels:[{...c.channels[0],start:'invalid'}]},'wrestling4',t),BakedSeasonal.select({...c,channels:[{...c.channels[0],preset:'unknown'}]},'wrestling4',t)];
+  },config);
+  assert.deepEqual(cases,['halloween',null,null,null,null,null,null,null]);
+  assert.equal(await p.evaluate(c=>BakedSeasonal.start(c,'wrestling3'),config),false);
+  assert.equal(await count(),0);
+  assert.equal(await p.evaluate(c=>BakedSeasonal.start(c),config),true);
+  assert.equal(await count(),1);
+  assert.equal(await p.locator('[data-baked-seasonal-layer] span').count(),12);
+  assert.equal(await p.locator('[data-baked-seasonal-layer]').evaluate(e=>getComputedStyle(e).pointerEvents),'none');
+  await p.locator('#play').click();assert.equal(await p.evaluate(()=>clicks),1);
+  assert.deepEqual(await p.locator('#chat').boundingBox(),before);
+  await p.emulateMedia({reducedMotion:'reduce'});
+  await p.waitForFunction(()=>!document.querySelector('[data-baked-seasonal-layer]'));
+  await p.emulateMedia({reducedMotion:'no-preference'});
+  await p.waitForFunction(()=>!!document.querySelector('[data-baked-seasonal-layer]'));
+  await p.evaluate(c=>BakedSeasonal.start({...c,channels:[{...c.channels[0],preset:'christmas'}]}),config);
+  assert.equal(await count(),1);
+  assert.equal(await p.locator('[data-baked-seasonal-layer] span').count(),22);
+  await p.evaluate(()=>BakedSeasonal.stop());
+  assert.equal(await count(),0);
+  assert.equal(await p.locator('style[data-baked-seasonal]').count(),0);
+  await p.evaluate(c=>BakedSeasonal.start({...c,channels:[{...c.channels[0],start:new Date(Date.now()-5000).toISOString(),end:new Date(Date.now()+2500).toISOString()}]}),config);
+  assert.equal(await count(),1);
+  await p.waitForFunction(()=>!document.querySelector('[data-baked-seasonal-layer]'),{},{timeout:6000});
+  await p.evaluate(()=>BakedSeasonal.stop());
+  assert.deepEqual(await p.locator('#chat').boundingBox(),before);
+  console.log('SEASONAL_TEST_PASS default-off channel-isolation UTC-windows reduced-motion pointer-passthrough layout-preserved reconfigure expiration stop');
+}finally{await browser.close()}

@@ -68,8 +68,12 @@ body:has(.nwatna-compact) #queue .queue_entry.queue_active{background:linear-gra
 #motd .nwatna-house-rules ol{margin:8px 0 0 auto}
 @media(max-width:850px){#motd .nwatna-compact{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 12px}#motd .nwatna-title{grid-area:1/1;justify-content:center;flex-direction:column;gap:6px;text-align:center}#motd .nwatna-logo{width:min(300px,78vw);max-height:145px;object-position:center}#motd .nwatna-compact .nwatna-tagline{max-width:none;border:0;padding:0;margin:0}#motd .nwatna-house-rules{grid-area:2/1;text-align:center}#motd .nwatna-house-rules ol{margin:8px auto 0}}
 
-/* Floating menu acceptance repair — channel-scoped, preserves existing summary placement. */
+/* Floating menu v2: retain existing artwork; remove the measured clipping ancestor. */
 #motdwrap:has(details.nwatna-house-rules),#motd:has(details.nwatna-house-rules),#motdrow:has(details.nwatna-house-rules){overflow:visible!important;position:relative!important;z-index:1020!important}
-#motdwrap #motd details.nwatna-house-rules{overflow:visible!important;z-index:1021!important}
+#motdwrap #motd .nwatna-compact{overflow:visible!important}
+#motdwrap #motd details.nwatna-house-rules{position:relative!important;overflow:visible!important;z-index:1021!important}
 #motdwrap #motd details.nwatna-house-rules[open]{padding-top:0!important}
 #motdwrap #motd details.nwatna-house-rules[open]>ol{position:absolute!important;top:calc(100% + 5px)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(390px,calc(100vw - 32px))!important;max-width:none!important;max-height:min(58vh,540px)!important;overflow:auto!important;margin:0!important;box-sizing:border-box!important;pointer-events:auto!important;z-index:1022!important}
+@media(min-width:851px){#motdwrap #motd details.nwatna-house-rules[open]>ol{left:auto!important;right:0!important;transform:none!important}}
+/* The 900px test identified the wrapped navigation above the header. Reserve space in the affected tablet band. */
+@media(min-width:768px) and (max-width:991px){#motdwrap#motdwrap:has(details.nwatna-house-rules){margin-top:64px!important}}

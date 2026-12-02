@@ -69,8 +69,11 @@ body:has(.mtv-motd) :is(#videocontrols,#playlistcontrols,#leftcontrols,#rightcon
 body:has(.mtv-motd) :is(#videocontrols,#playlistcontrols,#leftcontrols,#rightcontrols) .btn-default:hover{background:#594065!important;border-color:#72ddd5!important}
 body:has(.mtv-motd) :is(#footer,footer){background:#17131f!important;border-top:1px solid #574565!important;color:#bfb0cc}
 /* END MTV MOTD v1 */
-/* Floating menu acceptance repair — channel-scoped, preserves existing summary placement. */
+/* Floating menu v2: retain existing artwork; remove the measured clipping ancestor. */
 #motdwrap:has(details.mtv-house-rules),#motd:has(details.mtv-house-rules),#motdrow:has(details.mtv-house-rules){overflow:visible!important;position:relative!important;z-index:1020!important}
-#motdwrap #motd details.mtv-house-rules{overflow:visible!important;z-index:1021!important}
+#motdwrap #motd .mtv-motd{overflow:visible!important}
+#motdwrap #motd details.mtv-house-rules{position:relative!important;overflow:visible!important;z-index:1021!important}
 #motdwrap #motd details.mtv-house-rules[open]{padding-top:0!important}
 #motdwrap #motd details.mtv-house-rules[open]>ol{position:absolute!important;top:calc(100% + 5px)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(390px,calc(100vw - 32px))!important;max-width:none!important;max-height:min(58vh,540px)!important;overflow:auto!important;margin:0!important;box-sizing:border-box!important;pointer-events:auto!important;z-index:1022!important}
+/* The 900px test identified the wrapped navigation above the header. Reserve space in the affected tablet band. */
+@media(min-width:768px) and (max-width:991px){#motdwrap#motdwrap:has(details.mtv-house-rules){margin-top:64px!important}}

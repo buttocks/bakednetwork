@@ -258,8 +258,9 @@ display:none;
 @media(max-width:480px){#motd .njpw-title{gap:8px}#motd .njpw-lion{width:65px!important;height:65px!important}#motd .njpw-wordmark b{font-size:15px}#motd .njpw-wordmark small{font-size:9px;letter-spacing:.04em}}
 body.cinemachat #motdwrap:has(.njpw-compact){display:none!important}
 /* END NJPW MOTD v1 */
-/* Floating menu acceptance repair — channel-scoped, preserves existing summary placement. */
+/* Floating menu v2: retain existing artwork; remove the measured clipping ancestor. */
 #motdwrap:has(details.njpw-house-rules),#motd:has(details.njpw-house-rules),#motdrow:has(details.njpw-house-rules){overflow:visible!important;position:relative!important;z-index:1020!important}
-#motdwrap #motd details.njpw-house-rules{overflow:visible!important;z-index:1021!important}
+#motdwrap #motd .njpw-compact{overflow:visible!important}
+#motdwrap #motd details.njpw-house-rules{position:relative!important;overflow:visible!important;z-index:1021!important}
 #motdwrap #motd details.njpw-house-rules[open]{padding-top:0!important}
 #motdwrap #motd details.njpw-house-rules[open]>ol{position:absolute!important;top:calc(100% + 5px)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(390px,calc(100vw - 32px))!important;max-width:none!important;max-height:min(58vh,540px)!important;overflow:auto!important;margin:0!important;box-sizing:border-box!important;pointer-events:auto!important;z-index:1022!important}

@@ -292,8 +292,11 @@ body:has(.shoot-motd) #videocontrols .btn-default,body:has(.shoot-motd) #playlis
 body:has(.shoot-motd) #videocontrols .btn-default:hover,body:has(.shoot-motd) #playlistcontrols .btn-default:hover,body:has(.shoot-motd) #leftcontrols .btn-default:hover,body:has(.shoot-motd) #rightcontrols .btn-default:hover{background:#63412a!important;border-color:#d8935e!important}
 body:has(.shoot-motd) #footer,body:has(.shoot-motd) footer{background:#161412!important;border-top:1px solid #64442e!important;color:#bbad9c}
 /* END SHOOT MOTD v1 */
-/* Floating menu acceptance repair — channel-scoped, preserves existing summary placement. */
+/* Floating menu v2: retain existing artwork; remove the measured clipping ancestor. */
 #motdwrap:has(details.shoot-house-rules),#motd:has(details.shoot-house-rules),#motdrow:has(details.shoot-house-rules){overflow:visible!important;position:relative!important;z-index:1020!important}
-#motdwrap #motd details.shoot-house-rules{overflow:visible!important;z-index:1021!important}
+#motdwrap #motd .shoot-motd{overflow:visible!important}
+#motdwrap #motd details.shoot-house-rules{position:relative!important;overflow:visible!important;z-index:1021!important}
 #motdwrap #motd details.shoot-house-rules[open]{padding-top:0!important}
 #motdwrap #motd details.shoot-house-rules[open]>ol{position:absolute!important;top:calc(100% + 5px)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(390px,calc(100vw - 32px))!important;max-width:none!important;max-height:min(58vh,540px)!important;overflow:auto!important;margin:0!important;box-sizing:border-box!important;pointer-events:auto!important;z-index:1022!important}
+/* The 900px test identified the wrapped navigation above the header. Reserve space in the affected tablet band. */
+@media(min-width:768px) and (max-width:991px){#motdwrap#motdwrap:has(details.shoot-house-rules){margin-top:64px!important}}

@@ -537,8 +537,10 @@ body:has(#motd .bbtv-banner):not(.cinemachat) #pollwrap :is(.panel-heading,.pane
  background:transparent!important;
 }
 
-/* Floating menu acceptance repair — channel-scoped, preserves existing summary placement. */
+/* Floating menu v2: retain existing artwork; remove the measured clipping ancestor. */
 #motdwrap:has(details.bbtv-rules),#motd:has(details.bbtv-rules),#motdrow:has(details.bbtv-rules){overflow:visible!important;position:relative!important;z-index:1020!important}
-#motdwrap #motd details.bbtv-rules{overflow:visible!important;z-index:1021!important}
+#motdwrap #motd .bbtv-banner{overflow:visible!important}
+#motdwrap #motd details.bbtv-rules{position:relative!important;overflow:visible!important;z-index:1021!important}
 #motdwrap #motd details.bbtv-rules[open]{padding-top:0!important}
 #motdwrap #motd details.bbtv-rules[open]>ol{position:absolute!important;top:calc(100% + 5px)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(390px,calc(100vw - 32px))!important;max-width:none!important;max-height:min(58vh,540px)!important;overflow:auto!important;margin:0!important;box-sizing:border-box!important;pointer-events:auto!important;z-index:1022!important}
+@media(min-width:851px){#motdwrap #motd details.bbtv-rules[open]>ol{left:auto!important;right:0!important;transform:none!important}}

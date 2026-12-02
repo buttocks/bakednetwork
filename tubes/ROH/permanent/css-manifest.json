@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "channel": "roh",
+  "sourceHashes": {
+    "js": "b90d574d750d43638d5e1d6e25555264ffcb283b509bd134a0bb82cef5d6f360",
+    "css": "169b5c3a4c54496089eb137e7186c685c672932092d499d46637f3908a7d647d",
+    "motd": "6266f52d998b0caa1f02c7e073031def5617ca3456f1ebab110b76f7dfa69a2a"
+  },
+  "before": {
+    "externaljs": "https://buttocks.github.io/bakednetwork/tubes/shared/modules/embiggen-lifecycle-fix.js",
+    "externalcss": ""
+  },
+  "candidateHashes": {
+    "css": "40d27ea5bccec2e70f5aff08cba72477ca9b3a4f87799eec62bcbf0f04b08781"
+  },
+  "cssUrlRewrites": 0,
+  "jsScreenPassed": false,
+  "jsMigration": "cleaned-candidate-in-repository; GIPHY configuration pending",
+  "noLiveWrites": true
+}

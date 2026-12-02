@@ -632,6 +632,15 @@
           "duration": 6241,
           "source": "Internet Archive",
           "source_channel": "Toryumon - 2003/02/22-03/17"
+        },
+        {
+          "title": "【DRAGONGATE NETWORK】2026.12.2 東京・後楽園ホール 第1試合",
+          "episode": "DRAGONGATE · official programming",
+          "url": "https://www.youtube.com/watch?v=cd0wR_11yVI",
+          "youtube_id": "cd0wR_11yVI",
+          "duration": 1381,
+          "source": "YouTube",
+          "source_channel": "DRAGONGATE"
         }
       ]
     }

@@ -72,22 +72,6 @@
           "source_channel": "NJPW World Pro-Wrestling"
         },
         {
-          "title": "1990.06.18c-NJPW-Stan Hansen, Riki Choshu VS Big Van Vader, Animal Hamaguchi",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/njpw-crush-the-super-heavy-burning-wave-series-wrestling-scramble-wpw/1990.06.18c-NJPW-Stan%20Hansen%2C%20Riki%20Choshu%20VS%20Big%20Van%20Vader%2C%20Animal%20Hamaguchi.mp4",
-          "duration": 1242,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Crush The Super Heavy, Burning Wave Series, Wrestling Scramble, Summer Festival in Gr"
-        },
-        {
-          "title": "1990.06.26a-NJPW-Interview-Keiji Muto, Masahiro Chono VS Masa Saito, Shinya Hashimoto-WPW 6.30OA-OP",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/njpw-crush-the-super-heavy-burning-wave-series-wrestling-scramble-wpw/1990.06.26a-NJPW-Interview-Keiji%20Muto%2C%20Masahiro%20Chono%20VS%20Masa%20Saito%2C%20Shinya%20Hashimoto-WPW%206.30OA-OP.mp4",
-          "duration": 1237,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Crush The Super Heavy, Burning Wave Series, Wrestling Scramble, Summer Festival in Gr"
-        },
-        {
           "title": "NJPW Academy Showcase Spring 2026 | FULL EVENT",
           "episode": "NEW JAPAN PRO-WRESTLING · official full match",
           "url": "https://www.youtube.com/watch?v=ObiaRPte7V4",
@@ -758,6 +742,22 @@
           "duration": 784,
           "source": "Internet Archive",
           "source_channel": "NJPW Fighting Spirit '98, Hyper Battle '98 & Antonio Inoki Retirement Match ~ World Pro-Wr"
+        },
+        {
+          "title": "1982.02.26b-UWA-UWA World Middleweight Title Match-Centurion Negro (C) VS Gran Hamada",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.02.26b-UWA-UWA%20World%20Middleweight%20Title%20Match-Centurion%20Negro%20%28C%29%20VS%20Gran%20Hamada.mp4",
+          "duration": 853,
+          "source": "Internet Archive",
+          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
+        },
+        {
+          "title": "1982.02.26d-UWA-Antonio Inoki & Tatsumi Fujinami VS Abdullah the Butcher & Perro Aguayo",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.02.26d-UWA-Antonio%20Inoki%20%26%20Tatsumi%20Fujinami%20VS%20Abdullah%20the%20Butcher%20%26%20Perro%20Aguayo.mp4",
+          "duration": 1487,
+          "source": "Internet Archive",
+          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
         }
       ]
     },
@@ -1451,6 +1451,22 @@
           "duration": 9788,
           "source": "Internet Archive",
           "source_channel": "NJPW. Bound. For. Unbound. 2026.11.20.720p. WEB.h 264 Fo X"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 7 01-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-7-01-12-26/NJPW%20World%20Tag%20League%202026%20Day%207%2001-12-26.mp4",
+          "duration": 9871,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 7 01-12-26"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 6 29-11-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-6-29-11-26/NJPW%20World%20Tag%20League%202026%20Day%206%2029-11-26.mp4",
+          "duration": 9925,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 6 29-11-26"
         }
       ]
     }

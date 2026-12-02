@@ -697,6 +697,31 @@
           "duration": 2368,
           "source": "Internet Archive",
           "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "FULL MATCH: The first-ever WarGames Match: Great American Bash 1987",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=SMi1dm9SiNY",
+          "youtube_id": "SMi1dm9SiNY",
+          "duration": 1009,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW NWO Revenge - Battle Royal Match",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-nwo-revenge-battle-royal-match/WCW_NWO%20Revenge%20-%20Battle%20Royal%20Match.mp4",
+          "duration": 4416,
+          "source": "Internet Archive",
+          "source_channel": "WCW NWO Revenge Battle Royal Match"
+        },
+        {
+          "title": "WCW.Worldwide.01.06.01.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-2001-XWT/WCW.Worldwide.01.06.01.VHSRip.x264-o77XWT.mp4",
+          "duration": 2125,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (2001)"
         }
       ]
     }

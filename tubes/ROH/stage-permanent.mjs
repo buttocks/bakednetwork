@@ -23,7 +23,10 @@ function screen(text,kind){
   /(?:api\.giphy\.com|api\.tenor\.com)/i,
   /(?:document\.cookie|localStorage\.getItem\(\s*["'](?:auth|token|password)|sessionStorage\.getItem\(\s*["'](?:auth|token|password))/i
  ];
- require(!checks.some(r=>r.test(text)),kind+' requires private review; no source exported');
+ const categories=['credential-assignment','credential-url-query','credential-url-userinfo','private-key-or-token-pattern','third-party-api-reference','browser-credential-access'];
+ const flags=checks.map((r,i)=>r.test(text)?categories[i]:null).filter(Boolean);
+ console.log('ROH_SOURCE_SCREEN '+JSON.stringify({kind,flags,pass:flags.length===0}));
+ require(!flags.length,kind+' requires private review; no source exported');
 }
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const ctx=await browser.newContext({viewport:{width:1440,height:1000}}),p=await ctx.newPage();
@@ -74,8 +77,12 @@ try{
  require(a.css.trim()&&a.js.trim()&&a.externaljs===sharedUrl&&!a.externalcss,'Unexpected live asset configuration');
  console.log('ROH_PERMANENT_BASELINE '+JSON.stringify({jsBytes:Buffer.byteLength(a.js),cssBytes:Buffer.byteLength(a.css),jsHash:hash(a.js),cssHash:hash(a.css),motdHash:hash(a.motd),externaljs:a.externaljs,externalcss:a.externalcss}));
  phase='screen';
- screen(a.js,'JS');screen(a.css,'CSS');
- require(!/document\.currentScript|import\.meta|CHANNEL\.(?:js|css)\b/.test(a.js),'Inline-specific code requires review');
+ const screened=[];
+ for(const [kind,body] of [['JS',a.js],['CSS',a.css]]){try{screen(body,kind);screened.push(true)}catch{screened.push(false)}}
+ require(screened.every(Boolean),'At least one source requires private review');
+ const inlineSpecific=/document\.currentScript|import\.meta|CHANNEL\.(?:js|css)\b/.test(a.js);
+ console.log('ROH_SOURCE_COMPATIBILITY '+JSON.stringify({inlineSpecific}));
+ require(!inlineSpecific,'Inline-specific code requires review');
  new Function(a.js);new Function(shared);
  const existing=await p.request.get(sharedUrl,{timeout:15000,maxRedirects:0});
  require(existing.ok()&&hash(await existing.text())===hash(shared),'Shared fix differs from reviewed module');

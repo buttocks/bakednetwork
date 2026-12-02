@@ -6,9 +6,7 @@ import {requireRegisteredChannel} from '../bridge/registration-guard.mjs';
 import {inspectNativeControls} from '../bridge/native-control-gate.mjs';
 const source=await fs.readFile('tubes/shared/modules/embiggen-lifecycle-fix.js','utf8');
 new Function(source);
-const bootstrap=await fs.readFile('tubes/ROH/embiggen-ready.js','utf8');
-assert.ok(bootstrap.includes(source));new Function(bootstrap);
-const moduleUrl='https://buttocks.github.io/bakednetwork/tubes/ROH/embiggen-ready.js';
+const moduleUrl='https://buttocks.github.io/bakednetwork/tubes/shared/modules/embiggen-lifecycle-fix.js';
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const ctx=await browser.newContext({viewport:{width:1440,height:1000}}),p=await ctx.newPage();
 let loads=[];
@@ -25,7 +23,15 @@ async function connect(){
   await p.goto('https://baked.live/tv/roh',{waitUntil:'domcontentloaded',timeout:45000});
   await p.waitForFunction(()=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()==='buttocks'&&window.CHANNEL?.name?.toLowerCase()==='roh',null,{timeout:30000});
   await requireRegisteredChannel(p);
-  for(let n=0;n<20;n++){const a=p.getByRole('button',{name:'Allow',exact:true}).first();if(await a.isVisible().catch(()=>false))await a.click({timeout:3000}).catch(()=>{});if(await p.evaluate(()=>!!window.EMOTELIST&&!!document.querySelector('#leftcontrols #ugh')&&typeof window.CHANNEL?.js==='string'&&typeof window.CHANNEL?.css==='string'&&(!window.CHANNEL?.opts?.externaljs||!!window.BakedEmbiggenLifecycleFix)))break;await p.waitForTimeout(500)}
+  // Native UI may exist before the asynchronous channel-script consent prompt.
+  // Explicitly honor Allow in this authorized test browser, then verify execution.
+  for(let n=0;n<40;n++){
+   const a=p.getByRole('button',{name:'Allow',exact:true}).first();
+   if(await a.isVisible().catch(()=>false))await a.click({timeout:3000}).catch(()=>{});
+   await p.waitForTimeout(500);
+   const ready=await p.evaluate(()=>!!window.EMOTELIST&&!!document.querySelector('#leftcontrols #ugh')&&typeof window.CHANNEL?.js==='string'&&typeof window.CHANNEL?.css==='string'&&(!window.CHANNEL?.opts?.externaljs||!!window.BakedEmbiggenLifecycleFix));
+   if(n>=15&&ready&&!await a.isVisible().catch(()=>false))break;
+  }
   await p.locator('#leftcontrols #ugh').waitFor({state:'visible',timeout:10000});await p.waitForTimeout(1500);
   const s=await snapshot();assert.ok(auth(s)&&fields.every(k=>typeof s[k]==='string'));return s;
  }catch(e){if(i===3||String(e.message).startsWith('Unregistered channel'))throw e;await p.waitForTimeout(i*1500)}
@@ -93,7 +99,7 @@ try{
   assert.ok(!initial.version&&initial.count===1&&initial.handlers.some(h=>h.removes&&h.emote),'Unrecognized Embiggen handler; no writes');
   assert.ok(!before.js.includes('BakedEmbiggenLifecycleFix'),'Existing fix requires review');
   assert.equal(before.externaljs,'','Existing external script requires separate review');
-  const response=await p.request.get(moduleUrl,{timeout:15000,maxRedirects:0});assert.ok(response.ok());assert.equal((await response.text()).trim(),bootstrap.trim());
+  const response=await p.request.get(moduleUrl,{timeout:15000,maxRedirects:0});assert.ok(response.ok());assert.equal((await response.text()).trim(),source.trim());
   next=moduleUrl;
   await p.addScriptTag({url:moduleUrl});await p.waitForFunction(()=>window.BakedEmbiggenLifecycleFix?.version==='1.0.3',null,{timeout:5000});await cycles('external-preview');await headers();
   phase='persist';const current=await connect();assert.ok(same(current,before),'Settings changed');

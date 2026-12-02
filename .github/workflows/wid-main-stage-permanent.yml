@@ -1,0 +1,32 @@
+name: Stage full WID permanent migration candidates
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/wid-main-stage-permanent.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: screened-full-migration-sources
+          path: full-migration-artifact
+          run-id: '46774379190'
+          github-token: ${{ github.token }}
+      - run: node tubes/WID/stage-main-permanent.mjs
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c wid-main-permanent-review
+          git add tubes/WID/reviewed-public-originals/channel.css tubes/WID/external-css-merged-candidate.css
+          git commit -m 'Stage exact WID main local CSS and combined external candidate'
+          git push origin HEAD:refs/heads/wid-main-permanent-review

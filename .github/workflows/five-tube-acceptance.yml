@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/five-tube-acceptance.yml','tubes/bridge/five-tube-acceptance.mjs']
+    paths: ['.github/workflows/five-tube-acceptance.yml','tubes/bridge/five-tube-acceptance.mjs','tubes/**/*-live-floating.css']
 permissions:
   contents: read
 concurrency:

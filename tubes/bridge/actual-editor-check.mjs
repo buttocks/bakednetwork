@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import {chromium} from 'playwright';
 import {requireRegisteredChannel} from './registration-guard.mjs';
 const excluded=new Set(['gallios_lair','trek']);
-const targets=['beavisnbutthead','MTV','shoot','NJPWALT','NWA-TNA'].filter(slug=>!excluded.has(slug.toLowerCase()));
+const targets=['ScaryTube','WID','WIDALT','WID2','WID3'].filter(slug=>!excluded.has(slug.toLowerCase()));
 const reviewedCandidates={};
 const host='https://buttocks.github.io/bakednetwork/';
 const browser=await chromium.launch({channel:'chrome',headless:true});

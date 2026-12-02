@@ -67,3 +67,6 @@ Grindhouse: 16099 CSS / 955 JS bytes; backup unverified; read-only. Joshi2: visi
 
 ## Batch 9 scope
 Independently confirm visible editor fields on the five previously migrated first-batch channels: beavisnbutthead, MTV, shoot, NJPWALT, NWA-TNA. Prior runtime checks are not substitutes for the new editor gate. Gallios_Lair and Trek excluded. The repeat of the three remaining batch 8 channels was triggered by the exclusion commit; no writes.
+
+## Batch 9 — run 46960448841
+MTV, Shoot, NJPWALT, NWA-TNA: both visible editors zero bytes and canonical external CSS/JS URLs confirmed. Beavis & Butt-Head: visible settings trigger unavailable; prior runtime result remains provisional. Total directly verified: 6 of 35. Next five: ScaryTube, WID, WIDALT, WID2, WID3. No live writes; owner exclusions remain in force.

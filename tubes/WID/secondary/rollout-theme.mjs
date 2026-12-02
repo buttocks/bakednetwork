@@ -20,6 +20,29 @@ try{
   const auth=s=>s.connected&&s.loggedIn&&s.user?.toLowerCase()==='buttocks'&&s.channel?.toLowerCase()===n&&s.rank>=3;
   const snap=()=>p.evaluate(()=>({channel:CHANNEL.name,user:CLIENT.name,rank:CLIENT.rank,connected:!!socket.connected,loggedIn:!!CLIENT.logged_in,js:CHANNEL.js,css:CHANNEL.css,motd:CHANNEL.motd,externaljs:CHANNEL.opts?.externaljs||'',externalcss:CHANNEL.opts?.externalcss||''}));
   const same=(a,b)=>fields.every(k=>a[k]===b[k]);
+  // Baked sanitizes HTML on save; compare the complete parsed tree, not
+  // serialization trivia such as self-closing tags or entity spelling.
+  async function equivalentMotd(a,b){
+   if(a===b)return true;
+   return p.evaluate(({a,b})=>{
+    const canonical=html=>{
+     const t=document.createElement('template');t.innerHTML=html;
+     const walk=n=>{
+      if(n.nodeType===3){const text=n.textContent.replace(/\s+/g,' ').trim();return text?['text',text]:null}
+      if(n.nodeType!==1)return null;
+      return [n.tagName,[...n.attributes].map(x=>[x.name,x.value]).sort((a,b)=>a[0].localeCompare(b[0])),[...n.childNodes].map(walk).filter(Boolean)];
+     };
+     return JSON.stringify([...t.content.childNodes].map(walk).filter(Boolean));
+    };
+    return canonical(a)===canonical(b);
+   },{a,b});
+  }
+  async function describeMotd(html){
+   return p.evaluate(html=>{
+    const t=document.createElement('template');t.innerHTML=html;
+    return {rootClasses:[...t.content.children].map(e=>e.className),summary:[...t.content.querySelectorAll('summary')].map(e=>e.textContent.trim()),logo:[...t.content.querySelectorAll('img')].map(e=>({className:e.className,alt:e.alt})),ruleCount:t.content.querySelectorAll('li').length,tagCounts:[...t.content.querySelectorAll('*')].reduce((a,e)=>(a[e.tagName]=(a[e.tagName]||0)+1,a),{})};
+   },html);
+  }
   async function connect(){
    for(let i=0;i<4;i++)try{
     await p.goto('https://baked.live/tv/'+slug,{waitUntil:'domcontentloaded',timeout:45000});
@@ -43,6 +66,11 @@ try{
     });
    },{from,field,value,n});
    const actual=await connect();const expected={...from,[field]:value};const difference=fields.filter(k=>actual[k]!==expected[k]);
+   if(field==='motd'&&difference.includes('motd')){
+    const equivalent=await equivalentMotd(actual.motd,value);
+    console.log('WID_MOTD_NORMALIZATION '+JSON.stringify({channel:slug,equivalent,expectedHash:hash(value),actualHash:hash(actual.motd),actual:await describeMotd(actual.motd)}));
+    if(equivalent)difference.splice(difference.indexOf('motd'),1);
+   }
    console.log('WID_THEME_WRITE '+JSON.stringify({channel:slug,field,ack,difference}));
    assert.equal(difference.length,0,'Persisted mismatch '+field);return actual;
   }
@@ -62,6 +90,10 @@ try{
    assert.equal(before.js,'');assert.equal(before.css,'');
    const baseline=await inspectNativeControls(p);
    assert.ok(baseline.nativeAudio===1&&baseline.nativeControls>=5&&baseline.macros===1&&baseline.embiggen===1);
+   const isNewMotd=await equivalentMotd(before.motd,target.motd);
+   console.log('WID_THEME_RECOVERY '+JSON.stringify({channel:slug,jsURL:before.externaljs===target.externaljs?'target':before.externaljs===old.externaljs?'original':'unexpected',cssURL:before.externalcss===target.externalcss?'target':before.externalcss===old.externalcss?'original':'unexpected',motdHash:hash(before.motd),matchesOld:hash(before.motd)===spec.motdHash,matchesNew:isNewMotd,structure:await describeMotd(before.motd)}));
+   // Preserve Baked's persisted serialization if it is structurally identical.
+   if(isNewMotd)target.motd=before.motd;
    if(!same(before,target)){
     for(const k of ['js','css']){
      const field='external'+k;assert.ok(before[field]===old[field]||before[field]===target[field],'Unexpected asset URL');
@@ -71,7 +103,10 @@ try{
     assert.ok(hash(before.motd)===spec.motdHash||hash(before.motd)===spec.newMotdHash,'MOTD changed since preview');
     let current=await connect();assert.ok(same(current,before));
     started=true;
-    for(const field of ['externalcss','externaljs','motd'])if(current[field]!==target[field])current=await save(current,field,target[field]);
+    for(const field of ['externalcss','externaljs','motd'])if(current[field]!==target[field]){
+     current=await save(current,field,target[field]);
+     if(field==='motd')target.motd=current.motd;
+    }
    }
    const final=await connect();assert.ok(same(final,target),'Final persisted mismatch');
    await p.locator('.wid-compact-logo').evaluate(e=>e.decode());
@@ -84,10 +119,12 @@ try{
   }catch(e){
    failures++;console.error('WID_THEME_FAILURE '+slug+' '+String(e.message).slice(0,350));
    if(started&&before)try{
-    let current=await connect();assert.ok(auth(current)&&fields.every(k=>current[k]===before[k]||current[k]===target[k]),'Unexpected concurrent settings change');
+    let current=await connect();
+    const allowedMotd=await equivalentMotd(current.motd,before.motd)||await equivalentMotd(current.motd,target.motd);
+    assert.ok(auth(current)&&allowedMotd&&fields.filter(k=>k!=='motd').every(k=>current[k]===before[k]||current[k]===target[k]),'Unexpected concurrent settings change');
     for(const field of ['motd','externaljs','externalcss'])if(current[field]!==before[field])current=await save(current,field,before[field]);
-    assert.ok(same(current,before));console.log('WID_THEME_ROLLBACK '+slug+' verified');
-   }catch(err){console.error('WID_THEME_ROLLBACK '+slug+' not confirmed');throw Error('Stop after unconfirmed rollback')}
+    assert.ok(fields.filter(k=>k!=='motd').every(k=>current[k]===before[k])&&await equivalentMotd(current.motd,before.motd));console.log('WID_THEME_ROLLBACK '+slug+' verified');
+   }catch(err){console.error('WID_THEME_ROLLBACK '+slug+' not confirmed: '+String(err.message).slice(0,180));throw Error('Stop after unconfirmed rollback')}
   }finally{await ctx.close()}
  }
 }finally{await browser.close()}

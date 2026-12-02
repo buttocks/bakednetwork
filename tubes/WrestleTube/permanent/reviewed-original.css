@@ -1,0 +1,84 @@
+@import url("https://buttocks.github.io/bakednetwork/tubes/WrestleTube/header-overlay.css");
+
+/* BEGIN MANAGED QUEUE ATTRIBUTION */
+#queue .qe_blame{float:right!important;margin-left:12px!important;font-size:11px!important;color:inherit!important;opacity:.85;white-space:nowrap}
+#queue .queue_entry::after{content:"";display:table;clear:both}
+/* END MANAGED QUEUE ATTRIBUTION */
+
+/* BEGIN WRESTLETUBE RINGSIDE RESTORATION v1 */
+:root{--wt-ring-bg:url("https://buttocks.github.io/bakednetwork/tubes/WrestleTube/assets/rinng.jpg");--wt-accent:#d93c4b;--wt-text:#eaeaf0;--wt-border:#45434b}
+body:not(.cinemachat){background-color:#050507!important;background-image:linear-gradient(0deg,#05050755,#05050715),var(--wt-ring-bg)!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
+body:not(.cinemachat) #wrap#wrap{background:transparent!important}
+body:not(.cinemachat) #motdrow{background:transparent!important}
+body:not(.cinemachat) #footer{background:transparent!important}
+#motdwrap#motdwrap{padding:0!important;background:#121217ed!important;border:1px solid var(--wt-border)!important;border-radius:7px!important;overflow:visible!important;margin:8px 0 12px!important}
+#motdwrap #motd{padding:0!important}
+#motdwrap .wt-broadcast-header{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(85px,170px) auto;align-items:center;gap:clamp(8px,2vw,24px);min-height:112px;position:relative;box-sizing:border-box;padding:14px 24px!important;border-bottom:3px solid var(--wt-accent);border-radius:6px 6px 0 0;text-align:left!important;background:linear-gradient(110deg,#080809ef,#381019d9 55%,#09090bd9),var(--wt-ring-bg)!important;background-size:cover!important;background-position:center 46%!important}
+#motdwrap .wt-kicker{font:800 10px/1.4 system-ui,Arial,sans-serif!important;letter-spacing:.18em;color:#ddd!important}
+#motdwrap .wt-brand{font:950 clamp(30px,5vw,66px)/1 Impact,"Arial Black",system-ui,sans-serif!important;color:#fff!important;text-shadow:3px 3px #000;letter-spacing:-.035em}
+#motdwrap .wt-brand span{color:#f16a76!important}
+#motdwrap .wt-tagline{font:750 10px/1.4 system-ui,Arial,sans-serif!important;letter-spacing:.1em;color:#ddd!important;margin-top:5px}
+#motdwrap .wt-channel-badge{border:1px solid var(--wt-accent);border-radius:4px;background:#080809dc;padding:10px 12px;text-align:center;color:#fff!important;white-space:nowrap;font:800 12px/1.5 system-ui,sans-serif!important;letter-spacing:.08em}
+#motdwrap .wt-channel-badge small{display:block;color:#c2b9bd!important;font-size:10px}
+#motdwrap .wt-ringmark{width:100px;height:58px;position:relative;justify-self:center;transform:skewY(-9deg);border:3px solid #e6e6e6;border-top:none;box-shadow:0 2px 0 #888}
+#motdwrap .wt-ringmark span{position:absolute;left:0;right:0;border-top:2px solid #e6e6e6}
+#motdwrap .wt-ringmark span:nth-child(1){top:9px}#motdwrap .wt-ringmark span:nth-child(2){top:21px}#motdwrap .wt-ringmark span:nth-child(3){top:33px}#motdwrap .wt-ringmark span:nth-child(4){bottom:4px;border-color:#aaa}
+#motdwrap .wt-house-rules{padding:6px 10px!important;text-align:center!important;background:#111217!important;color:var(--wt-text)!important}
+#motdwrap .wt-house-rules>summary{display:inline-block!important;list-style:none!important;cursor:pointer;padding:5px 12px!important;background:#241b20;border:1px solid #ac3946;border-radius:5px;color:#f5dce0!important;font:750 12px/1.4 system-ui,sans-serif!important}
+#motdwrap .wt-house-rules>summary::-webkit-details-marker{display:none}
+#motdwrap .wt-house-rules>summary::after{content:" ▾"}
+#motdwrap .wt-house-rules[open]>summary::after{content:" ▴"}
+#motdwrap .wt-rules-panel{max-width:620px;margin:8px auto 3px!important;padding:10px 14px!important;background:#1a171d!important;border:1px solid #55333e;border-radius:6px;text-align:left!important;color:var(--wt-text)!important}
+#motdwrap .wt-house-rules:not([open]) .wt-rules-panel{display:none!important}
+#motdwrap .wt-rules-panel ol{margin:0;padding-left:20px;font:500 13px/1.55 system-ui,sans-serif}
+#motdwrap .wt-rules-panel li::marker{font-weight:800}
+#motdwrap .wt-help,#motdwrap .wt-help-details{margin-top:8px;border-top:1px solid #4a3b40;padding-top:7px;font-size:12px}
+#motdwrap .wt-help-details summary{cursor:pointer;color:#f0bdc4!important}
+#motdwrap .wt-help a{color:#f0bdc4!important}
+body nav.navbar,body #nav-collapsible{background:#101014!important;color:var(--wt-text)!important}
+body nav.navbar .nav>li>a{color:var(--wt-text)!important}
+body nav.navbar{border-bottom:2px solid var(--wt-accent)!important}
+body .modal-content,body .modal-header,body .modal-body,body .modal-footer{background:#19191f!important;border-color:var(--wt-border)!important;color:var(--wt-text)!important}
+body:not(.cinemachat) #messagebuffer,body:not(.cinemachat) #userlist,body:not(.cinemachat) #queue{background-color:#15151ce8!important;border-color:var(--wt-border)!important}
+body:not(.cinemachat) #chatheader,body:not(.cinemachat) #currenttitle,body:not(.cinemachat) #videowrap-header{background:#23232b!important;color:var(--wt-text)!important}
+body:not(.cinemachat) #queue .queue_entry.queue_active{background:#42212a!important;border-left:3px solid var(--wt-accent)!important}
+body.cinemachat .wt-broadcast-header,body.cinemachat .wt-house-rules{display:none!important}
+@media(max-width:760px){#motdwrap .wt-broadcast-header{grid-template-columns:minmax(0,1fr) auto;padding:12px!important;gap:8px;min-height:96px}#motdwrap .wt-channel-badge{display:none!important}#motdwrap .wt-brand{font-size:clamp(27px,6vw,45px)!important}#motdwrap .wt-ringmark{width:68px;height:52px}#motdwrap .wt-kicker,#motdwrap .wt-tagline{font-size:9px!important;letter-spacing:.04em}}
+
+/* v2: separate compact navigation and individually expandable panels. */
+#motdwrap .wt-info-bar{display:flex!important;position:relative;justify-content:center;align-items:flex-start;gap:7px;flex-wrap:wrap;padding:6px 10px!important;background:#111217!important}
+#motdwrap .wt-info-bar>details{display:block!important;padding:0!important;background:transparent!important;margin:0!important;text-align:left!important;max-width:100%}
+#motdwrap .wt-info-bar>details>summary{display:table!important;list-style:none!important;cursor:pointer;margin:0 auto!important;padding:5px 12px!important;border:1px solid #60404a;border-radius:5px;background:#211a20!important;color:#f4dde1!important;font:750 12px/1.4 system-ui,Arial,sans-serif!important;white-space:nowrap}
+#motdwrap .wt-info-bar>details>summary::-webkit-details-marker{display:none}
+#motdwrap .wt-info-bar>details>summary::after{content:" ▾"}
+#motdwrap .wt-info-bar>details[open]>summary::after{content:" ▴"}
+#motdwrap .wt-info-bar>details[open]>summary,#motdwrap .wt-info-bar>details>summary:hover{border-color:#d93c4b;background:#38212a!important}
+#motdwrap .wt-info-bar>details[open]{flex:0 1 100%;order:1}
+#motdwrap .wt-info-bar .wt-rules-panel,#motdwrap .wt-info-bar .wt-info-panel{width:min(620px,100%);max-width:620px;max-height:min(64vh,540px);overflow:auto;box-sizing:border-box;margin:7px auto 2px!important;padding:12px 16px!important;background:#19171d!important;border:1px solid #69404b;border-radius:6px;color:#eaeaf0!important;text-align:left!important;font:500 13px/1.5 system-ui,Arial,sans-serif!important}
+#motdwrap .wt-info-bar .wt-info-panel p{margin:0}
+#motdwrap .wt-info-bar .wt-info-panel a{color:#f0bdc4!important}
+#motdwrap .wt-info-bar .wt-info-panel .wt-help{border:0;padding:0;margin:0}
+#motdwrap .wt-info-bar .wt-chat-guide h4{margin:12px 0 6px;color:#fff}
+#motdwrap .wt-info-bar .wt-chat-guide code{background:#30262e;color:#f4bbc5}
+#motdwrap .wt-info-bar>details:not([open])>.wt-info-panel,#motdwrap .wt-info-bar>details:not([open])>.wt-rules-panel{display:none!important}
+body.cinemachat .wt-info-bar{display:none!important}
+
+/* v3: concise, actionable header and playback reference. */
+#motdwrap .wt-channel-badge{font-size:11px!important;letter-spacing:.06em;padding:8px 11px!important}
+#motdwrap .wt-channel-badge small{font-size:11px!important;letter-spacing:0!important;text-transform:none}
+#motdwrap .wt-quick-help{margin:0!important}
+#motdwrap .wt-quick-help dt{font-weight:800;color:#f4c4cc;margin:9px 0 2px}
+#motdwrap .wt-quick-help dt:first-child{margin-top:0}
+#motdwrap .wt-quick-help dd{margin:0 0 8px;color:#eaeaf0}
+#motdwrap .wt-quick-help dd:last-child{margin-bottom:0}
+#motdwrap .wt-info-bar .wt-chat-guide{font-weight:400!important}
+#motdwrap .wt-info-bar .wt-chat-guide> b{font-weight:400!important}
+#motdwrap .wt-info-bar .wt-chat-guide h4{font-size:14px;font-weight:800;border-bottom:1px solid #4a333b;padding-bottom:4px}
+/* v5: supplied original wordmark and navigation emblem. */
+#motdwrap .wt-broadcast-header{display:flex!important;justify-content:center!important;align-items:center!important;text-align:center!important;min-height:104px!important;padding:10px 16px!important}
+#motdwrap .wt-identity{text-align:center!important;width:100%;min-width:0}
+#motdwrap .wt-brand-logo{display:block!important;width:min(400px,95%)!important;height:auto!important;max-height:75px!important;object-fit:contain!important;margin:5px auto!important}
+#motdwrap .wt-tagline{margin-top:4px!important}
+body .navbar .navbar-brand{background-image:url("https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@4d03e39156a081f731c60ea46551cf9712392256/tubes/WrestleTube/assets/navbar-web.png")!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;width:52px!important;min-width:52px!important;max-width:52px!important;padding-left:0!important;padding-right:0!important}
+@media(max-width:760px){#motdwrap .wt-brand-logo{width:min(300px,94%)!important;max-height:60px!important}#motdwrap .wt-broadcast-header{min-height:96px!important;padding:9px 10px!important}}
+/* END WRESTLETUBE RINGSIDE RESTORATION v1 */

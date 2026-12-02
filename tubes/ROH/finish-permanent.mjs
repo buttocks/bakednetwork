@@ -22,6 +22,8 @@ p.on('requestfailed',r=>{if(r.url().split('?')[0]===moduleUrl)loads.push({failed
 const fields=['externaljs','externalcss','js','css','motd','other'];
 const same=(a,b)=>fields.every(k=>a[k]===b[k]);
 const hash=s=>createHash('sha256').update(s).digest('hex');
+const describe=s=>({jsBytes:Buffer.byteLength(s.js),cssBytes:Buffer.byteLength(s.css),jsHash:hash(s.js),cssHash:hash(s.css),motdHash:hash(s.motd),externaljs:s.externaljs===target.externaljs?'target':s.externaljs===manifest.before.externaljs?'original':'unexpected',externalcss:s.externalcss===target.externalcss?'target':s.externalcss===manifest.before.externalcss?'original':'unexpected'});
+const diff=(a,b)=>{const x=JSON.parse(a.other),y=JSON.parse(b.other);return {fields:fields.filter(k=>a[k]!==b[k]),optionKeys:[...new Set([...Object.keys(x),...Object.keys(y)])].filter(k=>JSON.stringify(x[k])!==JSON.stringify(y[k]))}};
 const snapshot=()=>p.evaluate(()=>{const c=window.CHANNEL||{},u=window.CLIENT||{};return {name:c.name,user:u.name,rank:u.rank,logged:!!u.logged_in,connected:!!window.socket?.connected,js:c.js,css:c.css,motd:c.motd,externalcss:c.opts?.externalcss||'',externaljs:c.opts?.externaljs||'',other:JSON.stringify(Object.fromEntries(Object.entries(c.opts||{}).filter(([k])=>!['externaljs','externalcss'].includes(k)).sort(([a],[b])=>a.localeCompare(b))))}});
 const auth=s=>s.name?.toLowerCase()==='roh'&&s.user?.toLowerCase()==='buttocks'&&s.rank>=3&&s.logged&&s.connected;
 async function connect(){
@@ -98,7 +100,8 @@ async function save(from,field,value){
   else socket.emit('setOptions',{[field]:value});
  },{from,field,value});
  await p.waitForFunction(({field,value})=>(field.startsWith('external')?(window.CHANNEL?.opts?.[field]||''):window.CHANNEL?.[field])===value,{field,value},{timeout:20000});
- const actual=await connect();assert.ok(same(actual,{...from,[field]:value}),'Persistence mismatch '+field);
+ const actual=await connect(),expected={...from,[field]:value};
+ if(!same(actual,expected)){console.log('ROH_PERSISTENCE_DIFF '+JSON.stringify({field,...diff(actual,expected),observed:describe(actual)}));throw Error('Persistence mismatch '+field)}
  console.log('ROH_ASSET_WRITE '+field+' verified');return actual;
 }
 async function published(){
@@ -121,7 +124,7 @@ async function runtime(phase,baseline){
   branding:!!window[CHANNEL.name]?.branding,
   macros:document.querySelector('#emotelistbtn')?.textContent.trim(),
   legacy:!!window.CLIENT?.modules,
-  stream:[...document.querySelectorAll('#queue .queue_entry')].some(el=>String(jQuery(el).data('media')?.meta?.embed?.src||'').includes('/tubes/ROH/feed.html'))
+  stream:[...document.querySelectorAll('#queue .queue_entry')].some(el=>{const t=document.createElement('textarea');t.innerHTML=String(jQuery(el).data('media')?.meta?.embed?.src||'');return t.value.includes('/tubes/ROH/feed.html')})
  }));
  assert.ok(visual.logo&&visual.visible&&visual.branding&&visual.macros==='Macros'&&!visual.legacy&&visual.stream,'ROH identity or managed stream regression');
  return {controls,visual};
@@ -140,11 +143,12 @@ try{
   console.log('ROH_PERMANENT_RESULT '+JSON.stringify({status:'already-externalized',localJsBytes:0,localCssBytes:0,...live,fullTubeAcceptance:false,giphy:'pending approved configuration'}));
  }else{
   phase='preflight';
-  assert.equal(hash(before.js),manifest.sourceHashes.js);
-  assert.equal(hash(before.css),manifest.sourceHashes.css);
+  console.log('ROH_RECONCILED_STATE '+JSON.stringify(describe(before)));
+  for(const k of ['js','css']){
+   assert.ok([manifest.before['external'+k],target['external'+k]].includes(before['external'+k]),'Unknown external asset '+k);
+   assert.ok(hash(before[k])===manifest.sourceHashes[k]||(before[k]===''&&before['external'+k]===target['external'+k]),'Unknown inline asset '+k);
+  }
   assert.equal(hash(before.motd),manifest.sourceHashes.motd);
-  assert.equal(before.externaljs,manifest.before.externaljs);
-  assert.equal(before.externalcss,manifest.before.externalcss);
   assert.ok(same(await connect(),before),'Live settings unstable');
   // Original state stays only in the authenticated runner's memory.
   // No private source is committed or logged. Exact original hashes gate the transaction.
@@ -164,7 +168,7 @@ try{
    let now=await connect();assert.ok(now.motd===before.motd&&now.other===before.other&&assetFields.every(k=>now[k]===before[k]||now[k]===target[k]),'Rollback unsafe');
    for(const k of ['js','externaljs','css','externalcss'])if(now[k]!==before[k])now=await save(now,k,before[k]);
    assert.ok(same(await connect(),before),'Rollback state mismatch');console.log('ROH_PERMANENT_ROLLBACK verified');
-  }catch{console.log('ROH_PERMANENT_ROLLBACK unconfirmed')}
+  }catch{const observed=await snapshot().catch(()=>null);console.log('ROH_PERMANENT_ROLLBACK unconfirmed '+JSON.stringify(observed?{...describe(observed),...diff(observed,before)}:{}))}
  }
  process.exitCode=1;
 }finally{await browser.close()}

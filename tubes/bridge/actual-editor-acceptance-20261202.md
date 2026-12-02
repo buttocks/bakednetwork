@@ -49,3 +49,15 @@ WCW and WWF-WWE have repository inline-rules helpers and skin files. Exact sourc
 | boxing | 7548 | 6566 | FAIL; external URLs empty |
 
 WCW and WWF-WWE inline rules JS matches normalized repository source; pinned external CSS at 72a28c8b075659e26dcd91d26f379b3ee460ff1b and cleaned JS at 969cb185f134f7f5a059cf856a5e6b25245ea135. CSS differences cannot be assumed to be whitespace or header patches. Preserve existing code until full reviewed source is available. RetroWrestling uses the same pinned revisions for its respective assets; its repository inline helper is a candidate for comparison, not yet verified. Next five: RetroWrestling source comparison, AJPW, DGalt, LuchaTube, puro. No live writes.
+
+## Batch 7 — run 46956754909
+
+| Channel | Visible CSS bytes | Visible JS bytes | Asset gate |
+|---|---:|---:|---|
+| RetroWrestling | 5001 | 1466 | FAIL; known inline JS matched, CSS not matched |
+| ajpw | unknown | unknown | BLOCKED, visible settings trigger unavailable |
+| DGalt | 6889 | 6568 | FAIL, external URLs empty |
+| luchatube | 16887 | 6660 | FAIL, external URLs empty |
+| puro | 12236 | 6579 | FAIL, external URLs empty |
+
+Next five: Gallios_Lair, grindhouse, joshi2, sumo, Trek. Grindhouse lacks verified backup and is read-only; no migration authorized without that gate. No live writes.

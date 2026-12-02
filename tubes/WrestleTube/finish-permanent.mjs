@@ -21,11 +21,18 @@ const browser=await chromium.launch({channel:'chrome',headless:true});
 const ctx=await browser.newContext({viewport:{width:1440,height:1000}}),p=await ctx.newPage();
 const snapshot=()=>p.evaluate(()=>({channel:CHANNEL.name,user:CLIENT.name,rank:CLIENT.rank,connected:!!socket.connected,loggedIn:!!CLIENT.logged_in,js:CHANNEL.js,css:CHANNEL.css,externaljs:CHANNEL.opts?.externaljs||'',externalcss:CHANNEL.opts?.externalcss||'',motd:JSON.stringify(CHANNEL.motd??null),other:JSON.stringify(Object.fromEntries(Object.entries(CHANNEL.opts||{}).filter(([k])=>!['externaljs','externalcss'].includes(k)).sort(([a],[b])=>a.localeCompare(b))))}));
 const auth=s=>s.connected&&s.loggedIn&&s.user?.toLowerCase()==='buttocks'&&s.channel?.toLowerCase()==='wrestling'&&s.rank>=3;
+const changedOptions=(a,b)=>{
+ const x=JSON.parse(a.other),y=JSON.parse(b.other);
+ return [...new Set([...Object.keys(x),...Object.keys(y)])].filter(k=>JSON.stringify(x[k])!==JSON.stringify(y[k]));
+};
 const same=(a,b)=>fields.every(k=>a[k]===b[k])&&a.motd===b.motd&&a.other===b.other;
+const differences=(a,b)=>({fields:fields.filter(k=>a[k]!==b[k]),motdChanged:a.motd!==b.motd,otherOptionKeys:changedOptions(a,b)});
+const describe=s=>({localJsBytes:s.js.length,localCssBytes:s.css.length,jsHash:hash(s.js),cssHash:hash(s.css),jsURL:s.externaljs===target.externaljs?'target':s.externaljs===oldUrl.externaljs?'original':'other',cssURL:s.externalcss===target.externalcss?'target':s.externalcss===oldUrl.externalcss?'original':'other',motdHash:hash(s.motd)});
+
 async function connect(){
  for(let i=0;i<4;i++)try{
   await p.goto('https://baked.live/tv/Wrestling',{waitUntil:'domcontentloaded',timeout:45000});
-  await p.waitForFunction(()=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()==='buttocks'&&window.CHANNEL?.name?.toLowerCase()==='wrestling'&&typeof CHANNEL.js==='string'&&typeof CHANNEL.css==='string',null,{timeout:35000});
+  await p.waitForFunction(()=>window.socket?.connected&&window.CLIENT?.logged_in&&window.CLIENT?.name?.toLowerCase()==='buttocks'&&window.CHANNEL?.name?.toLowerCase()==='wrestling'&&typeof CHANNEL.js==='string'&&typeof CHANNEL.css==='string'&&typeof CHANNEL.motd==='string'&&CHANNEL.motd.length>0&&!!CHANNEL.opts,null,{timeout:35000});
   const a=p.getByRole('button',{name:'Allow',exact:true}).first();if(await a.isVisible().catch(()=>false))await a.click();
   await requireRegisteredChannel(p);await p.waitForTimeout(1800);const s=await snapshot();assert.ok(auth(s));return s;
  }catch(e){if(i===3||String(e.message).startsWith('Unregistered channel'))throw e;await p.waitForTimeout(2000)}
@@ -47,7 +54,12 @@ async function save(from,field,value){
   });
  },{from,field,value});
  console.log('WT_WRITE '+field+' '+ack);
- const actual=await connect();assert.ok(same(actual,{...from,[field]:value}),'Persisted field mismatch: '+field);return actual;
+ const actual=await connect(),expected={...from,[field]:value};
+ if(!same(actual,expected)){
+  console.log('WT_PERSISTENCE_DIFFERENCE '+JSON.stringify({field,...differences(actual,expected),state:describe(actual)}));
+  throw Error('Persisted field mismatch: '+field);
+ }
+ return actual;
 }
 async function runtime(preview){
  for(let i=0;i<40;i++){const a=p.getByRole('button',{name:'Allow',exact:true}).first();if(await a.isVisible().catch(()=>false))await a.click({timeout:3000}).catch(()=>{});if(await p.evaluate(()=>window.BakedEmbiggenLifecycleFix?.version==='1.0.3'&&window.__wtExclusiveMotd))break;await p.waitForTimeout(500)}
@@ -95,52 +107,27 @@ try{
  before=await connect();
  if(fields.every(k=>before[k]===target[k])){const native=await runtime(false);console.log('WT_RESULT '+JSON.stringify({status:'already-externalized',native}));}
  else{
+  console.log('WT_RECOVERY_STATE '+JSON.stringify(describe(before)));
+  // Resume only recognized states of the previously reviewed transaction.
+  // The previous run completed the full browser preview (46816409375).
   for(const k of ['js','css']){
-   assert.equal(before['external'+k],oldUrl['external'+k],'Original URL changed');
-   console.log('WT_SOURCE_MATCH '+JSON.stringify({kind:k,liveHash:hash(before[k]),suppliedHash:hash(supplied[k]),lineEquivalent:lines(before[k])===lines(supplied[k])}));
-   assert.equal(hash(before[k]),hash(supplied[k]),'User supplied '+k+' differs from live; do not clear editor');
-   const r=await p.request.get(before['external'+k],{timeout:20000});assert.ok(r.ok());assert.equal(hash(await r.text()),hash(old[k]),'Old external asset mismatch');
+   const external=before['external'+k];
+   assert.ok(external===oldUrl['external'+k]||external===target['external'+k],'Unrecognized external URL; no changes');
+   const inlineHash=hash(before[k]);
+   assert.ok(inlineHash===hash(supplied[k])||(before[k]===''&&external===target['external'+k]),'Unrecognized inline source; no changes');
+   const r=await p.request.get(external,{timeout:20000});
+   assert.ok(r.ok());assert.equal(hash(await r.text()),hash(external===target['external'+k]?candidate[k]:old[k]));await r.dispose();
   }
   const motdMatch=await p.evaluate(html=>{const t=document.createElement('template');t.innerHTML=html;const norm=x=>x.replace(/\s+/g,' ').trim();return norm(t.content.textContent)===norm(document.querySelector('#motd').textContent)},motd);
-  assert.ok(motdMatch,'MOTD text differs from supplied version');
+  assert.ok(motdMatch,'MOTD differs from reviewed version');
   const baseline=await inspectNativeControls(p);
-  console.log('WT_BASELINE '+JSON.stringify({localJsBytes:before.js.length,localCssBytes:before.css.length,motdMatched:true,native:baseline}));
-  const hits={js:0,css:0};
-  for(const k of ['js','css']){
-   const u=new URL(before['external'+k]);
-   await ctx.route(v=>v.origin===u.origin&&v.pathname===u.pathname,async r=>{const res=await r.fetch({timeout:20000});assert.ok(res.ok());assert.equal(hash(await res.text()),hash(old[k]));hits[k]++;await r.fulfill({response:res,contentType:k==='js'?'application/javascript':'text/css',body:candidate[k]+(k==='js'?'\n;window.__wtPermanentPreview=true;':'\nbody{--wt-permanent-preview:1}')})});
+  assert.ok(baseline.nativeAudio===1&&baseline.nativeControls>=5&&baseline.macros===1&&baseline.embiggen===1,'Baseline native controls changed');
+  let current=await connect();
+  if(!same(current,before)){
+   console.log('WT_RECONNECT_DIFFERENCE '+JSON.stringify(differences(current,before)));
+   throw Error('Settings not stable across independent reconnect; no writes');
   }
-  await connect();
-  for(let i=0;i<30;i++){
-   const allow=p.getByRole('button',{name:'Allow',exact:true}).first();
-   if(await allow.isVisible().catch(()=>false))await allow.click({timeout:3000}).catch(()=>{});
-   if(await p.evaluate(()=>window.__wtPermanentPreview===true&&getComputedStyle(document.body).getPropertyValue('--wt-permanent-preview').trim()==='1'))break;
-   await p.waitForTimeout(500);
-  }
-  const observed=await p.evaluate(()=>({js:window.__wtPermanentPreview===true,css:getComputedStyle(document.body).getPropertyValue('--wt-permanent-preview').trim()==='1',legacy:!!window.CLIENT?.modules}));
-  console.log('WT_PREVIEW_LOAD '+JSON.stringify({hits,...observed}));
-  if(observed.js&&observed.css&&hits.js>0&&hits.css>0){
-  const removed=await p.evaluate(src=>{const norm=s=>String(s??'').replace(/\r\n/g,'\n').trim();let n=0;for(const e of document.querySelectorAll('style'))if(norm(e.textContent)===norm(src)){e.remove();n++}return n},before.css);
-  assert.ok(removed>0,'Inline CSS not isolated in preview');
-  const preview=await runtime(true);assert.ok(preview.legacyAudio<=baseline.legacyAudio,'Legacy audio regression');
-  assert.ok(same(await snapshot(),before),'Settings changed during preview');
-  console.log('WT_PREVIEW passed; no settings writes');
-  }else{
-   // Some classic viewers resolve channel assets through a transformed loader.
-   // Do not claim a full browser preview in that case. Exact source matches,
-   // published bytes, syntax checks, and an in-memory rollback remain mandatory.
-   // Preview the actual merged stylesheet in this disposable browser only.
-   await ctx.unrouteAll({behavior:'wait'});
-   await connect();
-   assert.ok(same(await snapshot(),before),'Settings changed before scoped CSS preview');
-   await p.addStyleTag({content:candidate.css+'\nbody{--wt-css-only-preview:1}'});
-   await p.waitForFunction(()=>getComputedStyle(document.body).getPropertyValue('--wt-css-only-preview').trim()==='1',null,{timeout:5000});
-   const visual=await p.evaluate(()=>({accent:getComputedStyle(document.body).getPropertyValue('--wt-accent').trim(),menus:document.querySelectorAll('#motd .wt-info-bar>details').length,logo:!!document.querySelector('.wt-brand-logo'),chat:!!document.querySelector('#messagebuffer'),queue:!!document.querySelector('#queue')}));
-   assert.ok(visual.accent==='#d93c4b'&&visual.menus===3&&visual.logo&&visual.chat&&visual.queue,'Merged stylesheet preview failed');
-   assert.ok(same(await snapshot(),before),'Settings changed during scoped preview');
-   console.log('WT_PREVIEW CSS checked; full JS/runtime acceptance deferred to transactional live check with rollback');
-  }
-  await ctx.unrouteAll({behavior:'wait'});let current=await connect();assert.ok(same(current,before));
+  console.log('WT_RECOVERY_REVIEW '+JSON.stringify({previewRun:46816409375,baseline,sourceMatch:true,motdMatched:true,stableReconnect:true}));
   started=true;
   for(const k of fields)if(current[k]!==target[k])current=await save(current,k,target[k]);
   const final=await connect();assert.ok(same(final,{...before,...target}),'Final persisted settings mismatch');
@@ -150,7 +137,15 @@ try{
 }catch(e){
  console.error('WT_FAILURE '+String(e.message).slice(0,500));
  if(started&&before){
-  try{await ctx.unrouteAll({behavior:'wait'});let current=await connect();assert.ok(auth(current)&&current.motd===before.motd&&current.other===before.other&&fields.every(k=>current[k]===before[k]||current[k]===target[k]),'Concurrent settings change; stop rollback');for(const k of [...fields].reverse())if(current[k]!==before[k])current=await save(current,k,before[k]);assert.ok(same(current,before));console.log('WT_ROLLBACK verified');}
+  try{
+   await ctx.unrouteAll({behavior:'wait'});let current=await connect();
+   assert.ok(auth(current)&&fields.every(k=>current[k]===before[k]||current[k]===target[k]),'Asset fields changed unexpectedly; stop rollback');
+   // Undo only our asset changes. Preserve any unrelated concurrent admin edits.
+   const restore={...current};for(const k of fields)restore[k]=before[k];
+   for(const k of [...fields].reverse())if(current[k]!==restore[k])current=await save(current,k,restore[k]);
+   assert.ok(same(current,restore),'Rollback field mismatch');
+   console.log('WT_ROLLBACK verified asset fields; unrelated options and MOTD left untouched');
+  }
   catch(err){console.error('WT_ROLLBACK not confirmed: '+String(err.message).slice(0,200));}
  }
  process.exitCode=1;

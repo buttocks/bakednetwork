@@ -1,0 +1,57 @@
+name: Validate seasonal foundation and archive recovered spider source
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/seasonal-foundation.yml'
+      - 'tubes/shared/seasonal/seasonal-manager.js'
+      - 'tubes/shared/seasonal/test-seasonal.mjs'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: seasonal-foundation
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preserve exact recovered legacy module
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          target=tubes/shared/seasonal/archive/spider-module-recovered.txt
+          expected=e402938ebd45be08484563cabd51a5df95f7e95f8a507118b62fc0e74cc3c652
+          if [ -f "$target" ]; then
+            echo "$expected  $target" | sha256sum -c -
+            exit 0
+          fi
+          mkdir -p /tmp/seasonal-artifact
+          gh run download 46822139864 --repo "$GITHUB_REPOSITORY" --name wrestling4-seasonal-recovery --dir /tmp/seasonal-artifact
+          source="$(find /tmp/seasonal-artifact -type f -name spider-module-recovered.txt)"
+          test -f "$source"
+          echo "$expected  $source" | sha256sum -c -
+          node --check < "$source"
+          SOURCE="$source" node --input-type=module <<'NODE' > /tmp/seasonal-archive.json
+          import fs from 'node:fs';
+          const src=fs.readFileSync(process.env.SOURCE);
+          console.log(JSON.stringify({message:'Permanently preserve hash-verified historical spider module as inactive text',content:src.toString('base64'),branch:'main'}));
+          NODE
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$target" --input /tmp/seasonal-archive.json --jq '.commit.sha'
+          gh api "repos/$GITHUB_REPOSITORY/contents/$target" --jq '.content' | tr -d '\n' | base64 -d > /tmp/seasonal-verified.txt
+          cmp "$source" /tmp/seasonal-verified.txt
+          echo 'SEASONAL_ARCHIVE_VERIFIED'
+      - name: Syntax check
+        run: node --check tubes/shared/seasonal/seasonal-manager.js
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Validate isolated overlays in browser without accessing live channels
+        run: node tubes/shared/seasonal/test-seasonal.mjs

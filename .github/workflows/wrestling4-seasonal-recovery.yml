@@ -68,29 +68,32 @@ jobs:
               }
               assert.ok(siblings.every(x=>x.js===siblings[0].js&&x.css===''&&x.externaljs===siblings[0].externaljs&&x.externalcss===siblings[0].externalcss),'Sibling baseline mismatch');
               const v=await visit('Wrestling4');
-              const before=v.before,base=siblings[0].js;
+              const before=v.before;
               assert.equal(hash(before.js),expected,'Wrestling4 script changed since audit');
               assert.equal(before.css,'');assert.equal(before.externalcss,siblings[0].externalcss);assert.equal(before.externaljs,siblings[0].externaljs);
-              assert.equal(base.length,5982);assert.equal(before.js.length,7765);
-              let start=0;while(start<base.length&&base[start]===before.js[start])start++;
-              const end=start+before.js.length-base.length;
-              const added=before.js.slice(start,end);
-              assert.equal(before.js.slice(0,start)+before.js.slice(end),base,'Not a single exact insertion; no changes');
-              assert.ok(/spider/i.test(added),'Extra source not identified as spider effect');
-              assert.ok(!/password|api[_-]?key|access[_-]?token|authorization|document\.cookie|localStorage|sessionStorage|<\?php/i.test(added),'Archive requires manual privacy review');
+              const added='spider:{active:1,rank:1,url:"https://resources.pink.horse/js/module_spider.js",done:true}';
+              const disabled=added.replace('active:1','active:0');
+              assert.equal(before.js.split(added).length,2,'Expected exactly one enabled spider loader');
+              assert.ok(siblings.every(x=>!x.js.includes(added)),'Spider loader also enabled in sibling');
+              const base=before.js.replace(added,disabled);
               new Function(base);new Function(before.js);
               await fs.mkdir(dir,{recursive:true});
               await fs.writeFile(dir+'/original.js',before.js);
               await fs.writeFile(dir+'/clean.js',base);
-              await fs.writeFile(dir+'/seasonal-spider-original.txt',added);
-              await fs.writeFile(dir+'/manifest.json',JSON.stringify({source:'Wrestling4 internal JavaScript',originalHash:hash(before.js),cleanHash:hash(base),isolatedHash:hash(added),start,end,bytes:added.length,externaljs:before.externaljs,externalcss:before.externalcss,motdHash:hash(before.motd),backgroundReference:/background|\.css\(|\.css\s*=|url\(/i.test(added)},null,2));
-              console.log('WT4_CAPTURE '+JSON.stringify({bytes:added.length,hash:hash(added),backgroundReference:/background|\.css\(|url\(/i.test(added),singleExactInsertion:true,siblingMatch:true}));
+              await fs.writeFile(dir+'/seasonal-spider-original.txt',added+'\n');
+              let sourceAvailable=false,sourceHash=null;
+              try{
+                const res=await fetch('https://resources.pink.horse/js/module_spider.js',{signal:AbortSignal.timeout(12000)});
+                if(res.ok){const body=await res.text();if(body.length>0&&body.length<=250000&&!/^\s*</.test(body)&&!/password|api[_-]?key|access[_-]?token|authorization|document\.cookie/i.test(body)){new Function(body);await fs.writeFile(dir+'/spider-module-recovered.txt',body);sourceAvailable=true;sourceHash=hash(body)}}
+              }catch{}
+              await fs.writeFile(dir+'/manifest.json',JSON.stringify({source:'Wrestling4 internal JavaScript',originalHash:hash(before.js),cleanHash:hash(base),isolatedHash:hash(added),externaljs:before.externaljs,externalcss:before.externalcss,motdHash:hash(before.motd),sourceAvailable,sourceHash,change:'One active flag changed from 1 to 0; all other code preserved'},null,2));
+              console.log('WT4_CAPTURE '+JSON.stringify({loaderArchived:true,sourceAvailable,sourceHash,onlyActiveFlagChanged:true}));
               await v.context.close();
             }else if(mode==='clean'){
               const original=await fs.readFile(dir+'/original.js','utf8'),base=await fs.readFile(dir+'/clean.js','utf8'),manifest=JSON.parse(await fs.readFile(dir+'/manifest.json','utf8'));
               assert.equal(hash(original),expected);assert.equal(hash(base),manifest.cleanHash);
               const v=await visit('Wrestling4');const {p,before,snap,connect}=v;
-              assert.equal(before.js,original);assert.equal(before.css,'');assert.equal(before.externaljs,manifest.externaljs);assert.equal(before.externalcss,manifest.externalcss);assert.equal(hash(before.motd),manifest.motdHash);
+              assert.ok(before.js===original,'Original JavaScript changed');assert.equal(before.css,'');assert.equal(before.externaljs,manifest.externaljs);assert.equal(before.externalcss,manifest.externalcss);assert.equal(hash(before.motd),manifest.motdHash);
               const native=await inspectNativeControls(p);
               assert.ok(native.nativeAudio===1&&native.nativeControls>=5&&native.macros===1&&native.embiggen===1);
               const save=async(from,js)=>{
@@ -102,9 +105,10 @@ jobs:
                 const final=await save(before,base);
                 const controls=await inspectNativeControls(p);
                 assert.ok(controls.nativeAudio===native.nativeAudio&&controls.nativeControls>=native.nativeControls&&controls.macros===native.macros&&controls.embiggen===native.embiggen);
-                assert.equal(hash(final.js),manifest.cleanHash);assert.ok(!/spider/i.test(final.js));
+                assert.equal(hash(final.js),manifest.cleanHash);assert.ok(!/spider:\{active:1/.test(final.js)&&/spider:\{active:0/.test(final.js));
+                const loaderActive=await p.evaluate(()=>window.CLIENT?.modules?.modules?.spider?.active??0);assert.ok(!loaderActive,'Spider loader still enabled');
                 const visual=await p.evaluate(()=>Object.fromEntries(['#chatwrap','#messagebuffer','#userlist'].map(s=>{const e=document.querySelector(s);return [s,e?getComputedStyle(e).backgroundImage:null]})));
-                console.log('WT4_CLEAN '+JSON.stringify({status:'live-verified',internalJsBytes:final.js.length,spiderCodeRemoved:true,chatBackgrounds:visual,controls,playlistWrites:0}));
+                console.log('WT4_CLEAN '+JSON.stringify({status:'live-verified',internalJsBytes:final.js.length,spiderLoaderDisabled:true,otherCodePreserved:true,chatBackgrounds:visual,controls,playlistWrites:0}));
               }catch(e){
                 const current=await connect();
                 assert.ok(keys.filter(k=>k!=='js').every(k=>current[k]===before[k])&&(current.js===base||current.js===original),'Unrecognized state; no rollback write');
@@ -120,7 +124,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: wrestling4-seasonal-recovery
-          path: wt4-recovery/
+          path: |
+            wt4-recovery/seasonal-spider-original.txt
+            wt4-recovery/spider-module-recovered.txt
+            wt4-recovery/manifest.json
           retention-days: 90
           if-no-files-found: error
       - name: Preserve inactive seasonal source in repository
@@ -130,7 +137,7 @@ jobs:
           node --input-type=module <<'NODE' > /tmp/wt4-archive.json
           import fs from 'node:fs';
           const src=fs.readFileSync('wt4-recovery/seasonal-spider-original.txt');
-          console.log(JSON.stringify({message:'Archive inactive Wrestling4 spider seasonal effect for future reuse',content:src.toString('base64'),branch:'main'}));
+          console.log(JSON.stringify({message:'Archive original Wrestling4 spider module configuration for seasonal reuse',content:src.toString('base64'),branch:'main'}));
           NODE
           gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/tubes/shared/seasonal/archive/wrestling4-spider-original.txt" --input /tmp/wt4-archive.json --jq '.commit.sha'
           gh api "repos/${GITHUB_REPOSITORY}/contents/tubes/shared/seasonal/archive/wrestling4-spider-original.txt" --jq '.content' | tr -d '\n' | base64 -d > /tmp/wt4-archived.txt

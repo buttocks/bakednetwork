@@ -1,8 +1,8 @@
 import fs from 'node:fs/promises';
 import {chromium} from 'playwright';
 import {requireRegisteredChannel} from './registration-guard.mjs';
-const targets=['WCW','WWF-WWE','RetroWrestling','NJPW','boxing'];
-const reviewedCandidates={WCW:'tubes/WCW', 'WWF-WWE':'tubes/WWE-WWF'};
+const targets=['RetroWrestling','ajpw','DGalt','luchatube','puro'];
+const reviewedCandidates={RetroWrestling:'tubes/RetroWrestling'};
 const host='https://buttocks.github.io/bakednetwork/';
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const rows=[];

@@ -37,3 +37,15 @@ Repository review: DDT, DragonGate, Indies and Joshi directories contain header 
 | WWF-WWE | 4684 | 1505 | FAIL, both external URLs noncanonical |
 
 WCW and WWF-WWE have repository inline-rules helpers and skin files. Exact source match is not yet established. The next comparison checks only known repository inline-rules files against the visible owner editors and identifies commit-pinned public repository URLs. No source export. Next five: WCW and WWF-WWE source comparison, RetroWrestling, NJPW, boxing. No live writes.
+
+## Batch 6 — run 46954113496
+
+| Channel | Visible CSS bytes | Visible JS bytes | Asset gate |
+|---|---:|---:|---|
+| WCW | 3576 | 1053 | FAIL; known inline JS matched, CSS not matched |
+| WWF-WWE | 4684 | 1505 | FAIL; known inline JS matched, CSS not matched |
+| RetroWrestling | 5001 | 1466 | FAIL; pinned external repository sources identified |
+| NJPW | 11313 | 6511 | FAIL; external URLs empty |
+| boxing | 7548 | 6566 | FAIL; external URLs empty |
+
+WCW and WWF-WWE inline rules JS matches normalized repository source; pinned external CSS at 72a28c8b075659e26dcd91d26f379b3ee460ff1b and cleaned JS at 969cb185f134f7f5a059cf856a5e6b25245ea135. CSS differences cannot be assumed to be whitespace or header patches. Preserve existing code until full reviewed source is available. RetroWrestling uses the same pinned revisions for its respective assets; its repository inline helper is a candidate for comparison, not yet verified. Next five: RetroWrestling source comparison, AJPW, DGalt, LuchaTube, puro. No live writes.

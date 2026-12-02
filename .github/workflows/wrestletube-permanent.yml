@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/wrestletube-permanent.yml']
+    paths: ['.github/workflows/wrestletube-permanent.yml','tubes/WrestleTube/finish-permanent.mjs']
 permissions:
   contents: read
 concurrency:

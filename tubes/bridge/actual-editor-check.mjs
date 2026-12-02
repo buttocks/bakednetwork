@@ -41,7 +41,7 @@ try{
     const pattern=key==='js'?/\b(?:js|javascript|java script)\b/i:/\b(?:css|stylesheet|style sheet)\b/i;
     const matches=choices.filter(x=>pattern.test(x.label)||pattern.test(x.target||''));
     if(matches.length!==1)throw Error('Editor menu item not uniquely identified');
-    const selected=items.filter({hasText:new RegExp('^'+matches[0].label.replace(/[.*+?^${}()|[\]\\]/g,'\\const selected=items.filter({hasText:matches[0].label});')+'
+    const selected=menu.getByText(matches[0].label,{exact:true});
     if(await selected.count()!==1)throw Error('Editor menu item ambiguous');
     await selected.click({timeout:5000});
     await p.waitForTimeout(3000);

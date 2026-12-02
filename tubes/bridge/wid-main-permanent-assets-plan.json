@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "channels": [
+    {
+      "channel": "WID",
+      "before": {
+        "js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "css": "a1a6efd2da886bd56a958ff18ead0fb901cdae230524ecc89ceafb56bf20e507",
+        "externaljs": "https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@969cb185f134f7f5a059cf856a5e6b25245ea135/tubes/bridge/cleaned-loaders/wid.js",
+        "externalcss": "https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@449b0ca386f28e74287684899a7ddc54d8d23a2a/wid/v3/wid-v3.css?utm_source=chatgpt.com",
+        "externaljsHash": "856d1c38554400329da397cec8a829424758ba0d55f9e63c28cf2f9828d3b33c",
+        "externalcssHash": "9a91a5296a41baefbe00bddc0a7f3ed21fa0dd0d1b02eba22ef4a5dc7774e937"
+      },
+      "assets": {
+        "js": "tubes/WID/wid-live.js",
+        "css": "tubes/WID/wid-live.css"
+      },
+      "assetHashes": {
+        "js": "880fce264008a24f75dec81afd39377dd0ccef955cb18cd5b1ccc6145f789237",
+        "css": "b4c09591162564af8600d7ae6b5241deb2e188292a014306da67d9ec546c3f45"
+      },
+      "backups": {
+        "css": "tubes/WID/reviewed-public-originals/channel.css"
+      },
+      "runtime": "wid-main-asset-switch",
+      "previewRun": 46791697964
+    }
+  ]
+}

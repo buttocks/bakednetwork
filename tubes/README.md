@@ -94,3 +94,7 @@ A header-only import or external-JS-only repair is interim, not a completed migr
 ### Native controls completion gate (all managed tubes)
 
 One native Audio notifications section in Channel Control; no legacy Audio Notifications Settings section or staged legacy AudioNoticeControls, and no duplicate notification handlers from legacy modules. Keep one native Embiggen and one Macros button. Do not hide duplicates with CSS or remove the native controls. Include already migrated channels in the read-only audit; a blocked or unverified channel is not a pass. Apply the shared native-control gate before accepting any permanent migration, and preserve channel-specific functions independently of the legacy loader.
+
+### WID main independent asset switch
+
+The exact WID main candidate passed its external-only browser preview, including native current-item scrolling, three Embiggen cycles, normal Macros and House Rules geometry at 1440/900/390 px (run 46791697964). The remaining inherited audio panel is independent of the channel asset migration. The scoped WID main transaction may persist the reviewed external assets and clear the backed-up local editors, provided all channel-specific runtime checks pass and the native audio panel is intact with no increase in legacy panels. Any regression rolls back the four settings. A successful asset switch with inherited audio still present is explicitly reported `external-assets-verified-audio-blocked`, not a completed migration. The general completion gate remains unchanged for all other tubes.

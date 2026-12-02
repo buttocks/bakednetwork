@@ -3,10 +3,12 @@ import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
 import {requireRegisteredChannel} from './registration-guard.mjs';
 import {verifyWidRuntime} from './verify-wid-runtime.mjs';
-import {requireNativeControls} from './native-control-gate.mjs';
+import {requireNativeControls,inspectNativeControls} from './native-control-gate.mjs';
 
 const registry=JSON.parse(await fs.readFile('tubes/channels.json','utf8')).channels;
-const plan=JSON.parse(await fs.readFile(process.argv.includes('--wid-variants')?'tubes/bridge/wid-permanent-assets-plan.json':'tubes/bridge/permanent-assets-plan.json','utf8'));
+const widMain=process.argv.includes('--wid-main-assets');
+const plan=JSON.parse(await fs.readFile(widMain?'tubes/bridge/wid-main-permanent-assets-plan.json':process.argv.includes('--wid-variants')?'tubes/bridge/wid-permanent-assets-plan.json':'tubes/bridge/permanent-assets-plan.json','utf8'));
+if(widMain&&!(plan.channels.length===1&&plan.channels[0].channel==='WID'&&plan.channels[0].runtime==='wid-main-asset-switch'&&plan.channels[0].previewRun===46791697964))throw Error('Unreviewed WID main plan');
 const host='https://buttocks.github.io/bakednetwork/';
 const norm=s=>String(s??'').replace(/\r\n/g,'\n').trim();
 const hash=s=>createHash('sha256').update(norm(s)).digest('hex');
@@ -66,7 +68,8 @@ async function reload(slug){
 }
 async function source(url){
  const u=new URL(url,'https://baked.live');
- check(u.protocol==='https:'&&!u.username&&!u.password&&!u.search&&!u.hash,'Unreviewed external URL');
+ const reviewedWIDQuery=widMain&&u.href===plan.channels[0].before.externalcss&&u.search==='?utm_source=chatgpt.com';
+ check(u.protocol==='https:'&&!u.username&&!u.password&&(!u.search||reviewedWIDQuery)&&!u.hash,'Unreviewed external URL');
  check((u.hostname==='buttocks.github.io'&&u.pathname.startsWith('/bakednetwork/'))||(u.hostname==='cdn.jsdelivr.net'&&/^\/gh\/buttocks\/bakednetwork(?:@[^/]+)?\//.test(u.pathname))||(u.hostname==='raw.githubusercontent.com'&&u.pathname.startsWith('/buttocks/bakednetwork/'))||(u.hostname==='baked.live'&&/^\/(?:js|css)\/channel-loaders\/[a-f0-9]{64}\.(?:js|css)$/.test(u.pathname)),'Unapproved external host/path');
  const r=await page.request.get(u.href,{timeout:20000,maxRedirects:0});
  try{check(r.ok(),'External source unavailable');return await r.text()}finally{await r.dispose()}
@@ -101,6 +104,13 @@ async function save(slug,from,field,value){
  check(!differences.length,'Persisted setting mismatch for '+field+'; differing fields: '+differences.join(',')+'; event: '+eventResult);
  return actual
 }
+async function widMainAcceptance(entry,target,baseline){
+ await verifyWidRuntime(page,entry,target);
+ const native=await inspectNativeControls(page);
+ check(native.nativeAudio===1&&native.nativeControls>=5&&native.macros===1&&native.embiggen===1&&!native.legacyLoader,'WID native control regression');
+ check(native.legacyAudio===0||(baseline&&baseline.legacyAudio>=native.legacyAudio&&native.nativeControls>=baseline.nativeControls),'WID audio regression');
+ return {channel:entry.channel,status:native.legacyAudio===0?'settings-verified':'external-assets-verified-audio-blocked',runtime:'verified-except-inherited-audio',fullyMigrated:native.legacyAudio===0,localJsBytes:0,localCssBytes:0,externaljs:target.externaljs,externalcss:target.externalcss,native};
+}
 async function run(entry){
  const slug=entry.channel;
  check(!denied.has(slug.toLowerCase()),'Excluded channel');
@@ -127,7 +137,10 @@ async function run(entry){
   }
  }
  check(auth(before,slug),'Admin not verified');
+ const audioBaseline=widMain?await inspectNativeControls(page):null;
+ if(widMain)check(audioBaseline.nativeAudio===1&&audioBaseline.nativeControls>=5,'WID baseline native audio unavailable');
  if(fields.every(k=>before[k]===target[k])){
+  if(widMain)return widMainAcceptance(entry,target,audioBaseline);
   if(entry.runtime==='wid-variant')await verifyWidRuntime(page,entry,target);
   await requireNativeControls(page,slug);
   return {channel:slug,status:'already-migrated',runtime:entry.runtime==='wid-variant'?'verified':'not-checked'};
@@ -147,6 +160,7 @@ async function run(entry){
   for(const k of fields)if(now[k]!==target[k]){started=true;now=await save(slug,now,k,target[k]);}
   const final=await reload(slug);
   check(same(final,{...before,...target}),'Final configuration mismatch');
+  if(widMain)return await widMainAcceptance(entry,target,audioBaseline);
   if(entry.runtime==='wid-variant')await verifyWidRuntime(page,entry,target);
   await requireNativeControls(page,slug);
   return {channel:slug,status:'settings-verified',runtime:entry.runtime==='wid-variant'?'verified':'visual/feature checks still required'};

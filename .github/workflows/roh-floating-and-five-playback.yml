@@ -1,0 +1,54 @@
+name: ROH header and five-tube playback acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/roh-floating-and-five-playback.yml','tubes/ROH/finish-floating.mjs','tubes/ROH/permanent/roh-live-floating.css']
+permissions:
+  contents: read
+concurrency:
+  group: baked-skin-review
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      RDH_OWNER_PASSWORD: ${{ secrets.RDH_OWNER_PASSWORD }}
+      BAKED_TEST_BROWSER: chrome
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check tubes/ROH/finish-floating.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Wait for exact ROH stylesheet publication
+        run: |
+          for attempt in {1..30}; do
+            if curl -fsS --max-time 15 https://buttocks.github.io/bakednetwork/tubes/ROH/permanent/roh-live-floating.css -o /tmp/roh.css && cmp -s /tmp/roh.css tubes/ROH/permanent/roh-live-floating.css; then exit 0; fi
+            sleep 15
+          done
+          exit 1
+      - name: ROH live header repair and acceptance
+        run: node tubes/ROH/finish-floating.mjs
+      - name: Verify registered managed feeds without editing queues
+        if: always()
+        run: |
+          mkdir -p batch-playback
+          result=0
+          for feed in mtv shoot njpwalt nwa-tna nwa-tna-early roh; do
+            echo "FEED_ACCEPTANCE $feed"
+            BAKED_TEST_FEED="$feed" BAKED_TEST_EMBED=standard node tubes/feeds/test-browser.mjs || result=1
+            if [ -f feed-browser-results.json ]; then mv feed-browser-results.json "batch-playback/$feed.json"; fi
+            sleep 5
+          done
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: batch-playback-report
+          path: batch-playback
+          if-no-files-found: warn

@@ -67,7 +67,6 @@ body.youtube-mode.overlay-idle #menu-reveal:hover,body.youtube-mode.overlay-idle
 <div class="overlay-hotspot" id="hotspot-bottom" aria-hidden="true"></div>
 <script>
 if(new URLSearchParams(location.search).get('channel')==='nwa-tna-early'){
-  document.querySelector('#guide footer').textContent='Dailymotion, Internet Archive and official YouTube programming. Times shown locally. Provider ads and playback restrictions may apply.';
   const script=document.createElement('script');script.src='./player-core-asylum.js?v=dm-pilot-1';document.body.append(script);
 }else{
   const script=document.createElement('script');script.src='../feeds/player-core-mixed.js?mix=three-way-20261128';document.body.append(script);

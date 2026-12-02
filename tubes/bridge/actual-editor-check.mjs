@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import {chromium} from 'playwright';
 import {requireRegisteredChannel} from './registration-guard.mjs';
-const targets=['RDH','ddt','DG','indies','joshi'];
+const targets=['joshi','Noah','rizin','WCW','WWF-WWE'];
 const host='https://buttocks.github.io/bakednetwork/';
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const rows=[];
@@ -18,7 +18,9 @@ try{
    const allow=p.getByRole('button',{name:'Allow',exact:true}).first();if(await allow.isVisible().catch(()=>false))await allow.click({timeout:5000});await p.waitForTimeout(5000);
    const modal=p.locator('.modal:visible').filter({hasText:'Channel Settings'});
    if(!await modal.count()){
-    if(!await clickExact(p,'Mod Menu'))throw Error('Mod Menu not found');
+    let opened=false;
+    for(const name of ['Mod Menu','Channel Settings']){if(await clickExact(p,name)){opened=true;break}}
+    if(!opened){row.reason='Visible settings trigger unavailable';throw Error(row.reason)}
     await p.waitForTimeout(1000);
     if(!await modal.count())await clickExact(p,'Channel Settings');
    }

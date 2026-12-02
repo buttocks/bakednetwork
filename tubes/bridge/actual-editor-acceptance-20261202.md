@@ -13,3 +13,15 @@ Evidence: GitHub Actions run 46950022739. Read-only; zero writes.
 ROH's visible editor result agrees with the runtime state in this run. Numbered WrestleTube variants are blocked pending reviewed exact JS sources; equal lengths do not prove identical contents. No source export, settings or queue writes. This is the asset gate only, not full tube acceptance.
 
 Next batch: RDH, ddt, DG, indies, joshi. Verify actual editor fields before deciding migration work. Keep numbered variants blocked rather than clearing unknown code.
+
+## Batch 4 — run 46951029190
+
+| Channel | Visible CSS bytes | Visible JS bytes | Asset gate |
+|---|---:|---:|---|
+| RDH | 0 | 0 | PASS, both canonical live assets |
+| ddt | 18201 | 6643 | FAIL, both external URLs empty |
+| DG | 7075 | 6569 | FAIL, both external URLs empty |
+| indies | 6502 | 6619 | FAIL, both external URLs empty |
+| joshi | unknown | unknown | BLOCKED, visible settings trigger unavailable |
+
+Repository review: DDT, DragonGate, Indies and Joshi directories contain header fragments and deployment scripts, not reviewed complete matching CSS/JS asset pairs. Do not replace the full skins with header-only files. Full migration is blocked pending reviewed matching sources. Next five checks: joshi (retry visible settings trigger), Noah, rizin, WCW, WWF-WWE. WCW and WWF-WWE have existing skin assets to evaluate against the results. No live writes.

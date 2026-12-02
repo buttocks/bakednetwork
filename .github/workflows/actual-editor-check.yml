@@ -32,3 +32,5 @@ jobs:
           path: actual-editor-check.json
 
 # Require positive identification of both visible editors; runtime state is not sufficient.
+
+# Remove trailing malformed selector fragment before live read-only test.

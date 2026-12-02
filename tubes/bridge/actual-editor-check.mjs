@@ -60,22 +60,3 @@ try{
 }finally{await browser.close()}
 await fs.writeFile('actual-editor-check.json',JSON.stringify(rows,null,2));
 if(rows.some(x=>x.status!=='ui-external-only-confirmed'))process.exitCode=1;
-,'i')});
-    if(await selected.count()!==1)throw Error('Editor menu item ambiguous');
-    await selected.click({timeout:5000});
-    await p.waitForTimeout(3000);
-    row.editors[key]=await m.evaluate((e,label)=>{
-     const heading=[...e.querySelectorAll('h1,h2,h3,h4,h5,h6')].find(x=>x.textContent.trim().toLowerCase()===label.toLowerCase()&&x.getClientRects().length);
-     const boxes=[...e.querySelectorAll('textarea')].filter(x=>x.getClientRects().length);
-     return {heading:!!heading,count:boxes.length,bytes:boxes.length===1?new TextEncoder().encode(boxes[0].value).length:null};
-    },label);
-   }
-   row.runtime=await p.evaluate(()=>({jsBytes:typeof CHANNEL.js==='string'?new TextEncoder().encode(CHANNEL.js).length:null,cssBytes:typeof CHANNEL.css==='string'?new TextEncoder().encode(CHANNEL.css).length:null}));
-   row.status=['js','css'].every(k=>row.editors[k]?.heading&&row.editors[k].count===1&&row.editors[k].bytes===0)&&Object.values(row.external).every(x=>x.found&&x.approvedPath)?'ui-external-only-confirmed':'ui-mismatch-or-incomplete';
-  }catch(e){row.reason=String(e.message).split('\n')[0].slice(0,120)}
-  finally{await ctx.close()}
-  rows.push(row);console.log('ACTUAL_EDITOR_CHECK '+JSON.stringify(row));await new Promise(r=>setTimeout(r,5000));
- }
-}finally{await browser.close()}
-await fs.writeFile('actual-editor-check.json',JSON.stringify(rows,null,2));
-if(rows.some(x=>x.status!=='ui-external-only-confirmed'))process.exitCode=1;

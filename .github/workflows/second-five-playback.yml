@@ -1,0 +1,36 @@
+name: Second five tube playback observation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/second-five-playback.yml','tubes/bridge/second-five-playback.mjs','tubes/feeds/verify-wid-decoded.mjs']
+permissions:
+  contents: read
+concurrency:
+  group: baked-skin-review
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      RDH_OWNER_PASSWORD: ${{ secrets.RDH_OWNER_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check tubes/bridge/second-five-playback.mjs && node --check tubes/feeds/verify-wid-decoded.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: node tubes/bridge/second-five-playback.mjs
+      - if: always()
+        run: node tubes/feeds/verify-wid-decoded.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: second-five-playback
+          path: |
+            second-batch-playback.json
+            wid-decoded-results.json

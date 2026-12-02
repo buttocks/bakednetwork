@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import {chromium} from 'playwright';
 import {requireRegisteredChannel} from './registration-guard.mjs';
-const targets=['roh','wrestling2','wrestling3','Wrestling4','wrestling5'];
+const targets=['RDH','ddt','DG','indies','joshi'];
 const host='https://buttocks.github.io/bakednetwork/';
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const rows=[];

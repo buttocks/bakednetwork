@@ -8,7 +8,7 @@ Do not mark a tube complete based on static checks, an asset migration, a succes
 - Native controls: audio settings, settings triggers, playlist/playback controls, chat controls, macros; do not remove legacy controls until native equivalence is proven. Inherited duplicate audio remains an explicit blocker, not a pass.
 - Skin: header, chat, player, queue, readable contrast and existing channel identity; no broken artwork or unexpected effects.
 - Programming: preserve queue entries and permissions; verify managed stream identity, actual playback and TV Guide where applicable; do not add, delete or reorder queue entries during acceptance.
-- Assets: both internal CSS and JS editors must contain literally zero bytes; verify independent reconnect, exact permanent GitHub-hosted external assets, consent flow, dependency availability and no unintended duplicates. Migrate only reviewed source; never publish private backups or embedded credentials.
+- Assets: both internal CSS and JS editors must contain literally zero bytes; verify independent reconnect, both actual visible editor fields via Channel Settings → Edit → CSS/Javascript (runtime state alone is not sufficient), exact permanent GitHub-hosted external assets, consent flow, dependency availability and no unintended duplicates. Migrate only reviewed source; never publish private backups or embedded credentials.
 - Preserve existing MOTD content, filters, emotes, moderation, account settings and channel-specific features unless an explicitly approved change requires otherwise.
 - Check desktop and mobile, reload independently after writes, re-run all affected checks and roll back on regression. Never use a timeout or skipped check as a pass.
 

@@ -34,3 +34,5 @@ jobs:
 # Require positive identification of both visible editors; runtime state is not sufficient.
 
 # Remove trailing malformed selector fragment before live read-only test.
+
+# Next five: RDH, ddt, DG, indies, joshi.

@@ -1,0 +1,27 @@
+name: Add permanent SnO 24-7 custom embed
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sno-add-embed.yml']
+permissions:
+  contents: read
+concurrency:
+  group: sno-embed-add
+  cancel-in-progress: false
+jobs:
+  add:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      RDH_OWNER_PASSWORD: ${{ secrets.RDH_OWNER_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check tubes/SnO/add-embed.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: node tubes/SnO/add-embed.mjs

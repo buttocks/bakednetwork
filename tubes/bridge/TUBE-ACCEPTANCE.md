@@ -8,7 +8,7 @@ Do not mark a tube complete based on static checks, an asset migration, a succes
 - Native controls: audio settings, settings triggers, playlist/playback controls, chat controls, macros; do not remove legacy controls until native equivalence is proven. Inherited duplicate audio remains an explicit blocker, not a pass.
 - Skin: header, chat, player, queue, readable contrast and existing channel identity; no broken artwork or unexpected effects.
 - Programming: preserve queue entries and permissions; verify managed stream identity, actual playback and TV Guide where applicable; do not add, delete or reorder queue entries during acceptance.
-- Assets: verify exact current inline/external CSS and JS, published assets, consent flow, dependency availability and no unintended duplicates. Migrate only reviewed source; never publish private backups or embedded credentials.
+- Assets: both internal CSS and JS editors must contain literally zero bytes; verify independent reconnect, exact permanent GitHub-hosted external assets, consent flow, dependency availability and no unintended duplicates. Migrate only reviewed source; never publish private backups or embedded credentials.
 - Preserve existing MOTD content, filters, emotes, moderation, account settings and channel-specific features unless an explicitly approved change requires otherwise.
 - Check desktop and mobile, reload independently after writes, re-run all affected checks and roll back on regression. Never use a timeout or skipped check as a pass.
 
@@ -16,3 +16,6 @@ Do not mark a tube complete based on static checks, an asset migration, a succes
 Record every required check as PASS, FAIL, BLOCKED, or N/A with reason and evidence. Only all applicable PASS qualifies as complete. A rollback is not a fix. For failures, continue with the same tube before advancing, unless owner directs otherwise or an external blocker makes further progress impossible; keep that blocker visible.
 
 Initial priority: ROH (reported Embiggen recurrence after verified header repair), then outstanding network header audit cases. Seasonal effects work is deferred.
+
+## Owner-approved batch operation
+Process five tubes sequentially per batch as buttocks. Allow scripts to initialize, wait five seconds before settings commands, wait ten seconds after acknowledgment, reconnect and verify persistence before the next command. Retry connection failures with increasing delays; never blindly resend an unconfirmed mutation. Report once per batch. External blockers remain explicit and do not authorize destructive workarounds.

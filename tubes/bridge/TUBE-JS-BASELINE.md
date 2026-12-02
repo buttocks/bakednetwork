@@ -25,7 +25,7 @@ When future development warrants a shared JS module, separate shared logic from 
 - Do **not** respond with CSS/JS snippets or manual paste instructions when the bridge supports the operation.
 - Every change runs as: inspect current state → preserve rollback → edit the smallest relevant code/configuration → run validation → deploy → verify live state and show the result.
 - Only request human intervention for access/permissions that the available connection actually cannot perform.
-- Keep built-in CSS/JS only when capacity allows; prefer GitHub-hosted additions when the internal size cap would be exceeded. Never overwrite external script/style links without first comparing and backing them up.
+- Permanent external GitHub assets are mandatory: both internal CSS and JS editors must be literally empty. Never overwrite external script/style links without first comparing and backing them up. Retire the redundant Pink Horse loader where native equivalence is established; retain approved intentional channel features and flag unresolved replacements.
 - For each tube, preserve its customized JavaScript while using WrestleTube as the shared reference.
 
 ## Native overlap audit — 2026-11-28

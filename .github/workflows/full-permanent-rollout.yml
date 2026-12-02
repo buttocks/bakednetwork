@@ -1,4 +1,4 @@
-name: Inventory full permanent migration priorities
+name: Recover numbered WrestleTube and remaining wrestling family migration sources
 on:
   workflow_dispatch:
   push:
@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 45
     env:
       RDH_OWNER_PASSWORD: ${{ secrets.RDH_OWNER_PASSWORD }}
-      ROLLOUT_CHANNELS: Wrestling,AJPW,DDT,DG,Indies,Joshi,Joshi2,NJPW,Wrestling4,WID
+      ROLLOUT_CHANNELS: wrestling2,wrestling3,Wrestling4,wrestling5,AJPW,DDT,DG,DGalt,Indies,Joshi,Joshi2,NJPW,NJPWALT
       ROLLOUT_RELATIVE_CSS_REVIEW: '1'
     steps:
       - uses: actions/checkout@v4

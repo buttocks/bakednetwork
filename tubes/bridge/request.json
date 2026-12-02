@@ -1,67 +1,67 @@
 [
   {
     "schema": 1,
-    "request_id": "monthly_test_20261202_master",
+    "request_id": "monthly_recheck_20261202_master",
     "channel": "Wrestling",
     "action": "inventory_chat_sync"
   },
   {
     "schema": 1,
-    "request_id": "monthly_test_20261202_wrestling2",
+    "request_id": "monthly_recheck_20261202_wrestling2",
     "channel": "wrestling2",
     "action": "sync_wrestletube_chat"
   },
   {
     "schema": 1,
-    "request_id": "monthly_test_20261202_wrestling3",
+    "request_id": "monthly_recheck_20261202_wrestling3",
     "channel": "wrestling3",
     "action": "sync_wrestletube_chat"
   },
   {
     "schema": 1,
-    "request_id": "monthly_test_20261202_Wrestling4",
+    "request_id": "monthly_recheck_20261202_Wrestling4",
     "channel": "Wrestling4",
     "action": "sync_wrestletube_chat"
   },
   {
     "schema": 1,
-    "request_id": "monthly_test_20261202_wrestling5",
+    "request_id": "monthly_recheck_20261202_wrestling5",
     "channel": "wrestling5",
     "action": "sync_wrestletube_chat"
   },
   {
     "schema": 1,
-    "request_id": "monthly_test_20261202_WWF-WWE",
+    "request_id": "monthly_recheck_20261202_WWF-WWE",
     "channel": "WWF-WWE",
     "action": "sync_wrestletube_chat"
   },
   {
     "schema": 1,
-    "request_id": "monthly_test_20261202_NWA-TNA",
+    "request_id": "monthly_recheck_20261202_NWA-TNA",
     "channel": "NWA-TNA",
     "action": "sync_wrestletube_chat"
   },
   {
     "schema": 1,
-    "request_id": "monthly_test_20261202_RetroWrestling",
+    "request_id": "monthly_recheck_20261202_RetroWrestling",
     "channel": "RetroWrestling",
     "action": "sync_wrestletube_chat"
   },
   {
     "schema": 1,
-    "request_id": "monthly_test_20261202_shoot",
+    "request_id": "monthly_recheck_20261202_shoot",
     "channel": "shoot",
     "action": "sync_wrestletube_chat"
   },
   {
     "schema": 1,
-    "request_id": "monthly_test_20261202_indies",
+    "request_id": "monthly_recheck_20261202_indies",
     "channel": "indies",
     "action": "sync_wrestletube_chat"
   },
   {
     "schema": 1,
-    "request_id": "monthly_test_20261202_roh",
+    "request_id": "monthly_recheck_20261202_roh",
     "channel": "roh",
     "action": "sync_wrestletube_chat"
   }

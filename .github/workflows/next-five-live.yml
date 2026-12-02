@@ -1,0 +1,32 @@
+name: Next five live interface verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/next-five-live.yml','tubes/bridge/next-five-live.mjs']
+permissions:
+  contents: read
+concurrency:
+  group: baked-skin-review
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      RDH_OWNER_PASSWORD: ${{ secrets.RDH_OWNER_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check tubes/bridge/next-five-live.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: node tubes/bridge/next-five-live.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: next-five-live
+          path: next-five-live.json

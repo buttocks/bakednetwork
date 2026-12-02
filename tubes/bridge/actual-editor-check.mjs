@@ -33,10 +33,18 @@ try{
    row.editors={};
    for(const [key,label] of [['js','JS editor'],['css','CSS editor']]){
     if(!await clickExact(m,'Edit'))throw Error('Edit dropdown unavailable');
-    let clicked=false;
-    for(const name of [label,key.toUpperCase(),'Edit '+key.toUpperCase(),key.toUpperCase()+' Editor'])if(await clickExact(m,name)){clicked=true;break}
-    if(!clicked)throw Error('Editor menu item unavailable');
-    await p.waitForTimeout(1500);
+    await p.waitForTimeout(500);
+    const menu=m.locator('.dropdown-menu:visible');
+    const items=menu.locator('a,button,[role="menuitem"]');
+    const choices=await items.evaluateAll(es=>es.filter(e=>e.getClientRects().length).map(e=>({label:e.textContent.trim(),target:e.getAttribute('href')?.startsWith('#')?e.getAttribute('href'):null})));
+    row.menuChoices=choices;
+    const pattern=key==='js'?/\b(?:js|javascript|java script)\b/i:/\b(?:css|stylesheet|style sheet)\b/i;
+    const matches=choices.filter(x=>pattern.test(x.label)||pattern.test(x.target||''));
+    if(matches.length!==1)throw Error('Editor menu item not uniquely identified');
+    const selected=items.filter({hasText:matches[0].label});
+    if(await selected.count()!==1)throw Error('Editor menu item ambiguous');
+    await selected.click({timeout:5000});
+    await p.waitForTimeout(3000);
     row.editors[key]=await m.evaluate((e,label)=>{
      const heading=[...e.querySelectorAll('h1,h2,h3,h4,h5,h6')].find(x=>x.textContent.trim().toLowerCase()===label.toLowerCase()&&x.getClientRects().length);
      const boxes=[...e.querySelectorAll('textarea')].filter(x=>x.getClientRects().length);

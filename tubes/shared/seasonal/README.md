@@ -1,6 +1,6 @@
-# Baked Network seasonal effects (v0.1.0)
+# Baked Network seasonal effects (v0.3.0)
 
-Development only. No live channel loads this manager yet. The default is OFF.
+Publishing infrastructure is staged; no live channel loads the runtime yet. The published default is OFF.
 
 The independent browser module `seasonal-manager.js` provides lightweight Halloween, Christmas, and celebration overlays. It makes no network requests, changes no channel settings, and owns only its own DOM nodes. Effects honor reduced motion, have no pointer interaction, and expire automatically at the configured UTC end time. No effects are active on load.
 
@@ -19,7 +19,17 @@ BakedSeasonal.start({
 });
 ```
 
-Dates above are illustrative, not an approved schedule. The manager rejects invalid dates, duplicate channel entries, unknown presets, and channel mismatches. Each channel must be explicitly enabled; all other channels stay off. Use `BakedSeasonal.stop()` for immediate local cleanup or start again with updated settings. A future centrally hosted configuration and authorized admin UI can provide network-wide scheduling and immediate remote disabling. This version does not include those components, and no channel is modified.
+Dates above are illustrative, not an approved schedule. The manager rejects invalid dates, duplicate channel entries, unknown presets, and channel mismatches. Each channel must be explicitly enabled; all other channels stay off. Use `BakedSeasonal.stop()` for immediate local cleanup or start again with updated settings. The authenticated publisher and polling runtime are now available; no channel has been modified or opted in.
+
+## Authorized publishing
+
+1. Open the [control panel](https://buttocks.github.io/bakednetwork/tubes/shared/seasonal/control-panel.html), prepare a draft and copy the JSON.
+2. Open the [GitHub publishing workflow](https://github.com/buttocks/bakednetwork/actions/workflows/seasonal-publish.yml) as an authorized repository writer. Select Run workflow on main, choose publish, paste the reviewed JSON and type PUBLISH.
+3. For global disable, select disable-all and type DISABLE. The existing schedules are retained, with the global flag switched off.
+
+The workflow validates the registered channel names, unique schedules, UTC dates and supported effects, uses a blob SHA concurrency guard, and reads back the committed configuration. It does not modify channel editors. The public panel does not store or request credentials. The runtime reads the published JSON directly from the repository, polling every 60 seconds with an 8-second fetch timeout; failed fetches clear effects. Propagation can also depend on upstream caching. A global disable is not instantaneous. Individual local cleanup is immediate.
+
+A future approved installation must load seasonal-manager.js followed by runtime.js on the selected channel. Test the installation with the published configuration disabled first. No schedules have been activated.
 
 ## Archive provenance
 

@@ -8,8 +8,30 @@ export async function verifyWidRuntime(p,entry,target){
   await p.waitForTimeout(500);
  }
  await p.waitForFunction(()=>!!window[window.CHANNEL?.name]?.branding&&window.BakedEmbiggenLifecycleFix?.version==='1.0.3',null,{timeout:15000});
- const state=await p.evaluate(()=>({legacy:!!window.CLIENT?.modules,branding:!!window[window.CHANNEL?.name]?.branding,giphy:!!window.CLIENT?.giphy,scroll:document.querySelectorAll('#scroll-btn').length===1&&typeof window.scrollQueue==='function',chat:!!document.querySelector('#messagebuffer'),queue:!!document.querySelector('#queue'),css:[...document.styleSheets].some(s=>s.href===window.CHANNEL?.opts?.externalcss)||[...document.querySelectorAll('link[rel=stylesheet]')].some(e=>e.href===window.CHANNEL?.opts?.externalcss&&!!e.sheet),macros:document.querySelectorAll('#emotelistbtn').length,embiggen:document.querySelectorAll('#leftcontrols #ugh').length}));
+ const state=await p.evaluate(()=>({legacy:!!window.CLIENT?.modules,branding:!!window[window.CHANNEL?.name]?.branding,giphy:!!window.CLIENT?.giphy,scroll:document.querySelectorAll('#native-queue-current').length===1||document.querySelectorAll('#scroll-btn').length===1&&typeof window.scrollQueue==='function',chat:!!document.querySelector('#messagebuffer'),queue:!!document.querySelector('#queue'),css:[...document.styleSheets].some(s=>s.href===window.CHANNEL?.opts?.externalcss)||[...document.querySelectorAll('link[rel=stylesheet]')].some(e=>e.href===window.CHANNEL?.opts?.externalcss&&!!e.sheet),macros:document.querySelectorAll('#emotelistbtn').length,embiggen:document.querySelectorAll('#leftcontrols #ugh').length}));
  assert.ok(!state.legacy&&state.branding&&state.giphy&&state.scroll&&state.chat&&state.queue&&state.css&&state.macros===1&&state.embiggen===1,'WID runtime checks failed: '+JSON.stringify(state));
+ const scroll=await p.evaluate(()=>{
+  const native=document.querySelectorAll('#native-queue-current'),legacy=document.querySelectorAll('#scroll-btn');
+  return {native:native.length,legacy:legacy.length,nativeLabel:native[0]?.title||native[0]?.getAttribute('aria-label')||'',nativeVisible:!!native[0]?.getClientRects().length,legacyVisible:!!legacy[0]?.getClientRects().length};
+ });
+ console.log('WID_SCROLL_CONTROLS '+JSON.stringify({channel,...scroll}));
+ if(channel==='WID'){
+  assert.equal(scroll.native,1,'Native current-item control missing');
+  assert.equal(scroll.legacy,0,'Do not reintroduce redundant legacy scroll button');
+  assert.ok(scroll.nativeVisible,'Native current-item control is not visible');
+  const q=p.locator('#queue'),active=q.locator('.queue_entry.queue_active,.queue_entry.active').first();
+  if(await active.count()){
+   await q.evaluate(e=>{e.scrollTop=0});
+   await p.locator('#native-queue-current').click();
+   await p.waitForFunction(()=>{
+    const q=document.getElementById('queue'),a=q?.querySelector('.queue_entry.queue_active,.queue_entry.active');
+    if(!a)return false;
+    const r=q.getBoundingClientRect(),b=a.getBoundingClientRect();
+    return b.bottom>r.top&&b.top<r.bottom;
+   },null,{timeout:5000});
+   console.log('WID_NATIVE_SCROLL verified-current-visible');
+  }else throw Error('Current queue item unavailable; native scroll behavior not verified');
+ }
  const modal=p.locator('#emotelist');
  const base=await p.evaluate(()=>({cols:window.EMOTELIST.cols,items:window.EMOTELIST.itemsPerPage}));
  for(const method of ['button','escape','backdrop']){

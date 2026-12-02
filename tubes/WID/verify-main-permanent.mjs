@@ -44,6 +44,8 @@ try{
  assert.ok(jsHits>0&&cssHits>0,'Both external assets must be previewed');
  inlineHits=await p.evaluate(source=>{const norm=s=>String(s??'').replace(/\r\n/g,'\n').trim();let n=0;for(const e of document.querySelectorAll('style'))if(norm(e.textContent)===norm(source)){e.remove();n++}return n},local);
  assert.ok(inlineHits>0,'Exact old inline stylesheet was not located; cannot prove external-only CSS');
+ const nativeBefore=await inspectNativeControls(p);
+ console.log('WID_MAIN_CONTROL_INVENTORY '+JSON.stringify(nativeBefore));
  await verifyWidRuntime(p,{channel:slug},{});
  assert.deepEqual(await snapshot(),before,'Live configuration changed');
  const native=await inspectNativeControls(p);

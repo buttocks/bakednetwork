@@ -11,6 +11,7 @@
  async function refresh(){
   if(stopped||controller)return;
   const channel=slug();if(!channel){off('channel-mismatch');return}
+  if(w.BakedSeasonal.status().running&&w.BakedSeasonal.status().channel!==channel)off('channel-mismatch');
   controller=new AbortController();const current=controller;
   const timeout=w.setTimeout(()=>current.abort(),timeoutMs);
   try{
@@ -19,11 +20,12 @@
    const body=await response.text();if(body.length>50000)throw Error('Configuration too large');
    const c=JSON.parse(body);
    if(typeof c?.enabled!=='boolean'||!Array.isArray(c.channels))throw Error('Invalid configuration');
-   if(stopped||channel!==slug())return;
+   if(stopped)return;
+   if(channel!==slug()){off('channel-mismatch');return;}
    const relevant=c.channels.filter(x=>typeof x?.channel==='string'&&x.channel.toLowerCase()===channel);
    if(relevant.length>1)throw Error('Duplicate channel');
    const scoped={enabled:c.enabled,channels:relevant};
-   const next=JSON.stringify(scoped);
+   const next=JSON.stringify({channel,...scoped});
    if(next!==last){
     if(c.enabled&&relevant.length===1&&relevant[0].enabled===true)w.BakedSeasonal.start(scoped,channel);
     else w.BakedSeasonal.stop();

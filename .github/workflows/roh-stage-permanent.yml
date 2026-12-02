@@ -1,0 +1,33 @@
+name: Stage complete ROH external migration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/roh-stage-permanent.yml','tubes/ROH/stage-permanent.mjs']
+permissions:
+  contents: read
+concurrency:
+  group: baked-skin-review
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      RDH_OWNER_PASSWORD: ${{ secrets.RDH_OWNER_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check tubes/ROH/stage-permanent.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1 postcss@8.5.6 postcss-value-parser@4.2.0
+      - run: node tubes/ROH/stage-permanent.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roh-screened-permanent-assets
+          path: roh-permanent-reviewed/
+          retention-days: 7
+          if-no-files-found: error

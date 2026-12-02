@@ -7,6 +7,9 @@ on:
       - '.github/workflows/seasonal-foundation.yml'
       - 'tubes/shared/seasonal/seasonal-manager.js'
       - 'tubes/shared/seasonal/test-seasonal.mjs'
+      - 'tubes/shared/seasonal/control-panel.*'
+      - 'tubes/shared/seasonal/preview.html'
+      - 'tubes/shared/seasonal/test-control-panel.mjs'
 permissions:
   contents: write
   actions: read
@@ -55,3 +58,5 @@ jobs:
       - run: npm install --no-save --ignore-scripts playwright@1.56.1
       - name: Validate isolated overlays in browser without accessing live channels
         run: node tubes/shared/seasonal/test-seasonal.mjs
+      - name: Validate staged control panel without accessing live channels
+        run: node tubes/shared/seasonal/test-control-panel.mjs

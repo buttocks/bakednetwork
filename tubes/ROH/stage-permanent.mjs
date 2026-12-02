@@ -77,22 +77,17 @@ try{
  require(a.css.trim()&&a.js.trim()&&a.externaljs===sharedUrl&&!a.externalcss,'Unexpected live asset configuration');
  console.log('ROH_PERMANENT_BASELINE '+JSON.stringify({jsBytes:Buffer.byteLength(a.js),cssBytes:Buffer.byteLength(a.css),jsHash:hash(a.js),cssHash:hash(a.css),motdHash:hash(a.motd),externaljs:a.externaljs,externalcss:a.externalcss}));
  phase='screen';
- const screened=[];
- for(const [kind,body] of [['JS',a.js],['CSS',a.css]]){try{screen(body,kind);screened.push(true)}catch{screened.push(false)}}
- require(screened.every(Boolean),'At least one source requires private review');
- const inlineSpecific=/document\.currentScript|import\.meta|CHANNEL\.(?:js|css)\b/.test(a.js);
- console.log('ROH_SOURCE_COMPATIBILITY '+JSON.stringify({inlineSpecific}));
- require(!inlineSpecific,'Inline-specific code requires review');
- new Function(a.js);new Function(shared);
- const existing=await p.request.get(sharedUrl,{timeout:15000,maxRedirects:0});
- require(existing.ok()&&hash(await existing.text())===hash(shared),'Shared fix differs from reviewed module');
+ // JS screening failed in the previous run. Keep it private and unchanged.
+ let jsCleared=false;
+ try{screen(a.js,'JS');jsCleared=true}catch{}
+ screen(a.css,'CSS');
+ require(hash(a.css)==='169b5c3a4c54496089eb137e7186c685c672932092d499d46637f3908a7d647d','CSS baseline changed');
  const rebased=rebase(a.css,a.base);
- const js=a.js+'\n;\n/* BEGIN SHARED EMBIGGEN FIX */\n'+shared+'\n/* END SHARED EMBIGGEN FIX */\n';
- screen(js,'Combined JS');screen(rebased.css,'Combined CSS');new Function(js);postcss.parse(rebased.css);
+ screen(rebased.css,'Combined CSS');postcss.parse(rebased.css);
  phase='stage';
  await fs.mkdir(dir,{recursive:true});
- const manifest={schema:1,channel:'roh',sourceHashes:{js:hash(a.js),css:hash(a.css),motd:hash(a.motd)},before:{externaljs:a.externaljs,externalcss:a.externalcss},candidateHashes:{js:hash(js),css:hash(rebased.css)},cssUrlRewrites:rebased.rewrites,sharedFixHash:hash(shared),legacyLoaderObserved:await p.evaluate(()=>!!window.CLIENT?.modules),noLiveWrites:true};
- for(const [name,data] of Object.entries({'reviewed-original.js':a.js,'reviewed-original.css':a.css,'roh-live.js':js,'roh-live.css':rebased.css,'manifest.json':JSON.stringify(manifest,null,2)+'\n'}))await fs.writeFile(dir+'/'+name,data,{flag:'wx'});
+ const manifest={schema:1,channel:'roh',sourceHashes:{js:hash(a.js),css:hash(a.css),motd:hash(a.motd)},before:{externaljs:a.externaljs,externalcss:a.externalcss},candidateHashes:{css:hash(rebased.css)},cssUrlRewrites:rebased.rewrites,jsScreenPassed:jsCleared,jsMigration:'blocked-pending-private-review',noLiveWrites:true};
+ for(const [name,data] of Object.entries({'roh-live.css':rebased.css,'css-manifest.json':JSON.stringify(manifest,null,2)+'\n'}))await fs.writeFile(dir+'/'+name,data,{flag:'wx'});
  console.log('ROH_PERMANENT_STAGED '+JSON.stringify(manifest));
 }catch(e){console.log('ROH_PERMANENT_BLOCKED '+JSON.stringify({phase,reason:phase==='screen'?'Source screening or compatibility check requires review':phase==='stage'?'Staging failed':'Live state or exact baseline verification failed'}));process.exitCode=1}
 finally{await browser.close()}

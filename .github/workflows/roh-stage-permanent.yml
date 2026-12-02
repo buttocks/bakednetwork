@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ['.github/workflows/roh-stage-permanent.yml','tubes/ROH/stage-permanent.mjs']
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: baked-skin-review
   cancel-in-progress: false
@@ -18,16 +18,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node --check tubes/ROH/stage-permanent.mjs
       - run: npm install --no-save --ignore-scripts playwright@1.56.1 postcss@8.5.6 postcss-value-parser@4.2.0
       - run: node tubes/ROH/stage-permanent.mjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: roh-screened-permanent-assets
-          path: roh-permanent-reviewed/
-          retention-days: 7
-          if-no-files-found: error
+      - name: Stage screened CSS only on review branch
+        run: |
+          mkdir -p tubes/ROH/permanent
+          cp roh-permanent-reviewed/roh-live.css tubes/ROH/permanent/roh-live.css
+          cp roh-permanent-reviewed/css-manifest.json tubes/ROH/permanent/css-manifest.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c roh-reviewed-css-${GITHUB_RUN_ID}
+          git add tubes/ROH/permanent/roh-live.css tubes/ROH/permanent/css-manifest.json
+          git commit -m 'Stage screened ROH permanent external stylesheet'
+          git push origin HEAD

@@ -1,0 +1,82 @@
+name: Verify Baked.live session reuse
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/verify-baked-session-reuse.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: baked-live-iframe-bridge
+  cancel-in-progress: false
+jobs:
+  establish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      BAKED_LIVE_PASSWORD: ${{ secrets.BAKED_LIVE_PASSWORD }}
+      BAKED_SESSION_KEY: ${{ secrets.BAKED_SESSION_KEY }}
+    steps:
+      - name: Require secure session configuration before any login
+        shell: bash
+        run: |
+          if [[ ! "$BAKED_SESSION_KEY" =~ ^[a-fA-F0-9]{64}$ ]] || [[ -z "$BAKED_LIVE_PASSWORD" ]]; then
+            echo "::error::Missing or invalid session configuration. No Baked.live login attempted."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check tubes/bridge/bridge.mjs
+          node tubes/bridge/bridge.mjs --self-test
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/baked-live-session.enc
+          key: baked-session-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: baked-session-v1-
+      - name: Read-only first-run authentication
+        run: |
+          printf '%s\n' '{"schema":1,"request_id":"session_verify_first","channel":"Wrestling","action":"audit"}' > "$RUNNER_TEMP/session-audit.json"
+          BAKED_BRIDGE_REQUEST="$RUNNER_TEMP/session-audit.json" BAKED_SESSION_PATH="$RUNNER_TEMP/baked-live-session.enc" node tubes/bridge/bridge.mjs
+          test -f "$RUNNER_TEMP/baked-live-session.enc.verified"
+      - uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/baked-live-session.enc
+          key: baked-session-v1-${{ github.run_id }}-${{ github.run_attempt }}
+  reuse:
+    needs: establish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      BAKED_LIVE_PASSWORD: ${{ secrets.BAKED_LIVE_PASSWORD }}
+      BAKED_SESSION_KEY: ${{ secrets.BAKED_SESSION_KEY }}
+      BAKED_SESSION_REQUIRE_REUSE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/baked-live-session.enc
+          key: baked-session-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Read-only second-run authentication with password login forbidden
+        run: |
+          printf '%s\n' '{"schema":1,"request_id":"session_verify_second","channel":"Wrestling","action":"audit"}' > "$RUNNER_TEMP/session-audit.json"
+          BAKED_BRIDGE_REQUEST="$RUNNER_TEMP/session-audit.json" BAKED_SESSION_PATH="$RUNNER_TEMP/baked-live-session.enc" node tubes/bridge/bridge.mjs
+          test -f "$RUNNER_TEMP/baked-live-session.enc.verified"
+          echo 'Verified authenticated session reuse on an independent runner without password login.' >> "$GITHUB_STEP_SUMMARY"

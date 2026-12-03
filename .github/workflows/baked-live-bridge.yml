@@ -73,8 +73,15 @@ jobs:
           restore-keys: baked-session-v1-
       - name: Audit or update authorized channel iframe
         run: BAKED_SESSION_PATH="$RUNNER_TEMP/baked-live-session.enc" node tubes/bridge/bridge.mjs
+      - name: Check for verified encrypted session
+        if: always() && env.BAKED_SESSION_KEY != ''
+        id: session-save
+        run: |
+          if [ -f "$RUNNER_TEMP/baked-live-session.enc.verified" ] && [ -f "$RUNNER_TEMP/baked-live-session.enc" ]; then
+            echo 'verified=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Save encrypted Baked.live session
-        if: success() && env.BAKED_SESSION_KEY != ''
+        if: always() && steps.session-save.outputs.verified == 'true'
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/baked-live-session.enc

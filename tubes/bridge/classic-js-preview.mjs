@@ -32,9 +32,14 @@ async function observe(spec,preview){
  try{
   const url=host+spec.slug+'.js';
   const body=await fs.readFile(spec.path,'utf8');new Function(body);
-  if(preview)await p.route(url,async route=>{
-   if(route.request().method()!=='GET'||route.request().resourceType()!=='script')return route.continue();
-   row.intercepts++;await route.fulfill({status:200,contentType:'application/javascript; charset=utf-8',body});
+  const expected=new URL(url);
+  const matches=u=>u.origin===expected.origin&&u.pathname===expected.pathname&&[...u.searchParams].every(([k,v])=>k==='_'&&/^\d+$/.test(v));
+  row.requests=[];
+  p.on('request',req=>{try{const u=new URL(req.url());if(u.origin===expected.origin&&u.pathname===expected.pathname)row.requests.push({type:req.resourceType(),method:req.method(),queryKeys:[...u.searchParams.keys()],matched:matches(u)});}catch{}});
+  if(preview)await p.route(matches,async route=>{
+   const req=route.request();
+   if(req.method()!=='GET'||!['script','xhr','fetch'].includes(req.resourceType()))return route.continue();
+   row.intercepts++;await route.fulfill({status:200,contentType:'application/javascript; charset=utf-8',headers:{'access-control-allow-origin':'*'},body:body+'\n;window.__classicCandidateExecuted=true;\n'});
   });
   await p.goto('https://baked.live/login',{waitUntil:'domcontentloaded',timeout:45000});
   const f=p.locator('form[action="/login"]').last();await f.locator('input[name="name"]').fill('buttocks');await f.locator('input[name="password"]').fill(process.env.RDH_OWNER_PASSWORD);await f.locator('button[type="submit"]').click();
@@ -44,7 +49,7 @@ async function observe(spec,preview){
   for(let i=0;i<20;i++){const a=p.getByRole('button',{name:'Allow',exact:true}).first();if(await a.isVisible().catch(()=>false))await a.click({timeout:3000}).catch(()=>{});await p.waitForTimeout(500)}
   await p.waitForTimeout(5000);
   assert.equal(await p.evaluate(()=>CHANNEL.opts?.externaljs),url,'Pinned external JS changed');
-  if(preview)assert.equal(row.intercepts,1,'Candidate script did not execute through exact browser route');
+  if(preview){assert.equal(row.intercepts,1,'Candidate request did not match the pinned script route');await p.waitForFunction(()=>window.__classicCandidateExecuted===true,null,{timeout:10000});}
   row.controls=await inspectNativeControls(p);
   row.layout=[];
   for(const width of [1440,900,390]){

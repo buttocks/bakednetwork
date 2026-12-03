@@ -47,7 +47,8 @@ async function wait(page,predicate,msg,ms=20000){
 async function main(){
   const cfg=JSON.parse(await fs.readFile(CONFIG,'utf8'));
   if(cfg.schema!==1||!Array.isArray(cfg.managed)||cfg.managed.length>60)throw Error('Invalid owned-feed registry');
-  const ids=new Set(),urls=new Set(),statuses=new Map();
+  const ids=new Set(),urls=new Set(),statuses=new Map(),managedUrls=new Set();
+  const managed=cfg.managed.filter(e=>e.reconcile!==false);
   for(const e of cfg.managed){
     if(typeof e.id!=='string'||!/^[-a-z0-9]{4,64}$/.test(e.id)||ids.has(e.id))throw Error('Duplicate or invalid feed ID');
     ids.add(e.id); const url=safeUrl(e.url);if(urls.has(url))throw Error('Duplicate feed URL');urls.add(url);
@@ -57,6 +58,13 @@ async function main(){
       if(urls.has(legacy))throw Error('Duplicate feed URL or alias');
       urls.add(legacy);
     }
+    if(e.reconcile!==undefined&&typeof e.reconcile!=='boolean')throw Error('Invalid reconciliation flag');
+    if(e.reconcile===false){
+      if(e.statusFile!==undefined||e.statusKey!==undefined||e.previousUrls!==undefined||e.addOnly!==undefined)throw Error('Static feed must not declare automated health or mutation settings');
+      continue;
+    }
+    managedUrls.add(url);
+    for(const old of e.previousUrls||[])managedUrls.add(safeUrl(old));
     if(typeof e.tube!=='string'||!/^[A-Za-z0-9-]{2,35}$/.test(e.tube)||
        typeof e.title!=='string'||e.title.length<8||e.title.length>95||
        typeof e.statusFile!=='string'||!/^tubes\/[A-Za-z0-9-]+\/feed-status\.json$/.test(e.statusFile)||
@@ -67,6 +75,8 @@ async function main(){
   }
   if(process.argv.includes('--self-test')){
     assert.equal(cfg.managed.length,ids.size);
+    assert.equal(managed.length,cfg.managed.filter(e=>e.reconcile!==false).length);
+    assert.ok(managed.length>0);
     assert.throws(()=>safeUrl('https://example.org/feed.html'));
     assert.ok(iframe(cfg.managed[0].url).includes('allowfullscreen'));
     console.log('PASS: owned feed configuration, unique URLs and URL allowlist');
@@ -74,7 +84,7 @@ async function main(){
   }
   const session=await openSession();
   const {browser,context}=session;
-  const report={at:new Date().toISOString(),actions:[],channels:{}};
+  const report={at:new Date().toISOString(),actions:cfg.managed.filter(e=>e.reconcile===false).map(e=>({feed:e.id,result:'static-feed-preserved'})),channels:{}};
   try{
     const probeContext=await browser.newContext({viewport:{width:1380,height:880},acceptDownloads:false});
     const page=await probeContext.newPage();
@@ -87,7 +97,7 @@ async function main(){
     }catch{}
     if(!reachable){report.actions.push({result:'site-unavailable-no-changes'});console.log('Baked.live unavailable; reconciliation skipped');return;}
     await probeContext.close();
-    for(const tube of [...new Set(cfg.managed.map(x=>x.tube))]){
+    for(const tube of [...new Set(managed.map(x=>x.tube))]){
       // Keep one authenticated context; isolate each tube's page/socket state.
       const page=await context.newPage();
       page.setDefaultTimeout(20000);
@@ -109,7 +119,7 @@ async function main(){
       console.log('CHANNEL_AUTH '+tube+' verified rank='+initial.rank);
       report.channels[tube]={before:initial.queue.map(e=>({uid:e.uid,title:e.title,src:e.src})),
         playing:initial.playing,rank:initial.rank};
-      for(const feed of cfg.managed.filter(x=>x.tube===tube)){
+      for(const feed of managed.filter(x=>x.tube===tube)){
         const desired=statuses.get(feed.statusFile)?.channels?.[feed.statusKey]?.available;
         const currentUrl=safeUrl(feed.url);
         const legacyUrls=new Set((feed.previousUrls||[]).map(safeUrl));
@@ -193,7 +203,7 @@ async function main(){
       }
       report.channels[tube].after=initial.queue.map(x=>({uid:x.uid,title:x.title,src:x.src}));
       report.channels[tube].unchangedNonManaged=report.channels[tube].before
-        .filter(x=>!urls.has(x.src))
+        .filter(x=>!managedUrls.has(x.src))
         .every(x=>report.channels[tube].after.some(y=>y.uid===x.uid));
       if(!report.channels[tube].unchangedNonManaged)
         throw Error('An unmanaged playlist entry disappeared during reconciliation');

@@ -223,6 +223,31 @@
           "duration": 5135,
           "source": "Internet Archive",
           "source_channel": "WWF War Zone (PS1) Pamela WWF Challenge Playthrough"
+        },
+        {
+          "title": "FULL MATCH: Rhea Ripley & IYO SKY vs. Charlotte Flair & Alexa Bliss: Raw, Dec. 1, 2025",
+          "episode": "WWE · official programming",
+          "url": "https://www.youtube.com/watch?v=s_ZxIMDOw5c",
+          "youtube_id": "s_ZxIMDOw5c",
+          "duration": 988,
+          "source": "YouTube",
+          "source_channel": "WWE"
+        },
+        {
+          "title": "WrestleMania Collection 1-42/WrestleMania 01/WrestleMania 1 (1985)",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wrestle-mania-1-42-2026/WrestleMania%20Collection%201-42/WrestleMania%2001/WrestleMania%201%20%281985%29.mp4",
+          "duration": 8181,
+          "source": "Internet Archive",
+          "source_channel": "WrestleMania Collection 1-42"
+        },
+        {
+          "title": "WrestleMania Collection 1-42/WrestleMania 02/WrestleMania 2 (1986)",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wrestle-mania-1-42-2026/WrestleMania%20Collection%201-42/WrestleMania%2002/WrestleMania%202%20%281986%29.mp4",
+          "duration": 10881,
+          "source": "Internet Archive",
+          "source_channel": "WrestleMania Collection 1-42"
         }
       ]
     }

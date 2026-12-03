@@ -297,24 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "LUCHA COMPLETA: Penta vs. Hijo del Vikingo: AAAenFOX Ep. 13",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=-JzVDK9PpbA",
-          "youtube_id": "-JzVDK9PpbA",
-          "duration": 1170,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "LUCHA COMPLETA: Axiom vs. Je'Von Evans vs. Octagón Jr. | Lucha Libre AAA",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=ft02Z5d2nCc",
-          "youtube_id": "ft02Z5d2nCc",
-          "duration": 1118,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "LUCHA COMPLETA: Latin Lover, Gronda y Héctor Garza vs. Abyss, Chessman y Abismo | Lucha Libre AAA",
           "episode": "Lucha Libre AAA · official programming",
           "url": "https://www.youtube.com/watch?v=81DLbqmf02w",
@@ -1101,6 +1083,23 @@
           "duration": 9871,
           "source": "Internet Archive",
           "source_channel": "NJPW World Tag League 2026 Day 7 01-12-26"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 8 02-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-8-02-12-26/NJPW%20World%20Tag%20League%202026%20Day%208%2002-12-26.mp4",
+          "duration": 9040,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 8 02-12-26"
+        },
+        {
+          "title": "FULL MATCH: Rhea Ripley & IYO SKY vs. Charlotte Flair & Alexa Bliss: Raw, Dec. 1, 2025",
+          "episode": "WWE · official programming",
+          "url": "https://www.youtube.com/watch?v=s_ZxIMDOw5c",
+          "youtube_id": "s_ZxIMDOw5c",
+          "duration": 988,
+          "source": "YouTube",
+          "source_channel": "WWE"
         }
       ]
     }

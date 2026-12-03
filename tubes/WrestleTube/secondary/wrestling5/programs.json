@@ -7,15 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "LUCHA COMPLETA: La Catalina vs. Jessy Jackson: AAA en FOX EP. 17",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=UH3sNh42pX4",
-          "youtube_id": "UH3sNh42pX4",
-          "duration": 891,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "LUCHA COMPLETA: Daga, Campeón Latinoamericano AAA | AAA Héroes Inmortales VI",
           "episode": "Lucha Libre AAA · official programming",
           "url": "https://www.youtube.com/watch?v=jnFIWYWlpDc",
@@ -812,6 +803,15 @@
           "duration": 1271,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "FULL MATCH: Rhea Ripley & IYO SKY vs. Charlotte Flair & Alexa Bliss: Raw, Dec. 1, 2025",
+          "episode": "WWE · official programming",
+          "url": "https://www.youtube.com/watch?v=s_ZxIMDOw5c",
+          "youtube_id": "s_ZxIMDOw5c",
+          "duration": 988,
+          "source": "YouTube",
+          "source_channel": "WWE"
         }
       ]
     }

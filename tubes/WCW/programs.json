@@ -722,6 +722,76 @@
           "duration": 2125,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (2001)"
+        },
+        {
+          "title": "FULL EVENT: WCW Bash at the Beach 1998 | Hogan & Rodman vs. DDP & Malone and MORE!",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=ZC43HL9y5wE",
+          "youtube_id": "ZC43HL9y5wE",
+          "duration": 9465,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Goldberg, Booker T & Sting vs. Jeff Jarrett & KroniK: WCW Thunder, Oct. 25, 2000",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=jU4-ivf8Zdo",
+          "youtube_id": "jU4-ivf8Zdo",
+          "duration": 852,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EPISODE: Sting confronts The nWo; Goldberg vs. Barbarian: WCW Monday Nitro, Sept. 29, 1997",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=N3Pmy2wdBfQ",
+          "youtube_id": "N3Pmy2wdBfQ",
+          "duration": 6090,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Big Van Vader vs. British Bulldog | WCW Title Match: WCW Clash of the Champions XXIV",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=5zy2KeCSbg0",
+          "youtube_id": "5zy2KeCSbg0",
+          "duration": 945,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Ultimo Dragon vs. Psychosis: WCW Great American Bash 1997",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=7EogXkZ9OFM",
+          "youtube_id": "7EogXkZ9OFM",
+          "duration": 1006,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Sting & Ultimate Warrior vs. Bret Hart & Hollywood Hogan: WCW Nitro, Oct. 12, 1998",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=N9Fixj3Zz6E",
+          "youtube_id": "N9Fixj3Zz6E",
+          "duration": 812,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW.Worldwide.01.13.01.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-2001-XWT/WCW.Worldwide.01.13.01.VHSRip.x264-o77XWT.mp4",
+          "duration": 2271,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (2001)"
+        },
+        {
+          "title": "WCW.Worldwide.01.20.01.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-2001-XWT/WCW.Worldwide.01.20.01.VHSRip.x264-o77XWT.mp4",
+          "duration": 2459,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (2001)"
         }
       ]
     }

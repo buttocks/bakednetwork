@@ -163,6 +163,14 @@
           "duration": 8552,
           "source": "Internet Archive",
           "source_channel": "AJPW Real World Tag League 2026 Day 9 01-12-26"
+        },
+        {
+          "title": "AJPW 2010.11.23",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/ajpw-2010.11.23/AJPW%202010.11.23.mp4",
+          "duration": 7208,
+          "source": "Internet Archive",
+          "source_channel": "AJPW 2010.11.23"
         }
       ]
     }

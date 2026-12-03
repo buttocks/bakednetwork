@@ -8,24 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "FULL MATCH: Bryan Danielson vs Kenny Omega! | AEW Dynamite Grand Slam, 9/22/21",
-          "episode": "All Elite Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=I4ap3_fAo50",
-          "youtube_id": "I4ap3_fAo50",
-          "duration": 2007,
-          "source": "YouTube",
-          "source_channel": "All Elite Wrestling"
-        },
-        {
-          "title": "FULL MATCH: MJF vs Bryan Danielson | Iron Man Match | AEW Revolution 2023",
-          "episode": "All Elite Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=pZJCpVjH2aQ",
-          "youtube_id": "pZJCpVjH2aQ",
-          "duration": 4076,
-          "source": "YouTube",
-          "source_channel": "All Elite Wrestling"
-        },
-        {
           "title": "FULL MATCH: Jon Moxley vs MJF for the AEW World Championship! | AEW Full Gear 2022",
           "episode": "All Elite Wrestling · official programming",
           "url": "https://www.youtube.com/watch?v=L0yeO0ZhfFo",
@@ -1067,6 +1049,23 @@
           "duration": 9871,
           "source": "Internet Archive",
           "source_channel": "NJPW World Tag League 2026 Day 7 01-12-26"
+        },
+        {
+          "title": "FULL MATCH: Rhea Ripley & IYO SKY vs. Charlotte Flair & Alexa Bliss: Raw, Dec. 1, 2025",
+          "episode": "WWE · official programming",
+          "url": "https://www.youtube.com/watch?v=s_ZxIMDOw5c",
+          "youtube_id": "s_ZxIMDOw5c",
+          "duration": 988,
+          "source": "YouTube",
+          "source_channel": "WWE"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 8 02-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-8-02-12-26/NJPW%20World%20Tag%20League%202026%20Day%208%2002-12-26.mp4",
+          "duration": 9040,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 8 02-12-26"
         }
       ]
     }

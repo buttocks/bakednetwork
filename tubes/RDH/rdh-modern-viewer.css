@@ -74,18 +74,18 @@
 #baked-root .queue-title {color:#d9e7e9;font-weight:600}
 #baked-root :is(.queue-time,.queue-by) {color:#91a8af!important}
 /* Optional show attributes: requires a separate Modern-compatible classifier. */
-#baked-root .queue-row[data-rdh-show=wor] {--rdh-show-color:#ffc342;--rdh-show-text:#ffe08a}
-#baked-root .queue-row[data-rdh-show=wol] {--rdh-show-color:#68e6b0;--rdh-show-text:#b9f6dd}
-#baked-root .queue-row[data-rdh-show=bv] {--rdh-show-color:#55eafa;--rdh-show-text:#9df7ff}
-#baked-root .queue-row[data-rdh-show=bvv] {--rdh-show-color:#598cff;--rdh-show-text:#b5caff}
-#baked-root .queue-row[data-rdh-show=f4d] {--rdh-show-color:#c4ef68;--rdh-show-text:#ddffa4}
-#baked-root .queue-row[data-rdh-show=ad] {--rdh-show-color:#ff747b;--rdh-show-text:#ffb8be}
-#baked-root .queue-row[data-rdh-show=ltbh] {--rdh-show-color:#b88cff;--rdh-show-text:#d8c2ff}
-#baked-root .queue-row[data-rdh-show=ctm] {--rdh-show-color:#ff72b7;--rdh-show-text:#ffb4d7}
+#baked-root .queue-row[data-rdh-show=wor] {--rdh-show-label:"WOR";--rdh-show-color:#ffc342;--rdh-show-text:#ffe08a}
+#baked-root .queue-row[data-rdh-show=wol] {--rdh-show-label:"WOL";--rdh-show-color:#68e6b0;--rdh-show-text:#b9f6dd}
+#baked-root .queue-row[data-rdh-show=bv] {--rdh-show-label:"B&V";--rdh-show-color:#55eafa;--rdh-show-text:#9df7ff}
+#baked-root .queue-row[data-rdh-show=bvv] {--rdh-show-label:"BVV";--rdh-show-color:#598cff;--rdh-show-text:#b5caff}
+#baked-root .queue-row[data-rdh-show=f4d] {--rdh-show-label:"F4D";--rdh-show-color:#c4ef68;--rdh-show-text:#ddffa4}
+#baked-root .queue-row[data-rdh-show=ad] {--rdh-show-label:"AD";--rdh-show-color:#ff747b;--rdh-show-text:#ffb8be}
+#baked-root .queue-row[data-rdh-show=ltbh] {--rdh-show-label:"LTB";--rdh-show-color:#b88cff;--rdh-show-text:#d8c2ff}
+#baked-root .queue-row[data-rdh-show=ctm] {--rdh-show-label:"CTM";--rdh-show-color:#ff72b7;--rdh-show-text:#ffb4d7}
 #baked-root .queue-row[data-rdh-show] {box-shadow:inset 3px 0 0 var(--rdh-show-color)}
 #baked-root .queue-row[data-rdh-show] .queue-title {color:var(--rdh-show-text)!important}
-#baked-root .queue-row[data-rdh-label] .queue-title:before {
-  content:attr(data-rdh-label);display:inline-block;margin-right:6px;padding:1px 4px;
+#baked-root .queue-row[data-rdh-show] .queue-title:before {
+  content:var(--rdh-show-label);display:inline-block;margin-right:6px;padding:1px 4px;
   border-radius:3px;background:var(--rdh-show-color);color:#071015;font-size:10px;font-weight:800;
 }
 #baked-root .queue-row.current {

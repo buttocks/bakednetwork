@@ -23,6 +23,8 @@ jobs:
     env:
       YOUTUBE_DATA_API_KEY: ${{ secrets.YOUTUBE_DATA_API_KEY }}
       BAKED_LIVE_PASSWORD: ${{ secrets.BAKED_LIVE_PASSWORD }}
+      BAKED_SESSION_KEY: ${{ secrets.BAKED_SESSION_KEY }}
+      BAKED_SESSION_PATH: ${{ runner.temp }}/baked-live-session.enc
       BAKED_BRIDGE_REQUEST: tubes/bridge/request.json
     steps:
       - name: Check out reviewed commands
@@ -63,8 +65,22 @@ jobs:
           npm install --no-save --ignore-scripts playwright@1.56.1
           npx playwright install --with-deps chromium firefox
 
+      - name: Restore encrypted Baked.live session
+        if: env.BAKED_SESSION_KEY != ''
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/baked-live-session.enc
+          key: baked-session-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: baked-session-v1-
       - name: Audit or update authorized channel iframe
         run: node tubes/bridge/bridge.mjs
+      - name: Save encrypted Baked.live session
+        if: success() && env.BAKED_SESSION_KEY != ''
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/baked-live-session.enc
+          key: baked-session-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
 
       - name: Attach action result (without credentials)
         if: always()

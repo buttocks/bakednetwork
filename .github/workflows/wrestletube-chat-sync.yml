@@ -19,6 +19,7 @@ jobs:
     timeout-minutes: 20
     env:
       BAKED_LIVE_PASSWORD: ${{ secrets.BAKED_LIVE_PASSWORD }}
+      BAKED_SESSION_KEY: ${{ secrets.BAKED_SESSION_KEY }}
       BAKED_BRIDGE_REQUEST: tubes/bridge/scheduled-chat-sync-request.json
     steps:
       - uses: actions/checkout@v4
@@ -55,9 +56,30 @@ jobs:
         run: |
           npm install --no-save --ignore-scripts playwright@1.56.1
           npx playwright install --with-deps chromium
+      - name: Restore encrypted Baked.live session
+        if: env.BAKED_SESSION_KEY != '' && steps.gate.outputs.enabled == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/baked-live-session.enc
+          key: baked-session-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: baked-session-v1-
       - name: Reconcile ten wrestling tubes against fresh master
         if: steps.gate.outputs.enabled == 'true'
-        run: node tubes/bridge/bridge.mjs
+        run: BAKED_SESSION_PATH="$RUNNER_TEMP/baked-live-session.enc" node tubes/bridge/bridge.mjs
+      - name: Check for verified encrypted session
+        if: always() && env.BAKED_SESSION_KEY != '' && steps.gate.outputs.enabled == 'true'
+        id: session-save
+        run: |
+          if [ -f "$RUNNER_TEMP/baked-live-session.enc.verified" ] && [ -f "$RUNNER_TEMP/baked-live-session.enc" ]; then
+            echo 'verified=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Save encrypted Baked.live session
+        if: always() && steps.session-save.outputs.verified == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/baked-live-session.enc
+          key: baked-session-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
       - name: Attach synchronization report and backups
         if: always() && steps.gate.outputs.enabled == 'true'
         uses: actions/upload-artifact@v4

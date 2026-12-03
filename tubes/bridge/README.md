@@ -22,6 +22,20 @@ The secret from the previous `suplex-baked-player` repository cannot be copied b
 
 The bot uses the existing account `buttman-gpt`. The account has verified global administrator rank 10. The registered scope is defined in `../channels.json`; global permissions do not authorize arbitrary channel changes. Bridge artifacts have a 30-day retention setting. Treat configuration backups as sensitive, and review artifact access before sharing them.
 
+## Session reuse (December 2026)
+
+The main bridge and monthly synchronization share one authenticated browser context per run, with a fresh page per operation. The Firefox acceptance check imports the already authenticated context state instead of submitting a second password login. Failed or ambiguous authentication never triggers repeated password submissions within the same run.
+
+To enable reuse between hosted runners, add a **separate, randomly generated 32-byte key**, expressed as 64 hex characters, to the repository Actions secrets under the name `BAKED_SESSION_KEY`. For example, with an authenticated GitHub CLI on a trusted computer:
+
+```sh
+openssl rand -hex 32 | gh secret set BAKED_SESSION_KEY --repo buttocks/bakednetwork
+````
+
+The bridge stores only AES-256-GCM ciphertext in a runner-temp cache file. Only verified Baked.live cookie and origin state is included; no raw cookies, session files or encryption keys are committed, printed or uploaded as artifacts. Both workflows share their existing concurrency group and restore the newest encrypted session cache. Cache eviction or confirmed session expiry can require one new login. An unreadable or incorrectly keyed cache fails closed. If rotating the key, delete the existing `baked-session-v1-` caches before using the new key. Do not reuse the password as the encryption key.
+
+Until the secret is configured, these workflows still use at most one password login per run. This does not change standalone legacy maintenance scripts; do not run them in bulk until their authentication paths have been reviewed. Server-side invalidation/cleanup of old sessions is a separate task for the site operator.
+
 ## Example read-only request
 
 ```json

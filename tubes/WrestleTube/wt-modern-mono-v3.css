@@ -1,0 +1,121 @@
+/* Modern Channel Info — stable horizontal menu with reserved panel space. */
+.wt-mono {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  background: #111111;
+  color: #f1f1f1;
+  border: 1px solid #505050;
+  border-radius: 6px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+.wt-mono .wt-mono-title {
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+.wt-mono .wt-mono-kicker {
+  color: #bdbdbd;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 3px;
+}
+.wt-mono .wt-mono-subtitle {
+  color: #bdbdbd;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin: 4px 0 9px;
+}
+.wt-mono .wt-mono-menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+}
+.wt-mono .wt-mono-menu details { max-width: 100%; margin: 0; }
+
+.wt-mono .wt-mono-menu summary {
+  box-sizing: border-box;
+  cursor: pointer;
+  padding: 5px 12px;
+  background: #252525;
+  color: #ffffff;
+  border: 1px solid #606060;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.wt-mono .wt-mono-menu summary:hover,
+.wt-mono .wt-mono-menu details[open] > summary {
+  background: #f0f0f0;
+  color: #111111;
+  border-color: #f0f0f0;
+}
+.wt-mono .wt-mono-content {
+  box-sizing: border-box;
+  margin: 6px 0 2px;
+  padding: 7px 10px;
+  text-align: left;
+  background: #191919;
+  border: 1px solid #383838;
+  border-radius: 4px;
+  color: #e0e0e0;
+}
+.wt-mono .wt-mono-rules { margin: 2px 0; padding-left: 24px; line-height: 1.65; }
+.wt-mono .wt-mono-entry {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  padding: 5px 0;
+  border-bottom: 1px solid #333333;
+}
+.wt-mono .wt-mono-entry:last-child { border-bottom: 0; }
+.wt-mono .wt-mono-entry strong { color: #ffffff; min-width: 100px; }
+.wt-mono .wt-mono-entry span { flex: 1 1 180px; color: #d0d0d0; }
+.wt-mono .wt-mono-command { font-family: monospace; }
+.wt-mono .wt-mono-note { font-size: 12px; color: #bdbdbd; margin-bottom: 3px; }
+
+
+.wt-mono .wt-mono-entry strong { min-width: 142px; }
+.wt-mono .wt-mono-menu summary:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+.wt-mono .wt-mono-content a {color:#ffffff;text-decoration:underline;}
+.wt-mono .wt-mono-content h4 {color:#ffffff;margin:10px 0 3px;font-size:13px;}
+.wt-mono .wt-mono-entry span {overflow-wrap:anywhere;}
+.wt-mono .wt-mono-subtitle {letter-spacing:1.3px;}
+
+
+/* Keep every summary in its original position. Reserve room inside the
+   Channel Info box so the expanded panel cannot be clipped below it. */
+.wt-mono .wt-mono-menu { position: relative; flex-wrap: nowrap; }
+.wt-mono .wt-mono-menu > details { position: static; flex: 0 1 auto; min-width: 0; }
+.wt-mono .wt-mono-menu > details > summary { padding: 5px 9px; overflow-wrap: anywhere; }
+.wt-mono .wt-mono-menu:has(> details[open]) { padding-bottom: 246px; }
+.wt-mono .wt-mono-menu > details[open] > .wt-mono-content {
+  position: absolute;
+  top: auto;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 240px;
+  max-height: 240px;
+  width: 100%;
+  max-width: 100%;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  margin: 0;
+  border-color: #606060;
+}
+/* Closed details must not contribute content to the menu row. */
+.wt-mono .wt-mono-menu > details:not([open]) > .wt-mono-content { display: none; }

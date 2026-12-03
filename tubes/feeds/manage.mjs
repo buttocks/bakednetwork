@@ -4,6 +4,7 @@
    Uncertain health is always a no-op; confirmed offline removes, recovery adds. */
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import {openSession,authenticateChannel} from '../bridge/auth-session.mjs';
 const SITE='https://baked.live',USER='buttman-gpt';
 const CONFIG='tubes/feeds/managed.json',REPORT='tubes/feeds/last-reconcile.json';
 function safeUrl(raw){
@@ -43,20 +44,11 @@ async function wait(page,predicate,msg,ms=20000){
   }
   throw Error(msg);
 }
-async function login(page,password){
-  await page.goto(SITE+'/login',{waitUntil:'domcontentloaded',timeout:45000});
-  const form=page.locator('form[action="/login"]').last();
-  await form.locator('input[name="name"]').waitFor({state:'visible',timeout:20000});
-  await form.locator('input[name="name"]').fill(USER);
-  await form.locator('input[name="password"]').fill(password);
-  await form.locator('button[type="submit"]').click();
-  await page.waitForLoadState('domcontentloaded');
-  if(/Login Failed|Invalid username\/password/i.test(await page.locator('body').innerText()))throw Error('Baked.live login failed');
-}
 async function main(){
   const cfg=JSON.parse(await fs.readFile(CONFIG,'utf8'));
   if(cfg.schema!==1||!Array.isArray(cfg.managed)||cfg.managed.length>60)throw Error('Invalid owned-feed registry');
-  const ids=new Set(),urls=new Set(),statuses=new Map();
+  const ids=new Set(),urls=new Set(),statuses=new Map(),managedUrls=new Set();
+  const managed=cfg.managed.filter(e=>e.reconcile!==false);
   for(const e of cfg.managed){
     if(typeof e.id!=='string'||!/^[-a-z0-9]{4,64}$/.test(e.id)||ids.has(e.id))throw Error('Duplicate or invalid feed ID');
     ids.add(e.id); const url=safeUrl(e.url);if(urls.has(url))throw Error('Duplicate feed URL');urls.add(url);
@@ -66,6 +58,13 @@ async function main(){
       if(urls.has(legacy))throw Error('Duplicate feed URL or alias');
       urls.add(legacy);
     }
+    if(e.reconcile!==undefined&&typeof e.reconcile!=='boolean')throw Error('Invalid reconciliation flag');
+    if(e.reconcile===false){
+      if(e.statusFile!==undefined||e.statusKey!==undefined||e.previousUrls!==undefined||e.addOnly!==undefined)throw Error('Static feed must not declare automated health or mutation settings');
+      continue;
+    }
+    managedUrls.add(url);
+    for(const old of e.previousUrls||[])managedUrls.add(safeUrl(old));
     if(typeof e.tube!=='string'||!/^[A-Za-z0-9-]{2,35}$/.test(e.tube)||
        typeof e.title!=='string'||e.title.length<8||e.title.length>95||
        typeof e.statusFile!=='string'||!/^tubes\/[A-Za-z0-9-]+\/feed-status\.json$/.test(e.statusFile)||
@@ -76,15 +75,16 @@ async function main(){
   }
   if(process.argv.includes('--self-test')){
     assert.equal(cfg.managed.length,ids.size);
+    assert.equal(managed.length,cfg.managed.filter(e=>e.reconcile!==false).length);
+    assert.ok(managed.length>0);
     assert.throws(()=>safeUrl('https://example.org/feed.html'));
     assert.ok(iframe(cfg.managed[0].url).includes('allowfullscreen'));
     console.log('PASS: owned feed configuration, unique URLs and URL allowlist');
     return;
   }
-  const password=process.env.BAKED_LIVE_PASSWORD;if(!password)throw Error('Missing Baked.live secret');
-  const {chromium}=await import('playwright');
-  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
-  const report={at:new Date().toISOString(),actions:[],channels:{}};
+  const session=await openSession();
+  const {browser,context}=session;
+  const report={at:new Date().toISOString(),actions:cfg.managed.filter(e=>e.reconcile===false).map(e=>({feed:e.id,result:'static-feed-preserved'})),channels:{}};
   try{
     const probeContext=await browser.newContext({viewport:{width:1380,height:880},acceptDownloads:false});
     const page=await probeContext.newPage();
@@ -97,27 +97,15 @@ async function main(){
     }catch{}
     if(!reachable){report.actions.push({result:'site-unavailable-no-changes'});console.log('Baked.live unavailable; reconciliation skipped');return;}
     await probeContext.close();
-    for(const tube of [...new Set(cfg.managed.map(x=>x.tube))]){
-      // Match the successful bridge: isolate login and socket state per channel.
-      const context=await browser.newContext({viewport:{width:1380,height:880},acceptDownloads:false});
+    for(const tube of [...new Set(managed.map(x=>x.tube))]){
+      // Keep one authenticated context; isolate each tube's page/socket state.
       const page=await context.newPage();
       page.setDefaultTimeout(20000);
       try {
       let initial;
       const authenticated=s=>s.connected&&s.loggedIn&&String(s.username||'').toLowerCase()===USER&&String(s.channel||'').toLowerCase()===tube.toLowerCase();
       try{
-        await login(page,password);
-        await page.goto(SITE+'/tv/'+tube,{waitUntil:'domcontentloaded',timeout:45000});
-        // Retry a disconnected socket once; never relax identity or rank checks.
-        try{
-          initial=await wait(page,authenticated,'Cannot verify connected bot identity on '+tube,30000);
-        }catch(e){
-          const snapshot=await state(page).catch(()=>({}));
-          if(snapshot.connected||snapshot.loggedIn)throw e;
-          console.log('CHANNEL_AUTH '+tube+' disconnected; retrying channel navigation once');
-          await page.reload({waitUntil:'domcontentloaded',timeout:45000});
-          initial=await wait(page,authenticated,'Cannot verify connected bot identity on retry for '+tube,30000);
-        }
+        initial=await authenticateChannel(page,session,tube,{snapshot:state,waitFor:wait,retryDisconnected:true});
         await page.waitForTimeout(2200);
         initial=await wait(page,s=>authenticated(s)&&Number.isFinite(s.rank)&&s.rank>=3,'Cannot verify admin identity on '+tube,8000);
       }catch(e){
@@ -131,7 +119,7 @@ async function main(){
       console.log('CHANNEL_AUTH '+tube+' verified rank='+initial.rank);
       report.channels[tube]={before:initial.queue.map(e=>({uid:e.uid,title:e.title,src:e.src})),
         playing:initial.playing,rank:initial.rank};
-      for(const feed of cfg.managed.filter(x=>x.tube===tube)){
+      for(const feed of managed.filter(x=>x.tube===tube)){
         const desired=statuses.get(feed.statusFile)?.channels?.[feed.statusKey]?.available;
         const currentUrl=safeUrl(feed.url);
         const legacyUrls=new Set((feed.previousUrls||[]).map(safeUrl));
@@ -215,11 +203,11 @@ async function main(){
       }
       report.channels[tube].after=initial.queue.map(x=>({uid:x.uid,title:x.title,src:x.src}));
       report.channels[tube].unchangedNonManaged=report.channels[tube].before
-        .filter(x=>!urls.has(x.src))
+        .filter(x=>!managedUrls.has(x.src))
         .every(x=>report.channels[tube].after.some(y=>y.uid===x.uid));
       if(!report.channels[tube].unchangedNonManaged)
         throw Error('An unmanaged playlist entry disappeared during reconciliation');
-      } finally { await context.close(); }
+      } finally { await page.close(); }
     }
   }finally{await browser.close();await fs.writeFile(REPORT,JSON.stringify(report,null,2)+'\n');}
   console.log('RECONCILE_RESULTS '+JSON.stringify(report.actions));

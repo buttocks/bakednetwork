@@ -586,7 +586,7 @@ async function run(request,session=null){
     }
     if(request.action==='verify_native_acceptance'){
       const {verifyNativeAcceptance}=await import('./native-acceptance.mjs');
-      return await verifyNativeAcceptance({page,request,initial,password});
+      return await verifyNativeAcceptance({page,request,initial,password:process.env.BAKED_LIVE_PASSWORD});
     }
     if(request.action==='inventory_legacy_native'){
       if(!Number.isFinite(initial.rank)||initial.rank<3)throw Error('Verified channel admin required for native legacy inventory');

@@ -1,0 +1,72 @@
+/* RDH — Modern Channel Info only */
+.rdh-compact-motd {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  color: #d6e8ec;
+  background: linear-gradient(180deg, #0d2027, #081116);
+  border: 1px solid #284a54;
+  border-radius: 6px;
+  text-align: center;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.rdh-compact-motd::before {
+  content: "REAL DAD'S HIDEOUT";
+  display: block;
+  color: #f5fbfc;
+  font-size: 23px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.2;
+  text-shadow: 0 0 8px #14e3e3;
+}
+.rdh-motd-subtitle {
+  color: #63ffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin: 3px 0 9px;
+}
+.rdh-wol-chat { margin: 0 0 9px; }
+.rdh-wol-chat strong { color: #a1f9ff; }
+.rdh-motd-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+}
+.rdh-motd-tools details { max-width: 100%; }
+.rdh-motd-tools summary {
+  cursor: pointer;
+  color: #a1f9ff;
+  background: #102c35;
+  border: 1px solid #397f90;
+  border-radius: 5px;
+  padding: 4px 10px;
+  font-weight: 700;
+}
+.rdh-rules {
+  text-align: left;
+  margin: 8px 0;
+  padding: 0 10px 0 26px;
+  line-height: 1.6;
+}
+.rdh-newsletter-controls b {
+  color: #a1f9ff;
+  background: #102c35;
+  border-radius: 3px;
+  padding: 2px 5px;
+}
+.rdh-registration-row {
+  margin: 9px 0 0;
+  padding-top: 7px;
+  border-top: 1px solid #284a54;
+  color: #91a8af;
+  font-size: 11px;
+}
+.rdh-registration-row a { color: #63ffff; text-decoration: underline; }

@@ -24,7 +24,6 @@ jobs:
       YOUTUBE_DATA_API_KEY: ${{ secrets.YOUTUBE_DATA_API_KEY }}
       BAKED_LIVE_PASSWORD: ${{ secrets.BAKED_LIVE_PASSWORD }}
       BAKED_SESSION_KEY: ${{ secrets.BAKED_SESSION_KEY }}
-      BAKED_SESSION_PATH: ${{ runner.temp }}/baked-live-session.enc
       BAKED_BRIDGE_REQUEST: tubes/bridge/request.json
     steps:
       - name: Check out reviewed commands
@@ -73,7 +72,7 @@ jobs:
           key: baked-session-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: baked-session-v1-
       - name: Audit or update authorized channel iframe
-        run: node tubes/bridge/bridge.mjs
+        run: BAKED_SESSION_PATH="$RUNNER_TEMP/baked-live-session.enc" node tubes/bridge/bridge.mjs
       - name: Save encrypted Baked.live session
         if: success() && env.BAKED_SESSION_KEY != ''
         uses: actions/cache/save@v4

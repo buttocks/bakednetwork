@@ -7,6 +7,7 @@
  */
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import {createCipheriv,createDecipheriv,randomBytes} from 'node:crypto';
 import {cleanLegacyNativeFeatures,legacyNativeSelfTest} from './native-legacy-cleanup.mjs';
 
 const SITE='https://baked.live';
@@ -302,20 +303,87 @@ async function login(page,password){
   if(/Login Failed|Invalid username\/password/i.test(body))throw Error('Baked.live login failed');
   // The channel's CLIENT state below provides the authoritative login/rank check.
 }
-async function run(request,session=null){
-  const password=process.env.BAKED_LIVE_PASSWORD;
-  if(!password)throw Error('Missing GitHub Actions secret BAKED_LIVE_PASSWORD; see tubes/bridge/README.md');
-  const ownsBrowser=!session;
+// Only encrypted authentication state may leave the ephemeral runner.
+const SESSION_AAD=Buffer.from('bakednetwork/buttman-gpt/session/v1');
+function sealSession(state,key){
+  const iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',key,iv);
+  cipher.setAAD(SESSION_AAD);
+  const data=Buffer.concat([cipher.update(JSON.stringify(state),'utf8'),cipher.final()]);
+  return Buffer.concat([iv,cipher.getAuthTag(),data]);
+}
+function unsealSession(data,key){
+  if(data.length<29||data.length>2*1024*1024)throw Error('Invalid encrypted session length');
+  const decipher=createDecipheriv('aes-256-gcm',key,data.subarray(0,12));
+  decipher.setAAD(SESSION_AAD);decipher.setAuthTag(data.subarray(12,28));
+  return JSON.parse(Buffer.concat([decipher.update(data.subarray(28)),decipher.final()]).toString('utf8'));
+}
+function scopedState(state){
+  return {
+    cookies:state.cookies.filter(c=>['baked.live','.baked.live'].includes(c.domain)),
+    origins:state.origins.filter(o=>o.origin===SITE)
+  };
+}
+async function openSession(scaryVerify=false){
+  if(!process.env.BAKED_LIVE_PASSWORD)throw Error('Missing BAKED_LIVE_PASSWORD');
+  const path=process.env.BAKED_SESSION_PATH,keyText=process.env.BAKED_SESSION_KEY;
+  let key=null,state=null;
+  if(keyText){
+    if(!path||!/^[a-f0-9]{64}$/i.test(keyText))throw Error('Invalid BAKED_SESSION_KEY or missing session path');
+    key=Buffer.from(keyText,'hex');
+    let data;
+    try{data=await fs.readFile(path);}catch(error){if(error.code!=='ENOENT')throw Error('Cannot read encrypted session');}
+    if(data){
+      try{state=scopedState(unsealSession(data,key));}catch{throw Error('Encrypted session could not be opened; review key/cache before retrying');}
+    }
+  }
   const {chromium}=await import('playwright');
+  const browser=await chromium.launch({headless:true,args:['--no-sandbox'],...(scaryVerify?{channel:'chrome'}:{})});
+  try{
+    const context=await browser.newContext({viewport:{width:1380,height:880},acceptDownloads:false,...(state?{storageState:state}:{})});
+    return {browser,context,key,path,restored:!!state,authenticated:false,loginAttempted:false};
+  }catch(error){await browser.close();throw error;}
+}
+async function authenticateChannel(page,session,channel){
+  const identity=s=>s.connected&&s.loggedIn&&String(s.username||'').toLowerCase()===USERNAME&&String(s.channel||'').toLowerCase()===channel.toLowerCase();
+  const navigate=()=>page.goto(SITE+'/tv/'+channel,{waitUntil:'domcontentloaded',timeout:45000});
+  const loginOnce=async()=>{
+    if(session.loginAttempted)throw Error('Login already attempted; refusing repeated password login');
+    session.loginAttempted=true;
+    await login(page,process.env.BAKED_LIVE_PASSWORD);
+  };
+  if(!session.restored&&!session.authenticated)await loginOnce();
+  await navigate();
+  let initial;
+  try{initial=await waitFor(page,identity,'Could not confirm authenticated account and channel connection',30000);}
+  catch(error){
+    // Only a confirmed guest on the intended channel permits replacing an expired
+    // restored session. A timeout, wrong identity or broken socket is not proof.
+    const s=await snapshot(page);
+    if(!session.restored||session.authenticated||session.loginAttempted||!s.connected||s.loggedIn||String(s.channel||'').toLowerCase()!==channel.toLowerCase())throw error;
+    await session.context.clearCookies();
+    await page.evaluate(()=>{localStorage.clear();sessionStorage.clear();});
+    await loginOnce();
+    await navigate();
+    initial=await waitFor(page,identity,'Could not confirm authenticated account after session renewal',30000);
+  }
+  session.authenticated=true;
+  if(session.key){
+    const state=scopedState(await session.context.storageState());
+    const data=sealSession(state,session.key);
+    await fs.writeFile(session.path+'.tmp',data,{mode:0o600});
+    await fs.rename(session.path+'.tmp',session.path);
+  }
+  return initial;
+}
+async function run(request,session=null){
+  const ownsBrowser=!session;
   const scaryVerify=request.action==='verify_scarytube_playback';
-  // GitHub's Ubuntu hosted image includes Google Chrome, which supports AVC/AAC.
-  // Keep all other bridge operations on their existing browser.
-  const browser=session?.browser??await chromium.launch({headless:true,args:['--no-sandbox'],...(scaryVerify?{channel:'chrome'}:{})});
+  session??=await openSession(scaryVerify);
+  const {browser,context}=session;
   if(scaryVerify)console.log('ScaryTube verification using Google Chrome '+browser.version());
   let page;
   try{
-    const context=session?.context??await browser.newContext({viewport:{width:1380,height:880},acceptDownloads:false});
-    page=session?.page??await context.newPage();
+    page=await context.newPage();
     const scaryNet={embedded:{},direct:{}};
     function observeScaryNetwork(target,bucket){
       const classify=raw=>{
@@ -337,11 +405,7 @@ async function run(request,session=null){
     }
     if(request.action==='verify_scarytube_playback')observeScaryNetwork(page,scaryNet.embedded);
     page.setDefaultTimeout(20000);
-    if(!session)await login(page,password);
-    await page.goto(SITE+'/tv/'+request.channel,{waitUntil:'domcontentloaded',timeout:45000});
-    let initial=await waitFor(page,state=>state.connected&&state.loggedIn&&
-      String(state.username||'').toLowerCase()===USERNAME&&String(state.channel||'').toLowerCase()===request.channel.toLowerCase(),
-      'Could not confirm authenticated account and channel connection',30000);
+    let initial=await authenticateChannel(page,session,request.channel);
     // Channel rank and playlist events can arrive after the login identity event.
     // Allow them to settle. Read-only audits also work when rank is insufficient;
     // all mutations continue to require verified Admin rank.
@@ -896,9 +960,16 @@ async function run(request,session=null){
     return {request_id:request.request_id,channel:request.channel,action:request.action,
       status:request.action==='replace_iframe'?'replaced':'added',src:request.src,
       old_src:request.old_src||undefined,items_before:initial.queue.length,items_after:after.queue.length};
-  }finally{if(ownsBrowser)await browser.close();}
+  }finally{try{if(page)await page.close();}finally{if(ownsBrowser)await browser.close();}}
 }
 function selfTest(){
+  const key=randomBytes(32),state={cookies:[{domain:'.baked.live',name:'test',value:'fake'},{domain:'example.com',name:'other'}],origins:[{origin:SITE,localStorage:[]},{origin:'https://example.com',localStorage:[]}]};
+  const scoped=scopedState(state),sealed=sealSession(scoped,key);
+  assert.equal(scoped.cookies.length,1);assert.equal(scoped.origins.length,1);
+  assert.deepEqual(unsealSession(sealed,key),scoped);
+  assert.throws(()=>unsealSession(sealed,randomBytes(32)));
+  const tampered=Buffer.from(sealed);tampered[tampered.length-1]^=1;
+  assert.throws(()=>unsealSession(tampered,key));
   legacyNativeSelfTest();
   const monthlyTargets=['wrestling2','wrestling3','Wrestling4','wrestling5','WWF-WWE','NWA-TNA','RetroWrestling','shoot','indies','roh'];
   assert.equal(MANUAL_CHAT_IMPORT_CHANNELS.size,monthlyTargets.length);
@@ -971,16 +1042,8 @@ else{
       if(requests.some(r=>r.action==='pilot_chat_sync')&&!(requests.length===2&&requests[0].action==='inventory_chat_sync'&&requests[0].channel==='Wrestling'&&requests[1].action==='pilot_chat_sync'&&requests[1].channel==='wrestling2'))throw Error('Pilot requires fresh master inventory followed by Wrestling 2 only');
       if(requests.some(r=>!['audit_legacy_paths','backup_skin','audit_skin','audit_emotes','audit_playlist_media','clean_dead_playlist','plan_legacy_options','migrate_legacy_options','clean_dead_emotes','repair_dg_logo','fix_queue_attribution','inventory_chat_sync','inventory_legacy_native','retire_legacy_native','pilot_chat_sync','sync_wrestletube_chat','import_wrestletube_chat','add_iframe'].includes(r.action)))throw Error('Unsupported batch operation');
       const results=[];
-      const canReuseSession=requests.every(r=>['inventory_legacy_native','retire_legacy_native'].includes(r.action));
-      let session=null;
-      if(canReuseSession){
-        const {chromium}=await import('playwright');
-        const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
-        const context=await browser.newContext({viewport:{width:1380,height:880},acceptDownloads:false});
-        const page=await context.newPage();page.setDefaultTimeout(20000);
-        try{await login(page,process.env.BAKED_LIVE_PASSWORD);session={browser,context,page};}
-        catch(error){await browser.close();throw error;}
-      }
+      // One authenticated browser context for every validated batch; a fresh page per operation.
+      const session=await openSession();
       try{
         for(const request of requests){
           try{const result=await run(request,session);results.push(result);console.log('Batch '+request.channel+' '+result.status+(result.legacy?' admin='+result.admin_verified+' rank='+result.rank+' legacy='+Object.values(result.legacy).flat().length:''));}

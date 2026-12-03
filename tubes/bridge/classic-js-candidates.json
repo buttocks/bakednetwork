@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "status": "preview-passed-preflight-required",
-  "liveWrites": 0,
-  "css": "unmatched; requires reviewed exact source",
+  "status": "live-js-only-verified",
+  "liveWrites": 6,
+  "css": "Exact full inline CSS still unmatched; do not clear",
   "rows": [
     {
       "slug": "wcw",
@@ -46,5 +46,6 @@
   ],
   "previousPreviewRun": 46999966493,
   "previewRun": 47000676858,
-  "previewCommit": "cada7782a75c901b1102a41e48c4f1e2eb9a9224"
+  "previewCommit": "cada7782a75c901b1102a41e48c4f1e2eb9a9224",
+  "liveRun": 47006323445
 }

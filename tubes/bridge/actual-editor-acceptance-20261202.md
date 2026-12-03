@@ -84,3 +84,17 @@ WCW, WWF-WWE and RetroWrestling: staged JS-only candidates from exact already-pu
 Run 47000676858 (commit cada778): all three candidates executed with legacy loader removed; one Embiggen, three expanded and one normal cycle, native audio 15 controls, unchanged sampled layouts and no new browser errors. Inherited legacy panel remains; 390px overflow remains; WCW/WWF had four existing page errors. Existing inline helpers were still present in preview. Stage identical canonical JS files and run automatic read-only preflight. Manual apply is separate, rechecks exact pinned and candidate blobs, visible owner JS editor and reviewed source match, preserves CSS/MOTD fingerprints, verifies after each write and restores exact prior matching JS/URL on failure. No CSS or queue writes. No complete acceptance claim.
 
 Preflight run 47001613213 passed WCW (1053 inline JS bytes), WWF-WWE (1505), RetroWrestling (1466), zero writes. Owner continuation approved JS-only rollout. Automatic apply is limited to the first push run immediately following the verified preflight commit 8f76bfff5fc5e6575e702b8c0e37e8c2812807bd; reruns and later pushes are preflight-only unless explicitly dispatched with apply. Existing source checks and rollback remain mandatory. No CSS migration or full acceptance implied.
+
+## Classic JS rollout — run 47006323445
+All three canonical JS migrations passed live verification with two writes each, zero visible inline JS bytes, one native Embiggen, 15 native audio controls, no legacy loader, unchanged CSS/MOTD fingerprints. No rollback. This is JS-only acceptance.
+
+## CSS source reconciliation
+Historical RetroWrestling spacing deployment run 45921683229 logged its generated selected rule; reconstructed the known fallback, spacing and inline rules blocks in deployment order. This is a partial source candidate, not an exact complete backup. WCW and WWF-WWE inline rules source remains incomplete. Prior visible editor byte counts vs reconstructed repository bytes:
+
+| Tube | Live bytes | Known reconstruction bytes |
+|---|---:|---:|
+| WCW | 3576 | 3192 |
+| WWF-WWE | 4684 | 4300 |
+| RetroWrestling | 5001 | 4714 |
+
+Byte counts are diagnostic only; normalization and separators may affect lengths. Exact full source equality has not been established. Obtain owner-supplied full CSS for these three tubes, with sensitive material reviewed before publishing. Do not clear or alter inline CSS using partial sources. No new live command was issued for this reconciliation.

@@ -1,0 +1,3 @@
+/* BEGIN RETRO HEADER SPACING v1 */
+body:has(#rw-header):has(#motd .rw-static-header) #mainpage{padding-top:0!important}
+/* END RETRO HEADER SPACING v1 */

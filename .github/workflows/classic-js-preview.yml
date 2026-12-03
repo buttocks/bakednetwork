@@ -32,3 +32,5 @@ jobs:
           path: classic-js-preview.json
 
 # Retry: recognize pinned asset requests with numeric jQuery cache busters and verify execution marker.
+
+# Preview native-only control baseline after removing exact legacy sequencer blocks.

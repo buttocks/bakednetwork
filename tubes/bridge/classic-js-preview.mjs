@@ -14,16 +14,16 @@ const host='https://cdn.jsdelivr.net/gh/buttocks/bakednetwork@969cb185f134f7f5a0
 async function emotes(p){
  const b=p.locator('#leftcontrols #ugh'),m=p.locator('#emotelist');
  await p.waitForFunction(()=>window.BakedEmbiggenLifecycleFix?.version==='1.0.3',null,{timeout:15000});
- assert.equal(await b.count(),1);
+ assert.equal(await b.count(),1,'Exactly one native Embiggen button required');
  const base=await p.evaluate(()=>[EMOTELIST.cols,EMOTELIST.itemsPerPage]);
  for(const close of ['button','escape','backdrop']){
   await b.click();await p.waitForFunction(()=>window.BakedEmbiggenLifecycleFix?.shown===true,null,{timeout:8000});
   assert.deepEqual(await p.evaluate(()=>[EMOTELIST.cols,EMOTELIST.itemsPerPage]),[10,80]);
   if(close==='escape')await p.keyboard.press('Escape');else if(close==='backdrop')await m.click({position:{x:5,y:5}});else await m.locator('.modal-header button.close,.modal-header [data-dismiss="modal"]').first().click();
   await m.waitFor({state:'hidden',timeout:8000});await p.waitForFunction(()=>!window.BakedEmbiggenLifecycleFix?.busy&&!document.querySelector('.modal-backdrop'),null,{timeout:8000});
-  assert.equal(await b.count(),1);assert.deepEqual(await p.evaluate(()=>[EMOTELIST.cols,EMOTELIST.itemsPerPage]),base);
+  assert.equal(await b.count(),1,'Exactly one native Embiggen button required');assert.deepEqual(await p.evaluate(()=>[EMOTELIST.cols,EMOTELIST.itemsPerPage]),base);
  }
- await p.locator('#emotelistbtn').click();await m.waitFor({state:'visible',timeout:8000});await m.locator('.modal-header button.close,.modal-header [data-dismiss="modal"]').first().click();await m.waitFor({state:'hidden',timeout:8000});assert.equal(await b.count(),1);
+ await p.locator('#emotelistbtn').click();await m.waitFor({state:'visible',timeout:8000});await m.locator('.modal-header button.close,.modal-header [data-dismiss="modal"]').first().click();await m.waitFor({state:'hidden',timeout:8000});assert.equal(await b.count(),1,'Exactly one native Embiggen button required');
 }
 async function observe(spec,preview){
  const ctx=await browser.newContext({viewport:{width:1440,height:1000},serviceWorkers:'block'});
@@ -70,8 +70,8 @@ try{
  for(const spec of specs){
   const baseline=await observe(spec,false);await new Promise(r=>setTimeout(r,5000));
   const candidate=await observe(spec,true);
-  const equivalent=baseline.status==='observed'&&candidate.status==='observed'&&JSON.stringify(baseline.controls)===JSON.stringify(candidate.controls)&&JSON.stringify(baseline.layout)===JSON.stringify(candidate.layout)&&candidate.pageErrors<=baseline.pageErrors&&candidate.layout.every(x=>x.header&&x.menuCount===1&&x.menuVisible&&x.player&&x.chat&&x.queue)&&candidate.emotes==='3 expanded and 1 normal passed';
-  const row={channel:spec.channel,baseline,candidate,status:equivalent?'preview-pass-inline-helper-still-present':'blocked',scope:'browser-only substitution; existing inline JS and CSS unchanged; not deployment approval'};
+  const equivalent=baseline.status==='observed'&&candidate.status==='observed'&&candidate.controls.nativeAudio===1&&candidate.controls.nativeControls>=baseline.controls.nativeControls&&candidate.controls.legacyAudio<=baseline.controls.legacyAudio&&candidate.controls.embiggen===1&&candidate.controls.macros===1&&!candidate.controls.legacyLoader&&JSON.stringify(baseline.layout)===JSON.stringify(candidate.layout)&&candidate.pageErrors<=baseline.pageErrors&&candidate.layout.every(x=>x.header&&x.menuCount===1&&x.menuVisible&&x.player&&x.chat&&x.queue)&&candidate.emotes==='3 expanded and 1 normal passed';
+  const row={channel:spec.channel,baseline,candidate,status:equivalent?'preview-pass-loader-retired-inline-helper-still-present':'blocked',scope:'browser-only substitution; existing inline JS and CSS unchanged; not deployment approval'};
   rows.push(row);console.log('CLASSIC_JS_PREVIEW '+JSON.stringify(row));await new Promise(r=>setTimeout(r,5000));
  }
 }finally{await browser.close()}

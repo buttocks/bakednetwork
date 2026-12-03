@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "staged-not-runtime-tested",
+  "status": "loader-retirement-preview-pending",
   "liveWrites": 0,
   "css": "unmatched; requires reviewed exact source",
   "rows": [
@@ -10,7 +10,8 @@
       "baseRef": "969cb185f134f7f5a059cf856a5e6b25245ea135",
       "baseBlob": "c08c371ed19b16116443cd6d1e299e28b9e71831",
       "helperBlob": "dc0bac8665bb91b3edcf71596d693aaed22b6f20",
-      "fixBlob": "33952c24c84b8b043c0fdd08d153b919fdc2a093"
+      "fixBlob": "33952c24c84b8b043c0fdd08d153b919fdc2a093",
+      "change": "Removed unique legacy module sequencer initialization; retained channel-specific code, rules and shared fix."
     },
     {
       "slug": "wwf-wwe",
@@ -18,7 +19,8 @@
       "baseRef": "969cb185f134f7f5a059cf856a5e6b25245ea135",
       "baseBlob": "224bb7f922305a6938fb99259f1493269713a19a",
       "helperBlob": "4a4c0b09c6a2dccd5ee18bc2f5581033bac08bfb",
-      "fixBlob": "33952c24c84b8b043c0fdd08d153b919fdc2a093"
+      "fixBlob": "33952c24c84b8b043c0fdd08d153b919fdc2a093",
+      "change": "Removed unique legacy module sequencer initialization; retained channel-specific code, rules and shared fix."
     },
     {
       "slug": "retrowrestling",
@@ -26,7 +28,9 @@
       "baseRef": "969cb185f134f7f5a059cf856a5e6b25245ea135",
       "baseBlob": "d03750ad4ad235e44385fc233e23537760043409",
       "helperBlob": "97607070001c8134a31ffaa3635e56ef25f3f6f6",
-      "fixBlob": "33952c24c84b8b043c0fdd08d153b919fdc2a093"
+      "fixBlob": "33952c24c84b8b043c0fdd08d153b919fdc2a093",
+      "change": "Removed unique legacy module sequencer initialization; retained channel-specific code, rules and shared fix."
     }
-  ]
+  ],
+  "previousPreviewRun": 46999966493
 }

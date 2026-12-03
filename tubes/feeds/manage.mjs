@@ -4,6 +4,7 @@
    Uncertain health is always a no-op; confirmed offline removes, recovery adds. */
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import {openSession,authenticateChannel} from '../bridge/auth-session.mjs';
 const SITE='https://baked.live',USER='buttman-gpt';
 const CONFIG='tubes/feeds/managed.json',REPORT='tubes/feeds/last-reconcile.json';
 function safeUrl(raw){
@@ -43,16 +44,6 @@ async function wait(page,predicate,msg,ms=20000){
   }
   throw Error(msg);
 }
-async function login(page,password){
-  await page.goto(SITE+'/login',{waitUntil:'domcontentloaded',timeout:45000});
-  const form=page.locator('form[action="/login"]').last();
-  await form.locator('input[name="name"]').waitFor({state:'visible',timeout:20000});
-  await form.locator('input[name="name"]').fill(USER);
-  await form.locator('input[name="password"]').fill(password);
-  await form.locator('button[type="submit"]').click();
-  await page.waitForLoadState('domcontentloaded');
-  if(/Login Failed|Invalid username\/password/i.test(await page.locator('body').innerText()))throw Error('Baked.live login failed');
-}
 async function main(){
   const cfg=JSON.parse(await fs.readFile(CONFIG,'utf8'));
   if(cfg.schema!==1||!Array.isArray(cfg.managed)||cfg.managed.length>60)throw Error('Invalid owned-feed registry');
@@ -81,9 +72,8 @@ async function main(){
     console.log('PASS: owned feed configuration, unique URLs and URL allowlist');
     return;
   }
-  const password=process.env.BAKED_LIVE_PASSWORD;if(!password)throw Error('Missing Baked.live secret');
-  const {chromium}=await import('playwright');
-  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  const session=await openSession();
+  const {browser,context}=session;
   const report={at:new Date().toISOString(),actions:[],channels:{}};
   try{
     const probeContext=await browser.newContext({viewport:{width:1380,height:880},acceptDownloads:false});
@@ -98,26 +88,14 @@ async function main(){
     if(!reachable){report.actions.push({result:'site-unavailable-no-changes'});console.log('Baked.live unavailable; reconciliation skipped');return;}
     await probeContext.close();
     for(const tube of [...new Set(cfg.managed.map(x=>x.tube))]){
-      // Match the successful bridge: isolate login and socket state per channel.
-      const context=await browser.newContext({viewport:{width:1380,height:880},acceptDownloads:false});
+      // Keep one authenticated context; isolate each tube's page/socket state.
       const page=await context.newPage();
       page.setDefaultTimeout(20000);
       try {
       let initial;
       const authenticated=s=>s.connected&&s.loggedIn&&String(s.username||'').toLowerCase()===USER&&String(s.channel||'').toLowerCase()===tube.toLowerCase();
       try{
-        await login(page,password);
-        await page.goto(SITE+'/tv/'+tube,{waitUntil:'domcontentloaded',timeout:45000});
-        // Retry a disconnected socket once; never relax identity or rank checks.
-        try{
-          initial=await wait(page,authenticated,'Cannot verify connected bot identity on '+tube,30000);
-        }catch(e){
-          const snapshot=await state(page).catch(()=>({}));
-          if(snapshot.connected||snapshot.loggedIn)throw e;
-          console.log('CHANNEL_AUTH '+tube+' disconnected; retrying channel navigation once');
-          await page.reload({waitUntil:'domcontentloaded',timeout:45000});
-          initial=await wait(page,authenticated,'Cannot verify connected bot identity on retry for '+tube,30000);
-        }
+        initial=await authenticateChannel(page,session,tube,{snapshot:state,waitFor:wait,retryDisconnected:true});
         await page.waitForTimeout(2200);
         initial=await wait(page,s=>authenticated(s)&&Number.isFinite(s.rank)&&s.rank>=3,'Cannot verify admin identity on '+tube,8000);
       }catch(e){
@@ -219,7 +197,7 @@ async function main(){
         .every(x=>report.channels[tube].after.some(y=>y.uid===x.uid));
       if(!report.channels[tube].unchangedNonManaged)
         throw Error('An unmanaged playlist entry disappeared during reconciliation');
-      } finally { await context.close(); }
+      } finally { await page.close(); }
     }
   }finally{await browser.close();await fs.writeFile(REPORT,JSON.stringify(report,null,2)+'\n');}
   console.log('RECONCILE_RESULTS '+JSON.stringify(report.actions));

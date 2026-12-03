@@ -372,6 +372,7 @@ async function authenticateChannel(page,session,channel){
     const data=sealSession(state,session.key);
     await fs.writeFile(session.path+'.tmp',data,{mode:0o600});
     await fs.rename(session.path+'.tmp',session.path);
+    await fs.writeFile(session.path+'.verified','verified\n',{mode:0o600});
   }
   return initial;
 }

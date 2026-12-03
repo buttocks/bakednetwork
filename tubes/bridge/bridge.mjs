@@ -19,6 +19,8 @@ const MANUAL_CHAT_IMPORT_CHANNELS=new Set(["WWF-WWE","NWA-TNA","RetroWrestling",
 const ONBOARDING=new Set(REGISTRY.filter(c=>c.stage==='onboarding').map(c=>c.slug));
 const ORIGINAL_CHANNELS=new Set(['luchatube','NJPW']);
 const IFRAME_WRITE_CHANNELS=new Set(['WWF-WWE','puro','joshi','RetroWrestling','indies']);
+const SC_SUPLEX_ONCE=Object.freeze({"schema":1,"request_id":"sc_suplex_once_20261203","channel":"SC","action":"add_iframe","title":"SUPLEX TV — 24/7 Wrestling","src":"https://buttocks.github.io/suplex-baked-player/"});
+const isScSuplexOnce=raw=>!!raw&&Object.keys(raw).length===Object.keys(SC_SUPLEX_ONCE).length&&Object.entries(SC_SUPLEX_ONCE).every(([key,value])=>raw[key]===value);
 const PLAYER_ORIGIN='https://buttocks.github.io';
 const PLAYER_ROOT='/suplex-baked-player/';
 const REQUEST_PATH=process.env.BAKED_BRIDGE_REQUEST || 'tubes/bridge/request.json';
@@ -65,6 +67,7 @@ function validate(raw){
   const allowed=['schema','request_id','channel','action','title','src','old_src','offset','limit','items'];
 
   for(const key of Object.keys(raw))if(!allowed.includes(key))throw Error('Unknown request key: '+key);
+  if(isScSuplexOnce(raw))return {...SC_SUPLEX_ONCE};
   if(raw.schema!==1||!CHANNELS.has(raw.channel))throw Error('Unsupported schema or unauthorized channel');
   if(raw.items!==undefined&&raw.action!=='add_iframes_batch')throw Error('Items only allowed for iframe batches');
   if(raw.action==='retire_legacy_native'){
@@ -820,6 +823,20 @@ async function run(request,session=null){
       return {request_id:request.request_id,channel:'multiple',action:request.action,
         status:failed?'partial':'completed',items:outcomes};
     }
+    if(isScSuplexOnce(request)){
+      const {requireRegisteredChannel}=await import('./registration-guard.mjs');
+      await requireRegisteredChannel(page);
+      initial=await snapshot(page);
+      if(!initial.connected||!initial.loggedIn||String(initial.username||'').toLowerCase()!==USERNAME||
+         String(initial.channel||'').toLowerCase()!=='sc'||!Number.isFinite(initial.rank)||initial.rank<3||!initial.permissions.permanent)
+        throw Error('SC permanent playlist authorization not verified');
+      mutationAllowed(initial,request.action);
+      const matches=initial.queue.filter(x=>x.src===request.src||x.src===request.src+'index.html');
+      if(matches.length>1||matches.some(x=>x.temp))throw Error('Ambiguous or temporary SUPLEX entry; no duplicate added');
+      if(matches.length===1)return {...request,status:'already-present'};
+      // Append only. Never register a room, delete media, change skins or advance playback.
+      // Do not export private channel configuration from this public repository.
+    }
     const already=exactMatches(initial,request.src);
     if(already.length>1)throw Error('Multiple existing copies of target iframe; refusing duplicate actions');
     if(request.channel==='ScaryTube'&&already.some(x=>x.temp))throw Error('Existing ScaryTube iframe is temporary; refusing duplicate');
@@ -877,6 +894,9 @@ async function run(request,session=null){
   }finally{try{if(page)await page.close();}finally{if(ownsBrowser)await browser.close();}}
 }
 function selfTest(){
+  assert.deepEqual(validate({...SC_SUPLEX_ONCE}),SC_SUPLEX_ONCE);
+  assert.throws(()=>validate({...SC_SUPLEX_ONCE,src:'https://example.com/'}));
+  assert.throws(()=>validate({...SC_SUPLEX_ONCE,request_id:'other_request'}));
   const key=randomBytes(32),state={cookies:[{domain:'.baked.live',name:'test',value:'fake'},{domain:'example.com',name:'other'}],origins:[{origin:SITE,localStorage:[]},{origin:'https://example.com',localStorage:[]}]};
   const scoped=scopedState(state),sealed=sealSession(scoped,key);
   assert.equal(scoped.cookies.length,1);assert.equal(scoped.origins.length,1);

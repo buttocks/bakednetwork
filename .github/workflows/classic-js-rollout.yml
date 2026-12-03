@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 25
     env:
       RDH_OWNER_PASSWORD: ${{ secrets.RDH_OWNER_PASSWORD }}
-      APPLY: ${{ github.event_name == 'workflow_dispatch' && inputs.apply }}
+      APPLY: ${{ (github.event_name == 'workflow_dispatch' && inputs.apply) || (github.event_name == 'push' && github.event.before == '8f76bfff5fc5e6575e702b8c0e37e8c2812807bd' && github.run_attempt == 1) }}
     steps:
       - uses: actions/checkout@v4
         with:

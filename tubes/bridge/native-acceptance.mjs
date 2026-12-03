@@ -24,7 +24,7 @@ async function verifyPage(page,slug){
  const target=SITE+'/tv/'+slug;
  if((await page.url())!==target)await page.goto(target,{waitUntil:'domcontentloaded',timeout:45000});
  else await page.reload({waitUntil:'domcontentloaded',timeout:45000});
- await page.waitForFunction(name=>window.socket?.connected&&window.CLIENT?.logged_in&&
+ await page.waitForFunction(name=>window.socket?.connected&&window.CLIENT?.logged_in&&String(window.CLIENT?.name||'').toLowerCase()==='buttman-gpt'&&
    String(window.CHANNEL?.name||'').toLowerCase()===name.toLowerCase(),slug,{timeout:30000});
  await page.waitForTimeout(1800);
  return page.evaluate(({expected,expectedExternal})=>{
@@ -70,17 +70,7 @@ async function verifyPage(page,slug){
   };
  },{expected:slug,expectedExternal:URLS[slug]||''});
 }
-async function login(page,password){
- await page.goto(SITE+'/login',{waitUntil:'domcontentloaded',timeout:45000});
- const form=page.locator('form[action="/login"]').last();
- await form.locator('input[name="name"]',{}).fill(USERNAME);
- await form.locator('input[name="password"]',{}).fill(password);
- await form.locator('button[type="submit"]',{}).click();
- await page.waitForLoadState('domcontentloaded');
- const body=await page.locator('body').innerText();
- if(/Login Failed|Invalid username\/password/i.test(body))throw Error('Baked.live login failed in Firefox');
-}
-export async function verifyNativeAcceptance({page,request,password}){
+export async function verifyNativeAcceptance({page,request}){
  if(String(request.channel).toLowerCase()!=='gallios_lair')throw Error('Native acceptance request must be anchored to Gallios_Lair');
  const results={chromium:[],firefox:[],checks:{scriptsDisabled:true,localOnlyChat:true},status:'started'};
  await page.addInitScript(initConsent);
@@ -93,13 +83,13 @@ export async function verifyNativeAcceptance({page,request,password}){
   const {firefox}=await import('playwright');
   const browser=await firefox.launch({headless:true});
   try{
-   const context=await browser.newContext({viewport:{width:1380,height:880},acceptDownloads:false});
+   const state=await page.context().storageState();
+   const context=await browser.newContext({viewport:{width:1380,height:880},acceptDownloads:false,storageState:{cookies:state.cookies.filter(c=>['baked.live','.baked.live'].includes(c.domain)),origins:state.origins.filter(o=>o.origin===SITE)}});
    const fx=await context.newPage();fx.setDefaultTimeout(20000);
-   await login(fx,password);
    await fx.addInitScript(initConsent);
    for(const slug of TARGETS){
     await fx.goto(SITE+'/tv/'+slug,{waitUntil:'domcontentloaded',timeout:45000});
-    await fx.waitForFunction(name=>window.socket?.connected&&window.CLIENT?.logged_in&&
+    await fx.waitForFunction(name=>window.socket?.connected&&window.CLIENT?.logged_in&&String(window.CLIENT?.name||'').toLowerCase()==='buttman-gpt'&&
       String(window.CHANNEL?.name||'').toLowerCase()===name.toLowerCase(),slug,{timeout:30000});
     await fx.waitForTimeout(1800);
     const report=await verifyPage(fx,slug);

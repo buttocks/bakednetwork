@@ -20,7 +20,6 @@ jobs:
     env:
       BAKED_LIVE_PASSWORD: ${{ secrets.BAKED_LIVE_PASSWORD }}
       BAKED_SESSION_KEY: ${{ secrets.BAKED_SESSION_KEY }}
-      BAKED_SESSION_PATH: ${{ runner.temp }}/baked-live-session.enc
       BAKED_BRIDGE_REQUEST: tubes/bridge/scheduled-chat-sync-request.json
     steps:
       - uses: actions/checkout@v4
@@ -66,7 +65,7 @@ jobs:
           restore-keys: baked-session-v1-
       - name: Reconcile ten wrestling tubes against fresh master
         if: steps.gate.outputs.enabled == 'true'
-        run: node tubes/bridge/bridge.mjs
+        run: BAKED_SESSION_PATH="$RUNNER_TEMP/baked-live-session.enc" node tubes/bridge/bridge.mjs
       - name: Save encrypted Baked.live session
         if: success() && env.BAKED_SESSION_KEY != '' && steps.gate.outputs.enabled == 'true'
         uses: actions/cache/save@v4

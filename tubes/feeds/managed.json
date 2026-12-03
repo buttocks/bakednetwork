@@ -302,8 +302,9 @@
       "addOnly": true
     },
     {
-      "tube": "Beavis & Butt-Head",
+      "tube": "beavisnbutthead",
       "id": "beavis-and-butthead-archive",
+      "reconcile": false,
       "title": "BAKED TV — BEAVIS & BUTT-HEAD",
       "url": "https://buttocks.github.io/bakednetwork/tubes/BeavisButthead/feed.html?channel=beavisnbutthead&embed=standard&v=3",
       "source": "Internet Archive · King Turd Collection"

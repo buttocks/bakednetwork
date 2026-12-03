@@ -79,3 +79,6 @@ Wrestling main: actual visible CSS and JS editors both zero bytes and canonical 
 
 ## Source candidate staging
 WCW, WWF-WWE and RetroWrestling: staged JS-only candidates from exact already-public pinned repository assets, previously matched normalized inline rules helpers and shared Embiggen 1.0.3. Candidate execution order and functionality require preview. CSS remains unmatched and no live deployment is authorized by this staging. No new private source copied. See candidate manifest.
+
+## Classic JS preview and rollout readiness
+Run 47000676858 (commit cada778): all three candidates executed with legacy loader removed; one Embiggen, three expanded and one normal cycle, native audio 15 controls, unchanged sampled layouts and no new browser errors. Inherited legacy panel remains; 390px overflow remains; WCW/WWF had four existing page errors. Existing inline helpers were still present in preview. Stage identical canonical JS files and run automatic read-only preflight. Manual apply is separate, rechecks exact pinned and candidate blobs, visible owner JS editor and reviewed source match, preserves CSS/MOTD fingerprints, verifies after each write and restores exact prior matching JS/URL on failure. No CSS or queue writes. No complete acceptance claim.

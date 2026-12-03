@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "loader-retirement-preview-pending",
+  "status": "preview-passed-preflight-required",
   "liveWrites": 0,
   "css": "unmatched; requires reviewed exact source",
   "rows": [
@@ -11,7 +11,11 @@
       "baseBlob": "c08c371ed19b16116443cd6d1e299e28b9e71831",
       "helperBlob": "dc0bac8665bb91b3edcf71596d693aaed22b6f20",
       "fixBlob": "33952c24c84b8b043c0fdd08d153b919fdc2a093",
-      "change": "Removed unique legacy module sequencer initialization; retained channel-specific code, rules and shared fix."
+      "change": "Removed unique legacy module sequencer initialization; retained channel-specific code, rules and shared fix.",
+      "permanentPath": "tubes/WCW/wcw-live.js",
+      "candidateBlob": "30c54fd00e093ee6f1806347188fa7f8d15353a8",
+      "helperPath": "tubes/WCW/inline-rules.js",
+      "channel": "WCW"
     },
     {
       "slug": "wwf-wwe",
@@ -20,7 +24,11 @@
       "baseBlob": "224bb7f922305a6938fb99259f1493269713a19a",
       "helperBlob": "4a4c0b09c6a2dccd5ee18bc2f5581033bac08bfb",
       "fixBlob": "33952c24c84b8b043c0fdd08d153b919fdc2a093",
-      "change": "Removed unique legacy module sequencer initialization; retained channel-specific code, rules and shared fix."
+      "change": "Removed unique legacy module sequencer initialization; retained channel-specific code, rules and shared fix.",
+      "permanentPath": "tubes/WWE-WWF/wwf-wwe-live.js",
+      "candidateBlob": "f0a5349e55f3348180f04487ded2cb7cc0fb623c",
+      "helperPath": "tubes/WWE-WWF/inline-rules.js",
+      "channel": "WWF-WWE"
     },
     {
       "slug": "retrowrestling",
@@ -29,8 +37,14 @@
       "baseBlob": "d03750ad4ad235e44385fc233e23537760043409",
       "helperBlob": "97607070001c8134a31ffaa3635e56ef25f3f6f6",
       "fixBlob": "33952c24c84b8b043c0fdd08d153b919fdc2a093",
-      "change": "Removed unique legacy module sequencer initialization; retained channel-specific code, rules and shared fix."
+      "change": "Removed unique legacy module sequencer initialization; retained channel-specific code, rules and shared fix.",
+      "permanentPath": "tubes/RetroWrestling/retrowrestling-live.js",
+      "candidateBlob": "8f10ede1401bb28c89f8b87ddc5db5ca0c861e8e",
+      "helperPath": "tubes/RetroWrestling/inline-rules.js",
+      "channel": "RetroWrestling"
     }
   ],
-  "previousPreviewRun": 46999966493
+  "previousPreviewRun": 46999966493,
+  "previewRun": 47000676858,
+  "previewCommit": "cada7782a75c901b1102a41e48c4f1e2eb9a9224"
 }

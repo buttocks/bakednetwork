@@ -336,6 +336,7 @@ async function openSession(scaryVerify=false){
       try{state=scopedState(unsealSession(data,key));}catch{throw Error('Encrypted session could not be opened; review key/cache before retrying');}
     }
   }
+  if(process.env.BAKED_SESSION_REQUIRE_REUSE==='1'&&!state)throw Error('Session reuse test requires existing encrypted state; password login disabled');
   const {chromium}=await import('playwright');
   const browser=await chromium.launch({headless:true,args:['--no-sandbox'],...(scaryVerify?{channel:'chrome'}:{})});
   try{
@@ -347,8 +348,10 @@ async function authenticateChannel(page,session,channel){
   const identity=s=>s.connected&&s.loggedIn&&String(s.username||'').toLowerCase()===USERNAME&&String(s.channel||'').toLowerCase()===channel.toLowerCase();
   const navigate=()=>page.goto(SITE+'/tv/'+channel,{waitUntil:'domcontentloaded',timeout:45000});
   const loginOnce=async()=>{
+    if(process.env.BAKED_SESSION_REQUIRE_REUSE==='1')throw Error('Session reuse test forbids password login');
     if(session.loginAttempted)throw Error('Login already attempted; refusing repeated password login');
     session.loginAttempted=true;
+    console.log('Authentication: submitting password once');
     await login(page,process.env.BAKED_LIVE_PASSWORD);
   };
   if(!session.restored&&!session.authenticated)await loginOnce();
@@ -366,6 +369,7 @@ async function authenticateChannel(page,session,channel){
     await navigate();
     initial=await waitFor(page,identity,'Could not confirm authenticated account after session renewal',30000);
   }
+  if(!session.authenticated)console.log(session.loginAttempted?'Authentication: verified password session':'Authentication: verified restored session without password login');
   session.authenticated=true;
   if(session.key){
     const state=scopedState(await session.context.storageState());

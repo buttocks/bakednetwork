@@ -649,6 +649,23 @@
           "duration": 9483,
           "source": "Internet Archive",
           "source_channel": "Toryumon - 2003/03/21-04/22"
+        },
+        {
+          "title": "Toryumon - 2001.11.08",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/toryumon-2001.11.08/Toryumon%20-%202001.11.08.mp4",
+          "duration": 6182,
+          "source": "Internet Archive",
+          "source_channel": "Toryumon - 2001/11/08"
+        },
+        {
+          "title": "【DRAGONGATE NETWORK】2026.12.4 北海道・サッポロ・イーワン・スタジアム 第1試合",
+          "episode": "DRAGONGATE · official programming",
+          "url": "https://www.youtube.com/watch?v=arLy76r9QqE",
+          "youtube_id": "arLy76r9QqE",
+          "duration": 914,
+          "source": "YouTube",
+          "source_channel": "DRAGONGATE"
         }
       ]
     }

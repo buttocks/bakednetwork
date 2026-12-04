@@ -297,24 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "LUCHA COMPLETA: Latin Lover, Gronda y Héctor Garza vs. Abyss, Chessman y Abismo | Lucha Libre AAA",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=81DLbqmf02w",
-          "youtube_id": "81DLbqmf02w",
-          "duration": 700,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "DR WAGNER Jr Vs BLUE DEMON Jr  en NUEVA YORK | LUCHA COMPLETA",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=0K-zuOslsRg",
-          "youtube_id": "0K-zuOslsRg",
-          "duration": 588,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "LUCHA COMPLETA: La Parka vs. Lince Dorado | Lucha Libre AAA",
           "episode": "Lucha Libre AAA · official programming",
           "url": "https://www.youtube.com/watch?v=HmEauIatAYQ",
@@ -1100,6 +1082,24 @@
           "duration": 988,
           "source": "YouTube",
           "source_channel": "WWE"
+        },
+        {
+          "title": "TNA Genesis 2012 (FULL EVENT) | Hardy vs. Roode, Angle vs. Storm, Bully vs. Abyss",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=d8oqpDKx7ew",
+          "youtube_id": "d8oqpDKx7ew",
+          "duration": 10069,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "Trey Miguel vs. Steve Maclin: X-Division Title! (FULL MATCH) | TNA Hard To Kill 2022",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=hGwgtROaWdc",
+          "youtube_id": "hGwgtROaWdc",
+          "duration": 1007,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
         }
       ]
     }

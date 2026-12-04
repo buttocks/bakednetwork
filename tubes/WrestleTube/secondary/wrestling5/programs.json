@@ -7,24 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "LUCHA COMPLETA: Daga, Campeón Latinoamericano AAA | AAA Héroes Inmortales VI",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=jnFIWYWlpDc",
-          "youtube_id": "jnFIWYWlpDc",
-          "duration": 934,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "LUCHA COMPLETA: El Grande Americano y Texano Jr. vs. El Mesías y Mecha Wolf: AAA en FOX EP. 15",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=EeSsrNE9ngU",
-          "youtube_id": "EeSsrNE9ngU",
-          "duration": 911,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "LUCHA COMPLETA: Perros del Mal vs. Cibernético y La Secta en Domo | AAA Héroes Inmortales VI",
           "episode": "Lucha Libre AAA · official programming",
           "url": "https://www.youtube.com/watch?v=3C5cj0XdIHc",
@@ -812,6 +794,24 @@
           "duration": 988,
           "source": "YouTube",
           "source_channel": "WWE"
+        },
+        {
+          "title": "TNA Genesis 2012 (FULL EVENT) | Hardy vs. Roode, Angle vs. Storm, Bully vs. Abyss",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=d8oqpDKx7ew",
+          "youtube_id": "d8oqpDKx7ew",
+          "duration": 10069,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "Trey Miguel vs. Steve Maclin: X-Division Title! (FULL MATCH) | TNA Hard To Kill 2022",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=hGwgtROaWdc",
+          "youtube_id": "hGwgtROaWdc",
+          "duration": 1007,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
         }
       ]
     }

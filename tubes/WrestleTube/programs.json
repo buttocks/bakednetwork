@@ -8,33 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "FULL MATCH: Jon Moxley vs MJF for the AEW World Championship! | AEW Full Gear 2022",
-          "episode": "All Elite Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=L0yeO0ZhfFo",
-          "youtube_id": "L0yeO0ZhfFo",
-          "duration": 1494,
-          "source": "YouTube",
-          "source_channel": "All Elite Wrestling"
-        },
-        {
-          "title": "FULL MATCH: Kenny Omega vs Hangman Page - AEW World Title Match | AEW Full Gear 2021",
-          "episode": "All Elite Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=gWcmv58_8rc",
-          "youtube_id": "gWcmv58_8rc",
-          "duration": 1956,
-          "source": "YouTube",
-          "source_channel": "All Elite Wrestling"
-        },
-        {
-          "title": "FULL MATCH: Chris Jericho vs Will Ospreay | AEW All In London 2023",
-          "episode": "All Elite Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=NzhL49ODNZM",
-          "youtube_id": "NzhL49ODNZM",
-          "duration": 1253,
-          "source": "YouTube",
-          "source_channel": "All Elite Wrestling"
-        },
-        {
           "title": "FULL MATCH: MJF vs Adam Cole – AEW World Title Match | AEW All In London 2023",
           "episode": "All Elite Wrestling · official programming",
           "url": "https://www.youtube.com/watch?v=LIZ79iKqHRU",
@@ -1066,6 +1039,31 @@
           "duration": 9040,
           "source": "Internet Archive",
           "source_channel": "NJPW World Tag League 2026 Day 8 02-12-26"
+        },
+        {
+          "title": "TNA Genesis 2012 (FULL EVENT) | Hardy vs. Roode, Angle vs. Storm, Bully vs. Abyss",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=d8oqpDKx7ew",
+          "youtube_id": "d8oqpDKx7ew",
+          "duration": 10069,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "Tiger Mask in WWE Masked marvel battles Dynamite Kid, Hennig and MORE! 720p",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/tiger-mask-in-wwe-masked-marvel-battles-dynamite-kid-hennig-and-more-720p/Tiger%20Mask%20in%20WWE%20_%20Masked%20marvel%20battles%20Dynamite%20Kid%2C%20Hennig%20and%20MORE%21_720p.mp4",
+          "duration": 3438,
+          "source": "Internet Archive",
+          "source_channel": "Tiger Mask In WWE Masked Marvel Battles Dynamite Kid, Hennig And MORE!"
+        },
+        {
+          "title": "AEW Dynamite & Collision Special 02-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/aew-dynamite-collision-special-02-12-26/AEW%20Dynamite%20%26%20Collision%20Special%2002-12-26.mp4",
+          "duration": 12907,
+          "source": "Internet Archive",
+          "source_channel": "AEW Dynamite & Collision Special 02-12-26"
         }
       ]
     }

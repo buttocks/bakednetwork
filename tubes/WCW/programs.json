@@ -8,24 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL MATCH: Sting vs. Rick Rude | King of Cable Semi Final: Clash of the Champions XXI",
-          "episode": "WCW · official full match",
-          "url": "https://www.youtube.com/watch?v=WLtvQYVp9R0",
-          "youtube_id": "WLtvQYVp9R0",
-          "duration": 1549,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL EPISODE: Nitro’s best singles matches of 2000 | WCW Monday Nitro, Jan. 1, 2001",
-          "episode": "WCW · official full match",
-          "url": "https://www.youtube.com/watch?v=PORGX9kq_yM",
-          "youtube_id": "PORGX9kq_yM",
-          "duration": 5250,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL EPISODE: Luger is ready for Rhodes at Starrcade | WCW, Oct. 24, 1987",
           "episode": "WCW · official full match",
           "url": "https://www.youtube.com/watch?v=6-KS23WCszw",
@@ -790,6 +772,31 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-2001-XWT/WCW.Worldwide.01.20.01.VHSRip.x264-o77XWT.mp4",
           "duration": 2459,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (2001)"
+        },
+        {
+          "title": "FULL MATCH: Vader vs. Ric Flair | WCW Title vs. Career Match: WCW Starrcade 1993",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=wQ-RtSUGol8",
+          "youtube_id": "wQ-RtSUGol8",
+          "duration": 1664,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW.Worldwide.01.27.01.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-2001-XWT/WCW.Worldwide.01.27.01.VHSRip.x264-o77XWT.mp4",
+          "duration": 2325,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (2001)"
+        },
+        {
+          "title": "WCW.Worldwide.02.03.01.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-2001-XWT/WCW.Worldwide.02.03.01.VHSRip.x264-o77XWT.mp4",
+          "duration": 2422,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (2001)"
         }

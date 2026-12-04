@@ -72,33 +72,6 @@
           "source_channel": "NJPW World Pro-Wrestling"
         },
         {
-          "title": "FREE FULL EPISODE: Juice Robinson vs Hikuleo Texas Bullrope Match! STRONG Ep63",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=ngRQszGorzs",
-          "youtube_id": "ngRQszGorzs",
-          "duration": 5021,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE FULL EPISODE! Kazuchika Okada vs Hiroshi Tanahashi! | STRONG on Demand",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=1ty5MxMOXZc",
-          "youtube_id": "1ty5MxMOXZc",
-          "duration": 3316,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE FULL EPISODE! Giulia vs Willow Nightingale! | STRONG on Demand",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=qC-2SCTRNLU",
-          "youtube_id": "qC-2SCTRNLU",
-          "duration": 3600,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE MATCH: Cobb & Taguchi vs. Goto & Romero Lion's Break 2018",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=7ewmsVLwCxA",
@@ -752,6 +725,31 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.03.05d-NJPW-Antonio%20Inoki%20%26%20Killer%20Khan%20VS%20Masked%20Superstar%20%26%20Don%20Muraco.mp4",
           "duration": 1182,
+          "source": "Internet Archive",
+          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
+        },
+        {
+          "title": "FREE FULL EPISODE! Mercedes Moné vs Willow Nightingale! | STRONG on Demand",
+          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
+          "url": "https://www.youtube.com/watch?v=RQaF8SnPrbI",
+          "youtube_id": "RQaF8SnPrbI",
+          "duration": 3885,
+          "source": "YouTube",
+          "source_channel": "NEW JAPAN PRO-WRESTLING"
+        },
+        {
+          "title": "1982.03.12a-NJPW-World Pro-Wrestling-OP-Tiger Mask VS Blackman",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.03.12a-NJPW-World%20Pro-Wrestling-OP-Tiger%20Mask%20VS%20Blackman.mp4",
+          "duration": 833,
+          "source": "Internet Archive",
+          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
+        },
+        {
+          "title": "1982.03.12b-NJPW-Tatsumi Fujinami's Heavyweight Trials of Ten Games~The 2nd Bullet-Tatsumi Fujinami VS Hulk Hogan",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.03.12b-NJPW-Tatsumi%20Fujinami%27s%20Heavyweight%20Trials%20of%20Ten%20Games~The%202nd%20Bullet-Tatsumi%20Fujinami%20VS%20Hulk%20Hogan.mp4",
+          "duration": 873,
           "source": "Internet Archive",
           "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
         }
@@ -1480,6 +1478,15 @@
           "duration": 9040,
           "source": "Internet Archive",
           "source_channel": "NJPW World Tag League 2026 Day 8 02-12-26"
+        },
+        {
+          "title": "FREE FULL EPISODE! Mercedes Moné vs Willow Nightingale! | STRONG on Demand",
+          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
+          "url": "https://www.youtube.com/watch?v=RQaF8SnPrbI",
+          "youtube_id": "RQaF8SnPrbI",
+          "duration": 3885,
+          "source": "YouTube",
+          "source_channel": "NEW JAPAN PRO-WRESTLING"
         }
       ]
     }

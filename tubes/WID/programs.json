@@ -297,24 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "LUCHA COMPLETA: La Parka vs. Lince Dorado | Lucha Libre AAA",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=HmEauIatAYQ",
-          "youtube_id": "HmEauIatAYQ",
-          "duration": 438,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "LUCHA COMPLETA: Carnival of Carnage: The Wyatt Sicks vs. Psycho Circus | Lucha Libre AAA",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=jaHIEvFusKI",
-          "youtube_id": "jaHIEvFusKI",
-          "duration": 921,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "LUCHA COMPLETA: Octagón & El Hijo del Santo vs. Art Barr & Eddie Guerrero | Worlds Collide 1994",
           "episode": "Lucha Libre AAA · official programming",
           "url": "https://www.youtube.com/watch?v=Nkxu3TH6rB0",
@@ -1098,6 +1080,24 @@
           "url": "https://www.youtube.com/watch?v=hGwgtROaWdc",
           "youtube_id": "hGwgtROaWdc",
           "duration": 1007,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "TNA Destination X 2011 (FULL EVENT) | Styles vs. Daniels, Kaz vs. Joe, RVD vs. Lynn",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=xFUVGg-wiTY",
+          "youtube_id": "xFUVGg-wiTY",
+          "duration": 10221,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "Moose vs. Special Agent 0 (FULL MATCH) | TNA Rebellion 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=9UrLVrzhy4g",
+          "youtube_id": "9UrLVrzhy4g",
+          "duration": 875,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
         }

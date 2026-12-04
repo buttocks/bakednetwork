@@ -472,6 +472,15 @@
           "duration": 988,
           "source": "YouTube",
           "source_channel": "WWE"
+        },
+        {
+          "title": "FULL MATCH: The Four Horsemen vs. The Midnight Express: Clash of the Champions IV, Dec. 7, 1988",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=XfHuzAai_fE",
+          "youtube_id": "XfHuzAai_fE",
+          "duration": 1352,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

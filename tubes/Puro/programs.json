@@ -660,6 +660,24 @@
           "duration": 5306,
           "source": "YouTube",
           "source_channel": "全日本プロレス ALL JAPAN PRO-WRESTLEING"
+        },
+        {
+          "title": "【DRAGONGATE NETWORK】2026.12.5 北海道・サッポロ・イーワン・スタジアム 第1試合",
+          "episode": "DRAGONGATE · official programming",
+          "url": "https://www.youtube.com/watch?v=MlTtCogpoGk",
+          "youtube_id": "MlTtCogpoGk",
+          "duration": 1349,
+          "source": "YouTube",
+          "source_channel": "DRAGONGATE"
+        },
+        {
+          "title": "【DRAGONGATE NETWORK】2026.12.4 北海道・サッポロ・イーワン・スタジアム 第1試合",
+          "episode": "DRAGONGATE · official programming",
+          "url": "https://www.youtube.com/watch?v=arLy76r9QqE",
+          "youtube_id": "arLy76r9QqE",
+          "duration": 920,
+          "source": "YouTube",
+          "source_channel": "DRAGONGATE"
         }
       ]
     }

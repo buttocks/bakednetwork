@@ -7,24 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "LUCHA COMPLETA: Hijo del Perro Aguayo vs. Dr. Wagner Jr. | AAA Héroes Inmortales V",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=oArdnFvh8Q0",
-          "youtube_id": "oArdnFvh8Q0",
-          "duration": 821,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "LUCHA COMPLETA: Perros del Mal vs. Psycho Circus | AAA Héroes Inmortales V",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=qvGqqPubAtY",
-          "youtube_id": "qvGqqPubAtY",
-          "duration": 1067,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "LUCHA COMPLETA: TEAM LA PARKA vs. PSYCHO CIRCUS | Lucha Libre AAA",
           "episode": "Lucha Libre AAA · official programming",
           "url": "https://www.youtube.com/watch?v=su0_c4V2Ino",
@@ -810,6 +792,24 @@
           "url": "https://www.youtube.com/watch?v=9UrLVrzhy4g",
           "youtube_id": "9UrLVrzhy4g",
           "duration": 875,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "Kurt Angle vs. Sting: TNA World Title! (FULL MATCH) | TNA Destination X 2009",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=h36Ut7bIJCI",
+          "youtube_id": "h36Ut7bIJCI",
+          "duration": 1437,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "TNA Destination X 2010 (FULL EVENT) | Angle vs. Anderson, Styles vs. Abyss, Ultimate X",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=vU-N9w8vScA",
+          "youtube_id": "vU-N9w8vScA",
+          "duration": 10148,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
         }

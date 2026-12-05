@@ -72,24 +72,6 @@
           "source_channel": "NJPW World Pro-Wrestling"
         },
         {
-          "title": "FREE MATCH: Cobb & Taguchi vs. Goto & Romero Lion's Break 2018",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=7ewmsVLwCxA",
-          "youtube_id": "7ewmsVLwCxA",
-          "duration": 1421,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE FULL EPISODE! STRONG Women's 4 Way Match! | STRONG on Demand",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=Pxj-HHSMsLI",
-          "youtube_id": "Pxj-HHSMsLI",
-          "duration": 3079,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE MATCH Yuji Nagata&TJP vs YOSHI-HASHI&Misterioso The New Beginning USA 2020",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=m9mTfIuu08Q",
@@ -752,6 +734,22 @@
           "duration": 873,
           "source": "Internet Archive",
           "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 9 04-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-9-04-12-26/NJPW%20World%20Tag%20League%202026%20Day%209%2004-12-26.mp4",
+          "duration": 9699,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 9 04-12-26"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 8 02-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-8-02-12-26/NJPW%20World%20Tag%20League%202026%20Day%208%2002-12-26.mp4",
+          "duration": 9040,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 8 02-12-26"
         }
       ]
     },
@@ -1487,6 +1485,14 @@
           "duration": 3885,
           "source": "YouTube",
           "source_channel": "NEW JAPAN PRO-WRESTLING"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 9 04-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-9-04-12-26/NJPW%20World%20Tag%20League%202026%20Day%209%2004-12-26.mp4",
+          "duration": 9699,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 9 04-12-26"
         }
       ]
     }

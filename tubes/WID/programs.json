@@ -297,33 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "LUCHA COMPLETA: Octagón & El Hijo del Santo vs. Art Barr & Eddie Guerrero | Worlds Collide 1994",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=Nkxu3TH6rB0",
-          "youtube_id": "Nkxu3TH6rB0",
-          "duration": 1424,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "LUCHA COMPLETA: L.A. Park vs. Psycho Clown vs. Penta vs. Fantasma | Máscara vs. Máscara, Triplemanía",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=RmMf3KPfdl8",
-          "youtube_id": "RmMf3KPfdl8",
-          "duration": 1134,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "LUCHA COMPLETA: La Parka vs. Mecha Wolf | Alianzas Lucha Libre AAA",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=RQZbXMWSAz8",
-          "youtube_id": "RQZbXMWSAz8",
-          "duration": 554,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "LUCHA COMPLETA: Dominik Mysterio vs. El Grande Americano, Megacampeonato | AAA Triplemania 2026",
           "episode": "Lucha Libre AAA · official programming",
           "url": "https://www.youtube.com/watch?v=KZH-uZtvoA0",
@@ -1098,6 +1071,32 @@
           "url": "https://www.youtube.com/watch?v=9UrLVrzhy4g",
           "youtube_id": "9UrLVrzhy4g",
           "duration": 875,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 9 04-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-9-04-12-26/NJPW%20World%20Tag%20League%202026%20Day%209%2004-12-26.mp4",
+          "duration": 9699,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 9 04-12-26"
+        },
+        {
+          "title": "Kurt Angle vs. Sting: TNA World Title! (FULL MATCH) | TNA Destination X 2009",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=h36Ut7bIJCI",
+          "youtube_id": "h36Ut7bIJCI",
+          "duration": 1437,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "TNA Destination X 2010 (FULL EVENT) | Angle vs. Anderson, Styles vs. Abyss, Ultimate X",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=vU-N9w8vScA",
+          "youtube_id": "vU-N9w8vScA",
+          "duration": 10148,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
         }

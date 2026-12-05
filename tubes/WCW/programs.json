@@ -8,33 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL MATCH: Nasty Boys vs. Sting & British Bulldog | WCW Tag Title Match: Clash of the Champions XXV",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=XzA50Fv5JQI",
-          "youtube_id": "XzA50Fv5JQI",
-          "duration": 767,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL EPISODE: Steiner’s next challenger determined; Funk vs. Meng | WCW Monday Nitro, Dec. 18, 2000",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=zoAaKI0tG1g",
-          "youtube_id": "zoAaKI0tG1g",
-          "duration": 5186,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL EVENT: WCW Starrcade 1984 | Flair vs. Rhodes; Steamboat vs. Blanchard",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=YHTpoEoXy2U",
-          "youtube_id": "YHTpoEoXy2U",
-          "duration": 10735,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL EPISODE: Anderson & Blanchard define overcoming adversity | WCW, Oct. 10, 1987",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=yP9LRqWLZ0M",
@@ -793,6 +766,31 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-2001-XWT/WCW.Worldwide.03.03.01.VHSRip.x264-o77XWT.mp4",
           "duration": 2436,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (2001)"
+        },
+        {
+          "title": "FULL MATCH: Lex Luger vs. Hollywood Hogan | WCW World Championship Match: WCW Road Wild 1997",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=Rxb8iG9ltpI",
+          "youtube_id": "Rxb8iG9ltpI",
+          "duration": 1323,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW.Worldwide.03.10.01.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-2001-XWT/WCW.Worldwide.03.10.01.VHSRip.x264-o77XWT.mp4",
+          "duration": 2390,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (2001)"
+        },
+        {
+          "title": "WCW.Worldwide.03.17.01.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-2001-XWT/WCW.Worldwide.03.17.01.VHSRip.x264-o77XWT.mp4",
+          "duration": 2389,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (2001)"
         }

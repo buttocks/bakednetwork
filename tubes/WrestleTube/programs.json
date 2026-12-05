@@ -8,15 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "FULL MATCH: Will Ospreay vs Kazuchika Okada | AEW Worlds End 2024",
-          "episode": "All Elite Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=Aaqw2sdWWwY",
-          "youtube_id": "Aaqw2sdWWwY",
-          "duration": 1599,
-          "source": "YouTube",
-          "source_channel": "All Elite Wrestling"
-        },
-        {
           "title": "FULL MATCH: Hangman Page vs Kenny Omega | AEW Full Gear 2020",
           "episode": "All Elite Wrestling · official programming",
           "url": "https://www.youtube.com/watch?v=NWEOsf6YKxo",
@@ -1062,6 +1053,14 @@
           "duration": 5640,
           "source": "Internet Archive",
           "source_channel": "TNA Impact Wrestling 03-12-26"
+        },
+        {
+          "title": "full-show-wwf-smackdown-02212002-vhsrip-hd",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/full-show-wwf-smackdown-02212002-vhsrip-hd/full-show-wwf-smackdown-02212002-vhsrip-hd.mp4",
+          "duration": 5375,
+          "source": "Internet Archive",
+          "source_channel": "full-show-wwf-smackdown-02212002-vhsrip-hd"
         }
       ]
     }

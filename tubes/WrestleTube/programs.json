@@ -8,42 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "FULL MATCH: Hangman Page vs Kenny Omega | AEW Full Gear 2020",
-          "episode": "All Elite Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=NWEOsf6YKxo",
-          "youtube_id": "NWEOsf6YKxo",
-          "duration": 1315,
-          "source": "YouTube",
-          "source_channel": "All Elite Wrestling"
-        },
-        {
-          "title": "FULL MATCH: Relive Mercedes Moné's AEW in-ring debut vs Willow Nightingale | AEW Throwback Thursday",
-          "episode": "All Elite Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=YZ1x4DwktRs",
-          "youtube_id": "YZ1x4DwktRs",
-          "duration": 1124,
-          "source": "YouTube",
-          "source_channel": "All Elite Wrestling"
-        },
-        {
-          "title": "TNA Genesis 2005 (FULL EVENT) | Christian Cage Debut, Elimination X, Abyss vs. Sabu",
-          "episode": "TNA Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=M-g8osUYjAw",
-          "youtube_id": "M-g8osUYjAw",
-          "duration": 10511,
-          "source": "YouTube",
-          "source_channel": "TNA Wrestling"
-        },
-        {
-          "title": "Moose's Family UNITES and STANDS UP to The System (FULL MATCH) | TNA Slammiversary 2026",
-          "episode": "TNA Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=vVvNkMNtaPw",
-          "youtube_id": "vVvNkMNtaPw",
-          "duration": 1087,
-          "source": "YouTube",
-          "source_channel": "TNA Wrestling"
-        },
-        {
           "title": "The Rising vs. The Beat Down Clan: LOSING GROUP DISBANDS! (FULL MATCH) | TNA iMPACT! July 1, 2016",
           "episode": "TNA Wrestling · official programming",
           "url": "https://www.youtube.com/watch?v=6IAQDUDcxuI",
@@ -1058,6 +1022,40 @@
           "title": "full-show-wwf-smackdown-02212002-vhsrip-hd",
           "episode": "Archived match",
           "url": "https://archive.org/download/full-show-wwf-smackdown-02212002-vhsrip-hd/full-show-wwf-smackdown-02212002-vhsrip-hd.mp4",
+          "duration": 5375,
+          "source": "Internet Archive",
+          "source_channel": "full-show-wwf-smackdown-02212002-vhsrip-hd"
+        },
+        {
+          "title": "FULL EPISODE: Sting is feeling crazy; Midnight Express in action | WCW, Nov. 7, 1987",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=KR9FROS33tQ",
+          "youtube_id": "KR9FROS33tQ",
+          "duration": 4945,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: The Four Horsemen vs. The Midnight Express: Clash of the Champions IV, Dec. 7, 1988",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=XfHuzAai_fE",
+          "youtube_id": "XfHuzAai_fE",
+          "duration": 1352,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "November 30 2026 WWE Raw Full Show + Off Air Uploader- Matt Kempke Dec 1, 2026",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/november-30-2026-wwe-raw-full-show-off-air-uploader-matt-kempke-dec-1-2026/November%2030%202026%20WWE%20Raw%20Full%20Show%20%2B%20Off%20Air%20Uploader-%20Matt%20Kempke%20%20Dec%201%2C%202026.mp4",
+          "duration": 5425,
+          "source": "Internet Archive",
+          "source_channel": "November 30 2026 WWE Raw Full Show + Off Air Uploader Matt Kempke Dec 1, 2026"
+        },
+        {
+          "title": "full-show-wwf-smackdown-02212002-vhsrip-hd",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/full-show-wwf-smackdown-02212002-vhsrip-hd_202612/full-show-wwf-smackdown-02212002-vhsrip-hd.mp4",
           "duration": 5375,
           "source": "Internet Archive",
           "source_channel": "full-show-wwf-smackdown-02212002-vhsrip-hd"

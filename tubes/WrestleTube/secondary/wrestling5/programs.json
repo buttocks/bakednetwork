@@ -7,24 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "LUCHA COMPLETA: TEAM LA PARKA vs. PSYCHO CIRCUS | Lucha Libre AAA",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=su0_c4V2Ino",
-          "youtube_id": "su0_c4V2Ino",
-          "duration": 711,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "LUCHA COMPLETA: Faby Apache, Lola Vice y Natalya vs. Flammer, Hiedra y Maravilla | Lucha Libre AAA",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=es23DcWARIM",
-          "youtube_id": "es23DcWARIM",
-          "duration": 801,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "LUCHA COMPLETA: Penta vs. Hijo del Vikingo: AAAenFOX Ep. 13",
           "episode": "Lucha Libre AAA · official programming",
           "url": "https://www.youtube.com/watch?v=-JzVDK9PpbA",
@@ -812,6 +794,24 @@
           "duration": 10148,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "FULL EPISODE: Sting is feeling crazy; Midnight Express in action | WCW, Nov. 7, 1987",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=KR9FROS33tQ",
+          "youtube_id": "KR9FROS33tQ",
+          "duration": 4945,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: The Four Horsemen vs. The Midnight Express: Clash of the Champions IV, Dec. 7, 1988",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=XfHuzAai_fE",
+          "youtube_id": "XfHuzAai_fE",
+          "duration": 1352,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

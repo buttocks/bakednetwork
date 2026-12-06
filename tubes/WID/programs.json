@@ -297,24 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "LUCHA COMPLETA: Dominik Mysterio vs. El Grande Americano, Megacampeonato | AAA Triplemania 2026",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=KZH-uZtvoA0",
-          "youtube_id": "KZH-uZtvoA0",
-          "duration": 1675,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "LUCHA COMPLETA: El Hijo del Dr. Wagner Jr. vs. El Hijo del Vikingo | Lucha Libre AAA",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=83kW3sDd2m8",
-          "youtube_id": "83kW3sDd2m8",
-          "duration": 1153,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "LUCHA COMPLETA: Penta y Fénix vs. Hijo del Vikingo y Laredo Kid | Lucha Libre AAA",
           "episode": "Lucha Libre AAA · official programming",
           "url": "https://www.youtube.com/watch?v=S1EPVYogT44",
@@ -1099,6 +1081,24 @@
           "duration": 10148,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "FULL EPISODE: Sting is feeling crazy; Midnight Express in action | WCW, Nov. 7, 1987",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=KR9FROS33tQ",
+          "youtube_id": "KR9FROS33tQ",
+          "duration": 4945,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: The Four Horsemen vs. The Midnight Express: Clash of the Champions IV, Dec. 7, 1988",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=XfHuzAai_fE",
+          "youtube_id": "XfHuzAai_fE",
+          "duration": 1352,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

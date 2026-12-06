@@ -8,78 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL MATCH: The Public Enemy vs. The Steiner Brothers | WCW Tag Team Title Philadelphia Street Fight",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=7Bm4vhcWZh0",
-          "youtube_id": "7Bm4vhcWZh0",
-          "duration": 482,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Sting & Mike Awesome vs. Jeff Jarrett & Vampiro: WCW Thunder, Nov. 1, 2000",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=UVCwSpvdGQM",
-          "youtube_id": "UVCwSpvdGQM",
-          "duration": 569,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL EPISODE: Goldberg faces his trainer; Steiner vs. A-Wall | WCW Monday Nitro, Dec. 12, 2000",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=K9PBibXqcTo",
-          "youtube_id": "K9PBibXqcTo",
-          "duration": 5294,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL EVENT: WCW BattleBowl 1993 | Sting, Flair, Vader and more enter The Lethal Lottery",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=cAFE_tpdzJo",
-          "youtube_id": "cAFE_tpdzJo",
-          "duration": 9909,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL EPISODE: Ron Garvin celebrates World Title win; Taylor steals Koloff’s title | WCW, Oct 3, 1987",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=qyRQF_3QdUs",
-          "youtube_id": "qyRQF_3QdUs",
-          "duration": 2890,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Hulk Hogan vs. Ric Flair | WCW World Title Steel Cage Match: WCW Halloween Havoc 1994",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=jnm8_7cHyIU",
-          "youtube_id": "jnm8_7cHyIU",
-          "duration": 2010,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Sting vs. Sid Vicious: WCW Halloween Havoc 1993",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=qri_u0yhkoU",
-          "youtube_id": "qri_u0yhkoU",
-          "duration": 802,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Vader vs. Cactus Jack | Texas Death Match: Halloween Havoc 1993",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=Wb9tHuTvnoU",
-          "youtube_id": "Wb9tHuTvnoU",
-          "duration": 1116,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL EPISODE: Sid gets arrested; Page & Nash vs. 3-Count | WCW Monday Nitro, Dec. 4, 2000",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=Lktrv3RnnsY",
@@ -791,6 +719,76 @@
           "duration": 2473,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (2001)"
+        },
+        {
+          "title": "FULL EVENT: WCW Starrcade 1991 | The Lethal Lottery leads to BattleBowl",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=vSVH_SecVCI",
+          "youtube_id": "vSVH_SecVCI",
+          "duration": 10191,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: nWo Invitational Battle Royal: WCW Road Wild 1998",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=rJxZiooRbGE",
+          "youtube_id": "rJxZiooRbGE",
+          "duration": 1090,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Ric Flair vs. Eddie Guerrero | WCW U.S. Title Match: WCW Hog Wild 1996",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=MPj2jxB6j_Q",
+          "youtube_id": "MPj2jxB6j_Q",
+          "duration": 1105,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Hollywood Hogan vs. Warrior: WCW Halloween Havoc 1998",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=ddjDSryU7UQ",
+          "youtube_id": "ddjDSryU7UQ",
+          "duration": 1245,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Kevin Nash & Scott Steiner vs. Booker T & \"The Cat\" | WCW Title: Thunder, Sept. 13, 2000",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=cel8JkPs2IQ",
+          "youtube_id": "cel8JkPs2IQ",
+          "duration": 473,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EVENT: WCW Slamboree 2000 | DDP vs. Jarrett vs. Arquette; Hogan vs. Kidman",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=wc_9lNnPoXM",
+          "youtube_id": "wc_9lNnPoXM",
+          "duration": 10232,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW Monday Nitro Pre-Show - Hartford, CT - 8 17 98",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Hartford%2C%20CT%20-%208_17_98.mp4",
+          "duration": 750,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "WCW Monday Nitro Pre-Show - Knoxville, TN - 1 11 99",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Knoxville%2C%20TN%20-%201_11_99.mp4",
+          "duration": 3213,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
         }
       ]
     }

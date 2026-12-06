@@ -297,15 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "LUCHA COMPLETA: Penta y Fénix vs. Hijo del Vikingo y Laredo Kid | Lucha Libre AAA",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=S1EPVYogT44",
-          "youtube_id": "S1EPVYogT44",
-          "duration": 989,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "LUCHA COMPLETA: La Parka vs. Galeno del Mal | Lucha Libre AAA",
           "episode": "Lucha Libre AAA · official programming",
           "url": "https://www.youtube.com/watch?v=JDpPHzCJDnE",
@@ -1097,6 +1088,15 @@
           "url": "https://www.youtube.com/watch?v=XfHuzAai_fE",
           "youtube_id": "XfHuzAai_fE",
           "duration": 1352,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EVENT: WCW Starrcade 1991 | The Lethal Lottery leads to BattleBowl",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=vSVH_SecVCI",
+          "youtube_id": "vSVH_SecVCI",
+          "duration": 10191,
           "source": "YouTube",
           "source_channel": "WCW"
         }

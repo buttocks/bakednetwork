@@ -72,15 +72,6 @@
           "source_channel": "NJPW World Pro-Wrestling"
         },
         {
-          "title": "FREE MATCH  YOSHI-HASHI vs Misterioso  The New Beginning USA 2020",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=UFuS3Yh4eIk",
-          "youtube_id": "UFuS3Yh4eIk",
-          "duration": 878,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE MATCH   6TH MATCH&7TH MATCH   The New Beginning USA 2020",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=6y5yrBrk0Hw",
@@ -748,6 +739,14 @@
           "duration": 835,
           "source": "Internet Archive",
           "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 7 01-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-7-01-12-26/NJPW%20World%20Tag%20League%202026%20Day%207%2001-12-26.mp4",
+          "duration": 9871,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 7 01-12-26"
         }
       ]
     },

@@ -8,33 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "The Rising vs. The Beat Down Clan: LOSING GROUP DISBANDS! (FULL MATCH) | TNA iMPACT! July 1, 2016",
-          "episode": "TNA Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=6IAQDUDcxuI",
-          "youtube_id": "6IAQDUDcxuI",
-          "duration": 889,
-          "source": "YouTube",
-          "source_channel": "TNA Wrestling"
-        },
-        {
-          "title": "Triple Threat Revolver: Yim, Taurus, Uemura and MORE! (FULL MATCH) | TNA Victory Road 2022",
-          "episode": "TNA Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=G5KMcT-pj_M",
-          "youtube_id": "G5KMcT-pj_M",
-          "duration": 1637,
-          "source": "YouTube",
-          "source_channel": "TNA Wrestling"
-        },
-        {
-          "title": "Sting vs. Kurt Angle vs. Christian Cage: TNA World Title (FULL MATCH) | TNA Sacrifice 2007",
-          "episode": "TNA Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=PgxFvHrIKJg",
-          "youtube_id": "PgxFvHrIKJg",
-          "duration": 955,
-          "source": "YouTube",
-          "source_channel": "TNA Wrestling"
-        },
-        {
           "title": "JDC's FINAL Match vs. Eddie Edwards (FULL MATCH) | TNA Genesis 2026",
           "episode": "TNA Wrestling · official programming",
           "url": "https://www.youtube.com/watch?v=61QbqqSuJTU",
@@ -1059,6 +1032,31 @@
           "duration": 5375,
           "source": "Internet Archive",
           "source_channel": "full-show-wwf-smackdown-02212002-vhsrip-hd"
+        },
+        {
+          "title": "FULL EVENT: WCW Starrcade 1991 | The Lethal Lottery leads to BattleBowl",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=vSVH_SecVCI",
+          "youtube_id": "vSVH_SecVCI",
+          "duration": 10191,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "AEW SaturdayCollision on MyAEW Episode 173 Day 2 05-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/aew-saturday-collision-on-my-aew-episode-173-day-2-05-12-26/AEW%20SaturdayCollision%20on%20MyAEW%20Episode%20173%20Day%202%2005-12-26.mp4",
+          "duration": 6471,
+          "source": "Internet Archive",
+          "source_channel": "AEW SaturdayCollision on MyAEW Episode 173 Day 2 05-12-26"
+        },
+        {
+          "title": "Mercedes Mone (c) vs AZM ~ AEW Women's Title Match (2026.12.5)[1080p50]",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/mercedes-mone-c-vs-azm-aew-womens-title-match-2026.12.5/Mercedes%20Mone%20%28c%29%20vs%20AZM%20~%20AEW%20Women%27s%20Title%20Match%20%282026.12.5%29%5B1080p50%5D.mp4",
+          "duration": 1129,
+          "source": "Internet Archive",
+          "source_channel": "Mercedes Mone (c) vs AZM ~ AEW Women's Title Match ~ 2026.12.5"
         }
       ]
     }

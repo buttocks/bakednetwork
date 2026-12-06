@@ -7,15 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "LUCHA COMPLETA: Penta vs. Hijo del Vikingo: AAAenFOX Ep. 13",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=-JzVDK9PpbA",
-          "youtube_id": "-JzVDK9PpbA",
-          "duration": 1170,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "LUCHA COMPLETA: Axiom vs. Je'Von Evans vs. Octagón Jr. | Lucha Libre AAA",
           "episode": "Lucha Libre AAA · official programming",
           "url": "https://www.youtube.com/watch?v=ft02Z5d2nCc",
@@ -810,6 +801,15 @@
           "url": "https://www.youtube.com/watch?v=XfHuzAai_fE",
           "youtube_id": "XfHuzAai_fE",
           "duration": 1352,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EVENT: WCW Starrcade 1991 | The Lethal Lottery leads to BattleBowl",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=vSVH_SecVCI",
+          "youtube_id": "vSVH_SecVCI",
+          "duration": 10191,
           "source": "YouTube",
           "source_channel": "WCW"
         }

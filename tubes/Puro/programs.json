@@ -678,6 +678,24 @@
           "duration": 920,
           "source": "YouTube",
           "source_channel": "DRAGONGATE"
+        },
+        {
+          "title": "【DRAGONGATE NETWORK】2026.12.7 宮城・仙台サンフェスタ 第1試合",
+          "episode": "DRAGONGATE · official programming",
+          "url": "https://www.youtube.com/watch?v=W6LaUrFejBk",
+          "youtube_id": "W6LaUrFejBk",
+          "duration": 1402,
+          "source": "YouTube",
+          "source_channel": "DRAGONGATE"
+        },
+        {
+          "title": "【DRAGONGATE NETWORK】2026.12.6 サッポロ・イーワン・スタジアム 第1試合",
+          "episode": "DRAGONGATE · official programming",
+          "url": "https://www.youtube.com/watch?v=H8w9LS5d3ls",
+          "youtube_id": "H8w9LS5d3ls",
+          "duration": 947,
+          "source": "YouTube",
+          "source_channel": "DRAGONGATE"
         }
       ]
     }

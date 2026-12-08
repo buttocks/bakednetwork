@@ -7,24 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "LUCHA COMPLETA: Axiom vs. Je'Von Evans vs. Octagón Jr. | Lucha Libre AAA",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=ft02Z5d2nCc",
-          "youtube_id": "ft02Z5d2nCc",
-          "duration": 1118,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "LUCHA COMPLETA: Latin Lover, Gronda y Héctor Garza vs. Abyss, Chessman y Abismo | Lucha Libre AAA",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=81DLbqmf02w",
-          "youtube_id": "81DLbqmf02w",
-          "duration": 700,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "LUCHA COMPLETA: La Parka vs. Lince Dorado | Lucha Libre AAA",
           "episode": "Lucha Libre AAA · official programming",
           "url": "https://www.youtube.com/watch?v=HmEauIatAYQ",
@@ -812,6 +794,24 @@
           "duration": 10191,
           "source": "YouTube",
           "source_channel": "WCW"
+        },
+        {
+          "title": "Uhaa Nation vs. Mustafa Ali vs. Rich Swann (FULL MATCH) | TNA Slammiversary 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=jtgKdqkbiKc",
+          "youtube_id": "jtgKdqkbiKc",
+          "duration": 904,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "Jeff Hardy vs. Bobby Roode vs. Austin Aries: TNA World Title (FULL MATCH) | TNA Genesis 2013",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=Q4L_kH98Guk",
+          "youtube_id": "Q4L_kH98Guk",
+          "duration": 1768,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
         }
       ]
     }

@@ -8,24 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "World Title Shot ON THE LINE: Nic Nemeth vs. Elijah (FULL MATCH) | TNA iMPACT! November 12, 2026",
-          "episode": "TNA Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=SEBZ3huqYFQ",
-          "youtube_id": "SEBZ3huqYFQ",
-          "duration": 1028,
-          "source": "YouTube",
-          "source_channel": "TNA Wrestling"
-        },
-        {
-          "title": "TNA Destination X 2006 (FULL EVENT) | Christian vs. Monty, Styles vs. Daniels vs. Joe",
-          "episode": "TNA Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=LLTPtN21tBU",
-          "youtube_id": "LLTPtN21tBU",
-          "duration": 10222,
-          "source": "YouTube",
-          "source_channel": "TNA Wrestling"
-        },
-        {
           "title": "Trey Miguel vs. Steve Maclin: X-Division Title! (FULL MATCH) | TNA Hard To Kill 2022",
           "episode": "TNA Wrestling · official programming",
           "url": "https://www.youtube.com/watch?v=hGwgtROaWdc",
@@ -1055,6 +1037,24 @@
           "duration": 9012,
           "source": "Internet Archive",
           "source_channel": "NJPW World Tag League 2026 Day 10 05-12-26"
+        },
+        {
+          "title": "Uhaa Nation vs. Mustafa Ali vs. Rich Swann (FULL MATCH) | TNA Slammiversary 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=jtgKdqkbiKc",
+          "youtube_id": "jtgKdqkbiKc",
+          "duration": 904,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "Jeff Hardy vs. Bobby Roode vs. Austin Aries: TNA World Title (FULL MATCH) | TNA Genesis 2013",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=Q4L_kH98Guk",
+          "youtube_id": "Q4L_kH98Guk",
+          "duration": 1768,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
         }
       ]
     }

@@ -297,24 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "LUCHA COMPLETA: Roxanne Perez vs. La Hiedra vs. Faby Apache vs. Nattie | Triplemanía 34",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=5osfZbQkf2U",
-          "youtube_id": "5osfZbQkf2U",
-          "duration": 1032,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "LUCHA COMPLETA: La Catalina vs. Flammer | AAA Triplemanía 34",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=uD91v4vkLNY",
-          "youtube_id": "uD91v4vkLNY",
-          "duration": 783,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "NJPW Academy Showcase Spring 2026 | FULL EVENT",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=ObiaRPte7V4",
@@ -1097,6 +1079,24 @@
           "duration": 9012,
           "source": "Internet Archive",
           "source_channel": "NJPW World Tag League 2026 Day 10 05-12-26"
+        },
+        {
+          "title": "Uhaa Nation vs. Mustafa Ali vs. Rich Swann (FULL MATCH) | TNA Slammiversary 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=jtgKdqkbiKc",
+          "youtube_id": "jtgKdqkbiKc",
+          "duration": 904,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "Jeff Hardy vs. Bobby Roode vs. Austin Aries: TNA World Title (FULL MATCH) | TNA Genesis 2013",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=Q4L_kH98Guk",
+          "youtube_id": "Q4L_kH98Guk",
+          "duration": 1768,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
         }
       ]
     }

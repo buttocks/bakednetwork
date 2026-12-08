@@ -6,9 +6,10 @@ Two separate projects in one repository.
 
 **Created by keatingfish.** For Android phones, tablets, Android TV and Google TV.
 
-- **[Download Baked Live v1.10 APK](https://github.com/buttocks/bakednetwork/releases/download/v1.10/baked-live-1.10.apk)**
+- **[Download Baked Live v1.11 APK](https://github.com/buttocks/bakednetwork/releases/download/v1.11/baked-live-1.11.apk)**
+- [Previous version: Baked Live v1.10 APK](https://github.com/buttocks/bakednetwork/releases/download/v1.10/baked-live-1.10.apk)
 - [Installation, remote controls, casting and chat guide](android/README.md)
-- [Android release notes](https://github.com/buttocks/bakednetwork/releases/tag/v1.10)
+- [Android release notes](https://github.com/buttocks/bakednetwork/releases/tag/v1.11)
 
 Sign in with a [Baked.live](https://baked.live) account. New accounts must be registered in a web browser. No desktop application; browser companion features are supported. Android release publishing is separate from tube management.
 

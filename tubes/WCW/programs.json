@@ -8,60 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL MATCH: Diamond Dallas Page vs. Raven – WCW U.S. Title Raven’s Rules Match: Spring Stampede 1998",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=jZScWYcorcA",
-          "youtube_id": "jZScWYcorcA",
-          "duration": 883,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Mega Powers vs. Alliance to end Hulkamania | Doomsday Cage Match: WCW Uncensored 1996",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=_-IitWiHLzU",
-          "youtube_id": "_-IitWiHLzU",
-          "duration": 1851,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Sting vs. Randy Savage – No Disqualification WCW Title Match: WCW Spring Stampede 1998",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=H3Q4jp_aYdE",
-          "youtube_id": "H3Q4jp_aYdE",
-          "duration": 900,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL EVENT: WCW Halloween Havoc 1997 | Piper vs. Hogan in a Cage; Savage vs. DDP",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=iIoCKZerAbA",
-          "youtube_id": "iIoCKZerAbA",
-          "duration": 10299,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: BattleBowl Battle Royal: WCW BattleBowl 1993",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=tHjzKKXhXOI",
-          "youtube_id": "tHjzKKXhXOI",
-          "duration": 1710,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Goldberg, Hogan & Sting vs. Nash, Steiner & Vicious: WCW Nitro, Aug. 9, 1999",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=JdAZw18vOxE",
-          "youtube_id": "JdAZw18vOxE",
-          "duration": 938,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Hulk Hogan & Goldberg vs. Sid Vicious, DDP & Rick Steiner | Steel Cage Match: WCW Nitro",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=oDPsQ7gVglg",
@@ -784,6 +730,58 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Minneapolis%2C%20MN%20-%204_13_98.mp4",
           "duration": 3202,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "FULL MATCH: \"Macho Man\" Randy Savage vs. Lex Luger | WCW World Title Match: WCW Nitro, Dec. 4, 1995",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=698P02lEoK8",
+          "youtube_id": "698P02lEoK8",
+          "duration": 1059,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: \"Macho Man\" Randy Savage vs. Ric Flair: WCW Great American Bash 1995",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=cdx672qkWfU",
+          "youtube_id": "cdx672qkWfU",
+          "duration": 1136,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Hulk Hogan, Randy Savage and more compete in HUGE Battle Royal: WCW Thunder, May 3, 2000",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=IZFmZAiItTA",
+          "youtube_id": "IZFmZAiItTA",
+          "duration": 1540,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Scott Hall & The Giant vs. Sting & Bret Hart | WCW Tag Title Match: Nitro, Aug. 3, 1998",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=q-EjSSk9RyU",
+          "youtube_id": "q-EjSSk9RyU",
+          "duration": 780,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW Monday Nitro Pre-Show - Rapid City, SD - 8 10 98",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Rapid%20City%2C%20SD%20-%208_10_98.mp4",
+          "duration": 2307,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "WCW Monday Nitro Pre-Show - Salt Lake City, UT - 7 20 98",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Salt%20Lake%20City%2C%20UT%20-%207_20_98.mp4",
+          "duration": 1409,
           "source": "Internet Archive",
           "source_channel": "The WCW Feed on CER Two"
         }

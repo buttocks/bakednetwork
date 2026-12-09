@@ -72,22 +72,6 @@
           "source_channel": "NJPW World Pro-Wrestling"
         },
         {
-          "title": "1998.02.04e-NJPW-Kensuke Sasaki, Shinya Hashimoto, Junji Hirata VS Scott Norton, Masahiro Chono, Big Titan",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/fighting-spirit-98-hyper-battle-98-and-antonio-inoki-retirement-match-world-pro-wrestling/1998.02.04e-NJPW-Kensuke%20Sasaki%2C%20Shinya%20Hashimoto%2C%20Junji%20Hirata%20VS%20Scott%20Norton%2C%20Masahiro%20Chono%2C%20Big%20Titan.mp4",
-          "duration": 1026,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Fighting Spirit '98, Hyper Battle '98 & Antonio Inoki Retirement Match ~ World Pro-Wr"
-        },
-        {
-          "title": "1998.02.07a-NJPW-IWGP Jr. Heavyweight Championship-Shinjiro Otani (C-V6) VS Jyushin Thunder Liger-WPW 2.22OA-OP",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/fighting-spirit-98-hyper-battle-98-and-antonio-inoki-retirement-match-world-pro-wrestling/1998.02.07a-NJPW-IWGP%20Jr.%20Heavyweight%20Championship-Shinjiro%20Otani%20%28C-V6%29%20VS%20Jyushin%20Thunder%20Liger-WPW%202.22OA-OP.mp4",
-          "duration": 841,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Fighting Spirit '98, Hyper Battle '98 & Antonio Inoki Retirement Match ~ World Pro-Wr"
-        },
-        {
           "title": "FREE MATCH  Will Ospreay vs. Amazing Red SUPER J-CUP 2019",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=8yKk4ixzxp0",
@@ -745,6 +729,22 @@
           "duration": 508,
           "source": "Internet Archive",
           "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Say 12 08-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-say-12-08-12-26/NJPW%20World%20Tag%20League%202026%20Say%2012%2008-12-26.mp4",
+          "duration": 9443,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Say 12 08-12-26"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 11 06-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-11-06-12-26/NJPW%20World%20Tag%20League%202026%20Day%2011%2006-12-26.mp4",
+          "duration": 10713,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 11 06-12-26"
         }
       ]
     },
@@ -879,14 +879,6 @@
           "duration": 9101,
           "source": "Internet Archive",
           "source_channel": "New Japan Pro-Wrestling"
-        },
-        {
-          "title": "NJPW G1 Climax 36 Day 19 16-08-26",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/njpw-g-1-climax-36-day-19-16-08-26/NJPW%20G1%20Climax%2036%20Day%2019%2016-08-26.mp4",
-          "duration": 12945,
-          "source": "Internet Archive",
-          "source_channel": "NJPW G1 Climax 36 Day 19 16-08-26"
         },
         {
           "title": "NJPW TANAHASHI JAM 2 by CSテレ朝チャンネル 2026.11.19 [49007292]",
@@ -1514,6 +1506,14 @@
           "duration": 3301,
           "source": "YouTube",
           "source_channel": "NEW JAPAN PRO-WRESTLING"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Say 12 08-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-say-12-08-12-26/NJPW%20World%20Tag%20League%202026%20Say%2012%2008-12-26.mp4",
+          "duration": 9443,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Say 12 08-12-26"
         }
       ]
     }

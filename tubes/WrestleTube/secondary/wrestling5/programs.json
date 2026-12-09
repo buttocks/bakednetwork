@@ -7,24 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "LUCHA COMPLETA: La Parka vs. Lince Dorado | Lucha Libre AAA",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=HmEauIatAYQ",
-          "youtube_id": "HmEauIatAYQ",
-          "duration": 438,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "DR WAGNER Jr Vs BLUE DEMON Jr  en NUEVA YORK | LUCHA COMPLETA",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=0K-zuOslsRg",
-          "youtube_id": "0K-zuOslsRg",
-          "duration": 588,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "LUCHA COMPLETA: Carnival of Carnage: The Wyatt Sicks vs. Psycho Circus | Lucha Libre AAA",
           "episode": "Lucha Libre AAA · official programming",
           "url": "https://www.youtube.com/watch?v=jaHIEvFusKI",
@@ -812,6 +794,24 @@
           "duration": 1768,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "FULL MATCH: \"Macho Man\" Randy Savage vs. Lex Luger | WCW World Title Match: WCW Nitro, Dec. 4, 1995",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=698P02lEoK8",
+          "youtube_id": "698P02lEoK8",
+          "duration": 1059,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EPISODE: Steiner vs. Nash; The Cat vs. Bigelow | WCW Monday Nitro, Jan. 15, 2001",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=N_gS7SM-Rb0",
+          "youtube_id": "N_gS7SM-Rb0",
+          "duration": 4968,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

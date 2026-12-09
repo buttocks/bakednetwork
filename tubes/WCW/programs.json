@@ -8,42 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL MATCH: Hulk Hogan & Goldberg vs. Sid Vicious, DDP & Rick Steiner | Steel Cage Match: WCW Nitro",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=oDPsQ7gVglg",
-          "youtube_id": "oDPsQ7gVglg",
-          "duration": 660,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Road Warriors vs. Steiner Brothers: WCW Nitro, March 11, 1996",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=naAXO9Xd_no",
-          "youtube_id": "naAXO9Xd_no",
-          "duration": 769,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Goldberg vs. Diamond Dallas Page | WCW Title Match: WCW Halloween Havoc 1998",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=hquZnWBP4y8",
-          "youtube_id": "hquZnWBP4y8",
-          "duration": 1034,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Sting & British Bulldog vs. Vader & Sid Vicious: WCW Beach Blast 1993",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=k4UGdO-6BZ8",
-          "youtube_id": "k4UGdO-6BZ8",
-          "duration": 1194,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Diamond Dallas Page vs. Sting | WCW Title Match: WCW Nitro, April 26, 1999",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=FXa5m8-Kmsg",
@@ -782,6 +746,40 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Salt%20Lake%20City%2C%20UT%20-%207_20_98.mp4",
           "duration": 1409,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "FULL MATCH: Randy Savage joins The nWo: WCW SuperBrawl VII",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=7z0zRZD5l2A",
+          "youtube_id": "7z0zRZD5l2A",
+          "duration": 1194,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Ric Flair vs. Rick Rude | WCW International World Championship Match: Fall Brawl 1993",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=Evsp0N8i3-M",
+          "youtube_id": "Evsp0N8i3-M",
+          "duration": 2173,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW Monday Nitro Pre-Show - San Antonio, TX - 2 2 98",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20San%20Antonio%2C%20TX%20-%202_2_98.mp4",
+          "duration": 510,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "WCW Monday Nitro Pre-Show - San Antonio, TX - 7 27 98",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20San%20Antonio%2C%20TX%20-%207_27_98.mp4",
+          "duration": 2696,
           "source": "Internet Archive",
           "source_channel": "The WCW Feed on CER Two"
         }

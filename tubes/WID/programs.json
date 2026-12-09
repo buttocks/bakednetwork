@@ -297,24 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "FREE FULL EPISODE! Kazuchika Okada vs Hiroshi Tanahashi! | STRONG on Demand",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=1ty5MxMOXZc",
-          "youtube_id": "1ty5MxMOXZc",
-          "duration": 3316,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE FULL EPISODE! Eddie Kingston vs Jay White! | STRONG on Demand",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=17rC_6x88v0",
-          "youtube_id": "17rC_6x88v0",
-          "duration": 4383,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE FULL EPISODE! Giulia vs Willow Nightingale! | STRONG on Demand",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=qC-2SCTRNLU",
@@ -1096,6 +1078,24 @@
           "duration": 9443,
           "source": "Internet Archive",
           "source_channel": "NJPW World Tag League 2026 Say 12 08-12-26"
+        },
+        {
+          "title": "NJPW Academy Showcase Spring 2026 | FULL EVENT",
+          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
+          "url": "https://www.youtube.com/watch?v=ObiaRPte7V4",
+          "youtube_id": "ObiaRPte7V4",
+          "duration": 6542,
+          "source": "YouTube",
+          "source_channel": "NEW JAPAN PRO-WRESTLING"
+        },
+        {
+          "title": "FULL MATCH: \"Macho Man\" Randy Savage vs. Lex Luger | WCW World Title Match: WCW Nitro, Dec. 4, 1995",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=698P02lEoK8",
+          "youtube_id": "698P02lEoK8",
+          "duration": 1059,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

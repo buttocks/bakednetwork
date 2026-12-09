@@ -8,24 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "TNA Destination X 2011 (FULL EVENT) | Styles vs. Daniels, Kaz vs. Joe, RVD vs. Lynn",
-          "episode": "TNA Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=xFUVGg-wiTY",
-          "youtube_id": "xFUVGg-wiTY",
-          "duration": 10221,
-          "source": "YouTube",
-          "source_channel": "TNA Wrestling"
-        },
-        {
-          "title": "Moose vs. Special Agent 0 (FULL MATCH) | TNA Rebellion 2026",
-          "episode": "TNA Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=9UrLVrzhy4g",
-          "youtube_id": "9UrLVrzhy4g",
-          "duration": 875,
-          "source": "YouTube",
-          "source_channel": "TNA Wrestling"
-        },
-        {
           "title": "Kurt Angle vs. Sting: TNA World Title! (FULL MATCH) | TNA Destination X 2009",
           "episode": "TNA Wrestling · official programming",
           "url": "https://www.youtube.com/watch?v=h36Ut7bIJCI",
@@ -1054,6 +1036,24 @@
           "duration": 9443,
           "source": "Internet Archive",
           "source_channel": "NJPW World Tag League 2026 Say 12 08-12-26"
+        },
+        {
+          "title": "FULL MATCH: \"Macho Man\" Randy Savage vs. Lex Luger | WCW World Title Match: WCW Nitro, Dec. 4, 1995",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=698P02lEoK8",
+          "youtube_id": "698P02lEoK8",
+          "duration": 1059,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EPISODE: Steiner vs. Nash; The Cat vs. Bigelow | WCW Monday Nitro, Jan. 15, 2001",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=N_gS7SM-Rb0",
+          "youtube_id": "N_gS7SM-Rb0",
+          "duration": 4968,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

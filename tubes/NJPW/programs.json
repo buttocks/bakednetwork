@@ -72,24 +72,6 @@
           "source_channel": "NJPW World Pro-Wrestling"
         },
         {
-          "title": "FREE MATCH  Will Ospreay vs. Amazing Red SUPER J-CUP 2019",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=8yKk4ixzxp0",
-          "youtube_id": "8yKk4ixzxp0",
-          "duration": 1913,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE FULL EPISODE! KAIRI vs Mercedes Moné! | STRONG on Demand",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=BYh7goWhN7w",
-          "youtube_id": "BYh7goWhN7w",
-          "duration": 3751,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE FULL EPISODE! Eddie Kingston vs Jay White! | STRONG on Demand",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=17rC_6x88v0",
@@ -745,6 +727,22 @@
           "duration": 10713,
           "source": "Internet Archive",
           "source_channel": "NJPW World Tag League 2026 Day 11 06-12-26"
+        },
+        {
+          "title": "1982.04.09d-NJPW-Antonio Inoki, Tatsumi Fujinami, Tiger Mask VS Masked Superstar, Don Muraco, Steve Wright",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.04.09d-NJPW-Antonio%20Inoki%2C%20Tatsumi%20Fujinami%2C%20Tiger%20Mask%20VS%20Masked%20Superstar%2C%20Don%20Muraco%2C%20Steve%20Wright.mp4",
+          "duration": 1743,
+          "source": "Internet Archive",
+          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
+        },
+        {
+          "title": "1982.04.16b-NJPW-Tiger Mask & Kengo Kimura VS Steve Wright & Blackman",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.04.16b-NJPW-Tiger%20Mask%20%26%20Kengo%20Kimura%20VS%20Steve%20Wright%20%26%20Blackman.mp4",
+          "duration": 867,
+          "source": "Internet Archive",
+          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
         }
       ]
     },
@@ -879,14 +877,6 @@
           "duration": 9101,
           "source": "Internet Archive",
           "source_channel": "New Japan Pro-Wrestling"
-        },
-        {
-          "title": "NJPW TANAHASHI JAM 2 by CSテレ朝チャンネル 2026.11.19 [49007292]",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/njpw-tanahashi-jam-2-by-cs-2026.11.19-49007292/NJPW%20TANAHASHI%20JAM%202%20by%20CS%E3%83%86%E3%83%AC%E6%9C%9D%E3%83%81%E3%83%A3%E3%83%B3%E3%83%8D%E3%83%AB%202026.11.19%20%5B49007292%5D.mp4",
-          "duration": 10858,
-          "source": "Internet Archive",
-          "source_channel": "NJPW TANAHASHI JAM 2 2026.11.19"
         },
         {
           "title": "Natsupoi & Shingo Takagi vs Chihiro Hashimoto & Jeff Cobb ~ NJPW (2026.11.20)[1080p30]",
@@ -1514,6 +1504,14 @@
           "duration": 9443,
           "source": "Internet Archive",
           "source_channel": "NJPW World Tag League 2026 Say 12 08-12-26"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 13 09-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-13-09-12-26/NJPW%20World%20Tag%20League%202026%20Day%2013%2009-12-26.mp4",
+          "duration": 9706,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 13 09-12-26"
         }
       ]
     }

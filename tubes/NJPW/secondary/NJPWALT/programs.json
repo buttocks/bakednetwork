@@ -8,14 +8,6 @@
       "programs": [
         {
           "title": "NJPW Destruction 2012",
-          "episode": "Sep 23, 2012 · Part 13",
-          "url": "https://archive.org/download/njpw-23.9.2012-pt-13/NJPW%2023.9.2012%20pt13.ia.mp4",
-          "duration": 3110,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Destruction"
-        },
-        {
-          "title": "NJPW Destruction 2012",
           "episode": "Sep 23, 2012 · Part 15",
           "url": "https://archive.org/download/njpw-23.9.2012-pt-13/NJPW%2023.9.2012%20pt15.ia.mp4",
           "duration": 880,
@@ -766,6 +758,14 @@
           "duration": 9443,
           "source": "Internet Archive",
           "source_channel": "NJPW World Tag League 2026 Say 12 08-12-26"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 13 09-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-13-09-12-26/NJPW%20World%20Tag%20League%202026%20Day%2013%2009-12-26.mp4",
+          "duration": 9706,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 13 09-12-26"
         }
       ]
     }

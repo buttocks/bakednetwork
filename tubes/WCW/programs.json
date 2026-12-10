@@ -8,24 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL MATCH: Diamond Dallas Page vs. Sting | WCW Title Match: WCW Nitro, April 26, 1999",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=FXa5m8-Kmsg",
-          "youtube_id": "FXa5m8-Kmsg",
-          "duration": 1445,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Road Warriors vs. Sting & Dusty Rhodes | NWA Tag Team Title Match: WCW Starrcade 1988",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=4gEX_vxh7tM",
-          "youtube_id": "4gEX_vxh7tM",
-          "duration": 947,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: The Hulkamaniacs vs. The Dungeon of Doom: WarGames Match: WCW Fall Brawl 1995",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=wfWM9cvG1ZE",
@@ -780,6 +762,22 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20San%20Antonio%2C%20TX%20-%207_27_98.mp4",
           "duration": 2696,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "WCW Monday Nitro Pre-Show - Tampa, FL - 2 16 98",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Tampa%2C%20FL%20-%202_16_98.mp4",
+          "duration": 1195,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "WCW Monday Nitro Promo Shoot - Denver, CO - 8 3 98",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Promo%20Shoot%20-%20Denver%2C%20CO%20-%208_3_98.mp4",
+          "duration": 521,
           "source": "Internet Archive",
           "source_channel": "The WCW Feed on CER Two"
         }

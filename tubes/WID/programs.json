@@ -297,24 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "FREE FULL EPISODE! Giulia vs Willow Nightingale! | STRONG on Demand",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=qC-2SCTRNLU",
-          "youtube_id": "qC-2SCTRNLU",
-          "duration": 3600,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE FULL EPISODE! Jay White vs Swerve Strickland! | STRONG ep 82",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=wewTONK-rgI",
-          "youtube_id": "wewTONK-rgI",
-          "duration": 3473,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE FULL EPISODE! Mercedes Moné vs Willow Nightingale! | STRONG on Demand",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=RQaF8SnPrbI",
@@ -1094,6 +1076,23 @@
           "url": "https://www.youtube.com/watch?v=698P02lEoK8",
           "youtube_id": "698P02lEoK8",
           "duration": 1059,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 13 09-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-13-09-12-26/NJPW%20World%20Tag%20League%202026%20Day%2013%2009-12-26.mp4",
+          "duration": 9706,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 13 09-12-26"
+        },
+        {
+          "title": "FULL EPISODE: Steiner vs. Nash; The Cat vs. Bigelow | WCW Monday Nitro, Jan. 15, 2001",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=N_gS7SM-Rb0",
+          "youtube_id": "N_gS7SM-Rb0",
+          "duration": 4968,
           "source": "YouTube",
           "source_channel": "WCW"
         }

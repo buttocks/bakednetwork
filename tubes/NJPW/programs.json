@@ -72,24 +72,6 @@
           "source_channel": "NJPW World Pro-Wrestling"
         },
         {
-          "title": "FREE FULL EPISODE! Eddie Kingston vs Jay White! | STRONG on Demand",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=17rC_6x88v0",
-          "youtube_id": "17rC_6x88v0",
-          "duration": 4383,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE FULL EPISODE! Jay White vs Swerve Strickland! | STRONG ep 82",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=wewTONK-rgI",
-          "youtube_id": "wewTONK-rgI",
-          "duration": 3473,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE MATCH: Kota Ibushi vs Ren Narita: Showdown in LA",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=x78v5pS5k9g",
@@ -743,6 +725,22 @@
           "duration": 867,
           "source": "Internet Archive",
           "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 14 10-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-14-10-12-26/NJPW%20World%20Tag%20League%202026%20Day%2014%2010-12-26.mp4",
+          "duration": 8563,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 14 10-12-26"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 13 09-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-13-09-12-26/NJPW%20World%20Tag%20League%202026%20Day%2013%2009-12-26.mp4",
+          "duration": 9706,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 13 09-12-26"
         }
       ]
     },
@@ -877,14 +875,6 @@
           "duration": 9101,
           "source": "Internet Archive",
           "source_channel": "New Japan Pro-Wrestling"
-        },
-        {
-          "title": "Natsupoi & Shingo Takagi vs Chihiro Hashimoto & Jeff Cobb ~ NJPW (2026.11.20)[1080p30]",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/natsupoi-shingo-takagi-vs-chihiro-hashimoto-jeff-cobb-njpw-2026.11.20/Natsupoi%20%26%20Shingo%20Takagi%20vs%20Chihiro%20Hashimoto%20%26%20Jeff%20Cobb%20~%20NJPW%20%282026.11.20%29%5B1080p30%5D.mp4",
-          "duration": 2700,
-          "source": "Internet Archive",
-          "source_channel": "Natsupoi & Shingo Takagi vs Chihiro Hashimoto & Jeff Cobb ~ NJPW ~ 2026.11.20"
         },
         {
           "title": "NJPW 23.9.2012 pt10",
@@ -1512,6 +1502,14 @@
           "duration": 9706,
           "source": "Internet Archive",
           "source_channel": "NJPW World Tag League 2026 Day 13 09-12-26"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 14 10-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-14-10-12-26/NJPW%20World%20Tag%20League%202026%20Day%2014%2010-12-26.mp4",
+          "duration": 8563,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 14 10-12-26"
         }
       ]
     }

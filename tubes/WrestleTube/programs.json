@@ -8,23 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "2008-01-11-wwe-friday-night-smackdown-33.mp4-vkvideodownload",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/2008-01-11-wwe-friday-night-smackdown-33.mp-4-vkvideodownload/2008-01-11-wwe-friday-night-smackdown-33.mp4-vkvideodownload.mp4",
-          "duration": 5379,
-          "source": "Internet Archive",
-          "source_channel": "2008 01 11 Wwe Friday Night Smackdown 33.mp 4 Vkvideodownload"
-        },
-        {
-          "title": "LUCHA COMPLETA: El Fiscal vs. Galeno: AAA Héroes Inmortales 2025",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=WDNavWrTyp8",
-          "youtube_id": "WDNavWrTyp8",
-          "duration": 464,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "LUCHA COMPLETA: Mascarita Sagrada vs. Mini Abismo Negro: AAA Héroes Inmortales 2025",
           "episode": "Lucha Libre AAA · official programming",
           "url": "https://www.youtube.com/watch?v=w7uz1SB9AAw",
@@ -1053,6 +1036,22 @@
           "duration": 9706,
           "source": "Internet Archive",
           "source_channel": "NJPW World Tag League 2026 Day 13 09-12-26"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 14 10-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-14-10-12-26/NJPW%20World%20Tag%20League%202026%20Day%2014%2010-12-26.mp4",
+          "duration": 8563,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 14 10-12-26"
+        },
+        {
+          "title": "AEW Blood & Guts I-IV",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/videoplayback_20261210_2146/AEW%20Blood%20%26%20Guts%20I-IV.mp4",
+          "duration": 11507,
+          "source": "Internet Archive",
+          "source_channel": "AEW Blood & Guts Collection"
         }
       ]
     }

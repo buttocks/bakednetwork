@@ -8,42 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL MATCH: The Hulkamaniacs vs. The Dungeon of Doom: WarGames Match: WCW Fall Brawl 1995",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=wfWM9cvG1ZE",
-          "youtube_id": "wfWM9cvG1ZE",
-          "duration": 1783,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Hulk Hogan vs Ric Flair | WCW Title Barbed Wire Steel Cage Match: WCW Uncensored 1999",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=tqjCDm-tZos",
-          "youtube_id": "tqjCDm-tZos",
-          "duration": 1302,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Ron Simmons vs. Paul Orndorff | WCW TV Title Match: WCW Saturday Night, April 24, 1993",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=4FcImU_qjhw",
-          "youtube_id": "4FcImU_qjhw",
-          "duration": 832,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Raven vs. Goldberg | WCW U.S. Title Match: WCW Nitro, April 20, 1998",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=ONc-lSVMJyY",
-          "youtube_id": "ONc-lSVMJyY",
-          "duration": 507,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Sting vs. Cactus Jack | Submit or Surrender Match: WCW Power Hour, Nov. 23, 1991",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=bKzv7UkWCJY",
@@ -778,6 +742,40 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Promo%20Shoot%20-%20Denver%2C%20CO%20-%208_3_98.mp4",
           "duration": 521,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "FULL MATCH: Creative Control vs. Bret Hart & Goldberg | WCW World Tag Team Title Match: WCW Thunder",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=IWM0unFgBaY",
+          "youtube_id": "IWM0unFgBaY",
+          "duration": 438,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Chamber of Horrors Match: WCW Halloween Havoc 1991",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=tsfMUobQTkQ",
+          "youtube_id": "tsfMUobQTkQ",
+          "duration": 1178,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW Monday Nitro Promo Shoot - Rapid City, SD - 8 10 98",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Promo%20Shoot%20-%20Rapid%20City%2C%20SD%20-%208_10_98.mp4",
+          "duration": 505,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "WCW Monday Nitro Spring Break Pre-Show - Panama City, FL - 3 22 99",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Spring%20Break%20Pre-Show%20-%20Panama%20City%2C%20FL%20-%203_22_99.mp4",
+          "duration": 2968,
           "source": "Internet Archive",
           "source_channel": "The WCW Feed on CER Two"
         }

@@ -7,22 +7,6 @@
       "description": "Alternate independently scheduled wrestling programming",
       "programs": [
         {
-          "title": "NJPW Destruction 2012",
-          "episode": "Sep 23, 2012 · Part 16",
-          "url": "https://archive.org/download/njpw-23.9.2012-pt-13/NJPW%2023.9.2012%20pt16.ia.mp4",
-          "duration": 121,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Destruction"
-        },
-        {
-          "title": "NJPW Destruction 2012",
-          "episode": "Sep 23, 2012 · Part 17",
-          "url": "https://archive.org/download/njpw-23.9.2012-pt-13/NJPW%2023.9.2012%20pt17.ia.mp4",
-          "duration": 1164,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Destruction"
-        },
-        {
           "title": "NJPW G1 Climax 35",
           "episode": "Aug 17, 2025",
           "url": "https://archive.org/download/njpw-g-1-climax-35-final-17-08-25/NJPW%20G1%20Climax%2035%20Final%2017-08-25.ia.mp4",
@@ -766,6 +750,22 @@
           "duration": 8563,
           "source": "Internet Archive",
           "source_channel": "NJPW World Tag League 2026 Day 14 10-12-26"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 15 11-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-15-11-12-26/NJPW%20World%20Tag%20League%202026%20Day%2015%2011-12-26.mp4",
+          "duration": 8944,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 15 11-12-26"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs. Kota Ibushi – NJPW G1 Climax 28 (8 12 2018)",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/hiroshi-tanahashi-vs.-kota-ibushi-njpw-g-1-climax-28-8-12-2018/Hiroshi%20Tanahashi%20vs.%20Kota%20Ibushi%20%E2%80%93%20NJPW%20G1%20Climax%2028%20%288_12_2018%29.mp4",
+          "duration": 4758,
+          "source": "Internet Archive",
+          "source_channel": "Hiroshi Tanahashi Vs. Kota Ibushi – NJPW G 1 Climax 28 ( 8 12 2018)"
         }
       ]
     }

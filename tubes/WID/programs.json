@@ -297,15 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "FREE MATCH! El Desperado vs Jon Moxley No DQ July 30 2022",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=TT8CSWx4n8Q",
-          "youtube_id": "TT8CSWx4n8Q",
-          "duration": 1648,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE MATCH  Will Ospreay vs. Amazing Red SUPER J-CUP 2019",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=8yKk4ixzxp0",
@@ -1094,6 +1085,14 @@
           "duration": 8563,
           "source": "Internet Archive",
           "source_channel": "NJPW World Tag League 2026 Day 14 10-12-26"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 15 11-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-15-11-12-26/NJPW%20World%20Tag%20League%202026%20Day%2015%2011-12-26.mp4",
+          "duration": 8944,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 15 11-12-26"
         }
       ]
     }

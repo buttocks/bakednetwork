@@ -8,33 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL MATCH: Sting vs. Cactus Jack | Submit or Surrender Match: WCW Power Hour, Nov. 23, 1991",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=bKzv7UkWCJY",
-          "youtube_id": "bKzv7UkWCJY",
-          "duration": 864,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Rick Rude vs. Road Warrior Hawk | WCW International Title: Clash of the Champions XXV",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=LOoKHcVIqo0",
-          "youtube_id": "LOoKHcVIqo0",
-          "duration": 535,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Bret Hart vs. Randy Savage: WCW Slamboree 1998",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=AwFr480f2eQ",
-          "youtube_id": "AwFr480f2eQ",
-          "duration": 1281,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL EVENT: WCW Fall Brawl 1994 | Dusty, Dustin & Nasty Boys vs. Stud Stable in WarGames",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=GcmzjRYkaJE",
@@ -776,6 +749,31 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Spring%20Break%20Pre-Show%20-%20Panama%20City%2C%20FL%20-%203_22_99.mp4",
           "duration": 2968,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "FULL MATCH: Sting vs. Lex Luger | Iron Man Tournament Match: Starrcade 1989",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=bGz_0EF2IXM",
+          "youtube_id": "bGz_0EF2IXM",
+          "duration": 815,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW Monday Nitro pre-show - Atlanta, GA - 7 6 98",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20pre-show%20-%20Atlanta%2C%20GA%20-%207_6_98.mp4",
+          "duration": 2745,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "WCW Monday Nitro pre-show - Cincinnati, OH - 3 15 99",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20pre-show%20-%20Cincinnati%2C%20OH%20-%203_15_99.mp4",
+          "duration": 2773,
           "source": "Internet Archive",
           "source_channel": "The WCW Feed on CER Two"
         }

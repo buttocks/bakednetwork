@@ -535,6 +535,24 @@
           "duration": 815,
           "source": "YouTube",
           "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EVENT: WCW Starrcade 1994 | Hogan vs. The Butcher; Sting vs. Avalanche",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=d2ROeOWXumQ",
+          "youtube_id": "d2ROeOWXumQ",
+          "duration": 9898,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EPISODE: Flair was born with a golden spoon; Anderson & Blanchard compete | WCW, Nov. 14, 1987",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=lBMU3K87nTk",
+          "youtube_id": "lBMU3K87nTk",
+          "duration": 4853,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

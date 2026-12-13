@@ -7,24 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "LUCHA COMPLETA: Carnival of Carnage: The Wyatt Sicks vs. Psycho Circus | Lucha Libre AAA",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=jaHIEvFusKI",
-          "youtube_id": "jaHIEvFusKI",
-          "duration": 921,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "LUCHA COMPLETA: L.A. Park vs. Psycho Clown vs. Penta vs. Fantasma | Máscara vs. Máscara, Triplemanía",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=RmMf3KPfdl8",
-          "youtube_id": "RmMf3KPfdl8",
-          "duration": 1134,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "LUCHA COMPLETA: Octagón & El Hijo del Santo vs. Art Barr & Eddie Guerrero | Worlds Collide 1994",
           "episode": "Lucha Libre AAA · official programming",
           "url": "https://www.youtube.com/watch?v=Nkxu3TH6rB0",
@@ -810,6 +792,24 @@
           "url": "https://www.youtube.com/watch?v=N_gS7SM-Rb0",
           "youtube_id": "N_gS7SM-Rb0",
           "duration": 4968,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EVENT: WCW Starrcade 1994 | Hogan vs. The Butcher; Sting vs. Avalanche",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=d2ROeOWXumQ",
+          "youtube_id": "d2ROeOWXumQ",
+          "duration": 9898,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EPISODE: Flair was born with a golden spoon; Anderson & Blanchard compete | WCW, Nov. 14, 1987",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=lBMU3K87nTk",
+          "youtube_id": "lBMU3K87nTk",
+          "duration": 4853,
           "source": "YouTube",
           "source_channel": "WCW"
         }

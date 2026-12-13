@@ -8,42 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL EVENT: WCW Fall Brawl 1994 | Dusty, Dustin & Nasty Boys vs. Stud Stable in WarGames",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=GcmzjRYkaJE",
-          "youtube_id": "GcmzjRYkaJE",
-          "duration": 10006,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL EVENT: WCW Bash at the Beach 2000 | Booker T vs. Jarrett; Goldberg vs. Nash",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=2ol0XCQOuAc",
-          "youtube_id": "2ol0XCQOuAc",
-          "duration": 10185,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL EPISODE: Where is the real Sting?: WCW Monday Nitro, Oct. 13, 1997",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=OxHvh8YxVnk",
-          "youtube_id": "OxHvh8YxVnk",
-          "duration": 6755,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "Jushin Liger Tiger Vs. Flying Brian - WCW Nitro 9/4/95",
-          "episode": "WCW Nitro",
-          "url": "https://www.dailymotion.com/video/x57lsjv",
-          "dailymotion_id": "x57lsjv",
-          "duration": 546,
-          "source": "Dailymotion",
-          "source_channel": "Wrestling Replay"
-        },
-        {
           "title": "FULL EVENT: WCW Halloween Havoc 1991 | Luger vs. Simmons, Chamber of Horrors",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=RgbPgLOoAAs",
@@ -774,6 +738,40 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20pre-show%20-%20Cincinnati%2C%20OH%20-%203_15_99.mp4",
           "duration": 2773,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "FULL EVENT: WCW Starrcade 1994 | Hogan vs. The Butcher; Sting vs. Avalanche",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=d2ROeOWXumQ",
+          "youtube_id": "d2ROeOWXumQ",
+          "duration": 9898,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EPISODE: Flair was born with a golden spoon; Anderson & Blanchard compete | WCW, Nov. 14, 1987",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=lBMU3K87nTk",
+          "youtube_id": "lBMU3K87nTk",
+          "duration": 4853,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW Monday Nitro pre-show - Evansville, IN - 5 25 98",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20pre-show%20-%20Evansville%2C%20IN%20-%205_25_98.mp4",
+          "duration": 1215,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "WCW Monday Nitro pre-show - Greenville, SC - 5 24 99",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20pre-show%20-%20Greenville%2C%20SC%20-%205_24_99.mp4",
+          "duration": 2534,
           "source": "Internet Archive",
           "source_channel": "The WCW Feed on CER Two"
         }

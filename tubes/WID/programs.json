@@ -297,24 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "FREE MATCH  Will Ospreay vs. Amazing Red SUPER J-CUP 2019",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=8yKk4ixzxp0",
-          "youtube_id": "8yKk4ixzxp0",
-          "duration": 1913,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE FULL EPISODE! KAIRI vs Mercedes Moné! | STRONG on Demand",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=BYh7goWhN7w",
-          "youtube_id": "BYh7goWhN7w",
-          "duration": 3751,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE FULL EPISODE! Brody King vs Bateman, Jeff Cobb, more! | STRONG ep 32",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=SUiVEcY7R8k",
@@ -1093,6 +1075,24 @@
           "duration": 8944,
           "source": "Internet Archive",
           "source_channel": "NJPW World Tag League 2026 Day 15 11-12-26"
+        },
+        {
+          "title": "FULL EVENT: WCW Starrcade 1994 | Hogan vs. The Butcher; Sting vs. Avalanche",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=d2ROeOWXumQ",
+          "youtube_id": "d2ROeOWXumQ",
+          "duration": 9898,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EPISODE: Flair was born with a golden spoon; Anderson & Blanchard compete | WCW, Nov. 14, 1987",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=lBMU3K87nTk",
+          "youtube_id": "lBMU3K87nTk",
+          "duration": 4853,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

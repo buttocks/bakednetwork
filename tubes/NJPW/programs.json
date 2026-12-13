@@ -72,24 +72,6 @@
           "source_channel": "NJPW World Pro-Wrestling"
         },
         {
-          "title": "FREE MATCH: Kota Ibushi vs Ren Narita: Showdown in LA",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=x78v5pS5k9g",
-          "youtube_id": "x78v5pS5k9g",
-          "duration": 836,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE FULL EPISODE! Rey Horus vs TJP, more! | STRONG Ep.26",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=TlyW7EcfcJw",
-          "youtube_id": "TlyW7EcfcJw",
-          "duration": 2958,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "1982.01.15d-NJPW-Antonio Inoki, Tatsumi Fujinami, Riki Choshu VS Abdullah the Butcher, Bad News Allen, S.D Jones",
           "episode": "Archived match",
           "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.01.15d-NJPW-Antonio%20Inoki%2C%20Tatsumi%20Fujinami%2C%20Riki%20Choshu%20VS%20Abdullah%20the%20Butcher%2C%20Bad%20News%20Allen%2C%20S.D%20Jones.mp4",
@@ -741,6 +723,22 @@
           "duration": 9706,
           "source": "Internet Archive",
           "source_channel": "NJPW World Tag League 2026 Day 13 09-12-26"
+        },
+        {
+          "title": "1982.04.16c-NJPW-Killer Khan VS Andre the Giant",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.04.16c-NJPW-Killer%20Khan%20VS%20Andre%20the%20Giant.mp4",
+          "duration": 634,
+          "source": "Internet Archive",
+          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
+        },
+        {
+          "title": "1982.04.16d-NJPW-Antonio Inoki & Tatsumi Fujinami VS Dusty Rhodes & Dick Murdoch",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.04.16d-NJPW-Antonio%20Inoki%20%26%20Tatsumi%20Fujinami%20VS%20Dusty%20Rhodes%20%26%20Dick%20Murdoch.mp4",
+          "duration": 1150,
+          "source": "Internet Archive",
+          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
         }
       ]
     },
@@ -907,14 +905,6 @@
           "duration": 880,
           "source": "Internet Archive",
           "source_channel": "NJPW 23.9.2012 Destruction 2012"
-        },
-        {
-          "title": "NJPW Best Of The Super Junior 33 Day 11 02-06-26",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/njpw-best-of-the-super-junior-33-day-11-02-06-26/NJPW%20Best%20Of%20The%20Super%20Junior%2033%20Day%2011%2002-06-26.mp4",
-          "duration": 8595,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Best Of The Super Junior 33 Day 11 02-06-26"
         },
         {
           "title": "NJPW Academy Showcase Spring 2026 | FULL EVENT",
@@ -1510,6 +1500,14 @@
           "duration": 4758,
           "source": "Internet Archive",
           "source_channel": "Hiroshi Tanahashi Vs. Kota Ibushi – NJPW G 1 Climax 28 ( 8 12 2018)"
+        },
+        {
+          "title": "2 Kenny Omega vs. Will Ospreay II - 2023-01-04 NJPW",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/kenny-omega-vs.-will-ospreay-singles-match-njpw-wrestle-kingdom-17-in-tokyo-d/2%20Kenny%20Omega%20vs.%20Will%20Ospreay%20II%20-%202023-01-04%20NJPW.mp4",
+          "duration": 2749,
+          "source": "Internet Archive",
+          "source_channel": "Kenny Omega vs. Will Ospreay - Singles Match: NJPW Wrestle Kingdom 17 In Tokyo Dome (1/4/2"
         }
       ]
     }

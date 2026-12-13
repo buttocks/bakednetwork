@@ -8,59 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "LUCHA COMPLETA: Daga, Campeón Latinoamericano AAA | AAA Héroes Inmortales VI",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=jnFIWYWlpDc",
-          "youtube_id": "jnFIWYWlpDc",
-          "duration": 934,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "LUCHA COMPLETA: El Grande Americano y Texano Jr. vs. El Mesías y Mecha Wolf: AAA en FOX EP. 15",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=EeSsrNE9ngU",
-          "youtube_id": "EeSsrNE9ngU",
-          "duration": 911,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "LUCHA COMPLETA: Perros del Mal vs. Cibernético y La Secta en Domo | AAA Héroes Inmortales VI",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=3C5cj0XdIHc",
-          "youtube_id": "3C5cj0XdIHc",
-          "duration": 607,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "NJPW World Tag League 2026 Day 1 23-11-26",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-1-23-11-26/NJPW%20World%20Tag%20League%202026%20Day%201%2023-11-26.mp4",
-          "duration": 10000,
-          "source": "Internet Archive",
-          "source_channel": "NJPW World Tag League 2026 Day 1 23-11-26"
-        },
-        {
-          "title": "LUCHA COMPLETA: Abyss y Chessman vs. Jack Evans y Xtreme Tiger | AAA Héroes Inmortales V",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=2rpvz3kR-5M",
-          "youtube_id": "2rpvz3kR-5M",
-          "duration": 838,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "LUCHA COMPLETA: Hijo del Perro Aguayo vs. Dr. Wagner Jr. | AAA Héroes Inmortales V",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=oArdnFvh8Q0",
-          "youtube_id": "oArdnFvh8Q0",
-          "duration": 821,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "LUCHA COMPLETA: Perros del Mal vs. Psycho Circus | AAA Héroes Inmortales V",
           "episode": "Lucha Libre AAA · official programming",
           "url": "https://www.youtube.com/watch?v=qvGqqPubAtY",
@@ -1050,6 +997,58 @@
           "duration": 5642,
           "source": "Internet Archive",
           "source_channel": "TNA Impact Wrestling 10-12-26"
+        },
+        {
+          "title": "FULL EVENT: WCW Starrcade 1994 | Hogan vs. The Butcher; Sting vs. Avalanche",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=d2ROeOWXumQ",
+          "youtube_id": "d2ROeOWXumQ",
+          "duration": 9898,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EPISODE: Flair was born with a golden spoon; Anderson & Blanchard compete | WCW, Nov. 14, 1987",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=lBMU3K87nTk",
+          "youtube_id": "lBMU3K87nTk",
+          "duration": 4853,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Sting vs. Lex Luger | Iron Man Tournament Match: Starrcade 1989",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=bGz_0EF2IXM",
+          "youtube_id": "bGz_0EF2IXM",
+          "duration": 815,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Creative Control vs. Bret Hart & Goldberg | WCW World Tag Team Title Match: WCW Thunder",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=IWM0unFgBaY",
+          "youtube_id": "IWM0unFgBaY",
+          "duration": 438,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WWF UNFORGIVEN 2001 Original ppv vhs Rip mp4 480p",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wwf-unforgiven-2001-original-ppv-vhs-rip-mp-4-480p/WWF%20UNFORGIVEN%202001%20Original%20ppv%20vhs%20Rip%20mp4%20480p.mp4",
+          "duration": 9683,
+          "source": "Internet Archive",
+          "source_channel": "WWF UNFORGIVEN 2001 Original Ppv Vhs Rip Mp 4 480p"
+        },
+        {
+          "title": "2 Kenny Omega vs. Will Ospreay II - 2023-01-04 NJPW",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/kenny-omega-vs.-will-ospreay-singles-match-njpw-wrestle-kingdom-17-in-tokyo-d/2%20Kenny%20Omega%20vs.%20Will%20Ospreay%20II%20-%202023-01-04%20NJPW.mp4",
+          "duration": 2749,
+          "source": "Internet Archive",
+          "source_channel": "Kenny Omega vs. Will Ospreay - Singles Match: NJPW Wrestle Kingdom 17 In Tokyo Dome (1/4/2"
         }
       ]
     }

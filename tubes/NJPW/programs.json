@@ -72,31 +72,6 @@
           "source_channel": "NJPW World Pro-Wrestling"
         },
         {
-          "title": "1982.01.15d-NJPW-Antonio Inoki, Tatsumi Fujinami, Riki Choshu VS Abdullah the Butcher, Bad News Allen, S.D Jones",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.01.15d-NJPW-Antonio%20Inoki%2C%20Tatsumi%20Fujinami%2C%20Riki%20Choshu%20VS%20Abdullah%20the%20Butcher%2C%20Bad%20News%20Allen%2C%20S.D%20Jones.mp4",
-          "duration": 1126,
-          "source": "Internet Archive",
-          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
-        },
-        {
-          "title": "1982.01.22a-NJPW-World Pro-Wrestling-OP-Tiger Mask & Kantaro Hoshino VS Dynamite Kid & Bret Hart",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.01.22a-NJPW-World%20Pro-Wrestling-OP-Tiger%20Mask%20%26%20Kantaro%20Hoshino%20VS%20Dynamite%20Kid%20%26%20Bret%20Hart.mp4",
-          "duration": 748,
-          "source": "Internet Archive",
-          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
-        },
-        {
-          "title": "FREE MATCH R'n'R Express & Alex Zayne vs CHAOS The New Beginning in Raleigh 2020",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=77TAmHKr0u4",
-          "youtube_id": "77TAmHKr0u4",
-          "duration": 1150,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE FULL EPISODE! Brody King vs Bateman, Jeff Cobb, more! | STRONG ep 32",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=SUiVEcY7R8k",
@@ -739,6 +714,31 @@
           "duration": 1150,
           "source": "Internet Archive",
           "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
+        },
+        {
+          "title": "FREE FULL EPISODE! Jon Moxley vs El Desperado! | STRONG on Demand",
+          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
+          "url": "https://www.youtube.com/watch?v=EpYqG-sB71A",
+          "youtube_id": "EpYqG-sB71A",
+          "duration": 3369,
+          "source": "YouTube",
+          "source_channel": "NEW JAPAN PRO-WRESTLING"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 16 13-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-16-13-12-26/NJPW%20World%20Tag%20League%202026%20Day%2016%2013-12-26.mp4",
+          "duration": 12597,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 16 13-12-26"
+        },
+        {
+          "title": "2 Kenny Omega vs. Will Ospreay II - 2023-01-04 NJPW",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/kenny-omega-vs.-will-ospreay-singles-match-njpw-wrestle-kingdom-17-in-tokyo-d/2%20Kenny%20Omega%20vs.%20Will%20Ospreay%20II%20-%202023-01-04%20NJPW.mp4",
+          "duration": 2749,
+          "source": "Internet Archive",
+          "source_channel": "Kenny Omega vs. Will Ospreay - Singles Match: NJPW Wrestle Kingdom 17 In Tokyo Dome (1/4/2"
         }
       ]
     },
@@ -905,24 +905,6 @@
           "duration": 880,
           "source": "Internet Archive",
           "source_channel": "NJPW 23.9.2012 Destruction 2012"
-        },
-        {
-          "title": "NJPW Academy Showcase Spring 2026 | FULL EVENT",
-          "episode": "NEW JAPAN PRO-WRESTLING · official full match",
-          "url": "https://www.youtube.com/watch?v=ObiaRPte7V4",
-          "youtube_id": "ObiaRPte7V4",
-          "duration": 6542,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE MATCH FinJuice vs GoD The New Beginning in Atlanta 2020",
-          "episode": "NEW JAPAN PRO-WRESTLING · official full match",
-          "url": "https://www.youtube.com/watch?v=N7PMKvzwIsQ",
-          "youtube_id": "N7PMKvzwIsQ",
-          "duration": 1698,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
         },
         {
           "title": "FREE MATCH! El Desperado vs Jon Moxley No DQ July 30 2022",
@@ -1508,6 +1490,23 @@
           "duration": 2749,
           "source": "Internet Archive",
           "source_channel": "Kenny Omega vs. Will Ospreay - Singles Match: NJPW Wrestle Kingdom 17 In Tokyo Dome (1/4/2"
+        },
+        {
+          "title": "FREE FULL EPISODE! Jon Moxley vs El Desperado! | STRONG on Demand",
+          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
+          "url": "https://www.youtube.com/watch?v=EpYqG-sB71A",
+          "youtube_id": "EpYqG-sB71A",
+          "duration": 3369,
+          "source": "YouTube",
+          "source_channel": "NEW JAPAN PRO-WRESTLING"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 16 13-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-16-13-12-26/NJPW%20World%20Tag%20League%202026%20Day%2016%2013-12-26.mp4",
+          "duration": 12597,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 16 13-12-26"
         }
       ]
     }

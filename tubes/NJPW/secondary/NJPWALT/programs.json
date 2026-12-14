@@ -7,14 +7,6 @@
       "description": "Alternate independently scheduled wrestling programming",
       "programs": [
         {
-          "title": "NJPW G1 Climax 35",
-          "episode": "Aug 17, 2025",
-          "url": "https://archive.org/download/njpw-g-1-climax-35-final-17-08-25/NJPW%20G1%20Climax%2035%20Final%2017-08-25.ia.mp4",
-          "duration": 11652,
-          "source": "Internet Archive",
-          "source_channel": "NJPW G1 Climax"
-        },
-        {
           "title": "NJPW G1 Climax 36",
           "episode": "Day 19 · Aug 16, 2026",
           "url": "https://archive.org/download/njpw-g-1-climax-36-day-19-16-08-26/NJPW%20G1%20Climax%2036%20Day%2019%2016-08-26.ia.mp4",
@@ -766,6 +758,15 @@
           "duration": 4758,
           "source": "Internet Archive",
           "source_channel": "Hiroshi Tanahashi Vs. Kota Ibushi – NJPW G 1 Climax 28 ( 8 12 2018)"
+        },
+        {
+          "title": "FREE FULL EPISODE! Jon Moxley vs El Desperado! | STRONG on Demand",
+          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
+          "url": "https://www.youtube.com/watch?v=EpYqG-sB71A",
+          "youtube_id": "EpYqG-sB71A",
+          "duration": 3369,
+          "source": "YouTube",
+          "source_channel": "NEW JAPAN PRO-WRESTLING"
         }
       ]
     }

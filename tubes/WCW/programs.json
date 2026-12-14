@@ -8,15 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL EVENT: WCW Halloween Havoc 1991 | Luger vs. Simmons, Chamber of Horrors",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=RgbPgLOoAAs",
-          "youtube_id": "RgbPgLOoAAs",
-          "duration": 10064,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL EPISODE: Goldberg vs. Duggan; WCW Title Fatal 4-Way: WCW Monday Nitro, June 26, 2000",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=WZfy0ab5ktI",
@@ -774,6 +765,15 @@
           "duration": 2534,
           "source": "Internet Archive",
           "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "FULL EPISODE: Nash vs. Bagwell; Luger vs. DDP | WCW Monday Nitro, Jan. 23, 2001",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=-VE-12SNElU",
+          "youtube_id": "-VE-12SNElU",
+          "duration": 5373,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

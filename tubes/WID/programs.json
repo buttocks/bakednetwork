@@ -297,24 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "FREE FULL EPISODE: Juice Robinson vs Hikuleo Texas Bullrope Match! STRONG Ep63",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=ngRQszGorzs",
-          "youtube_id": "ngRQszGorzs",
-          "duration": 5021,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE MATCH: LIJ vs BULLET CLUB: Showdown in LA",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=YSfOYYvjqOY",
-          "youtube_id": "YSfOYYvjqOY",
-          "duration": 1792,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE FULL EPISODE! Lio Rush vs Taiji Ishimori! Suzuki-Gun vs Team Filthy! | STRONG #64",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=aiAL4j9_sAw",
@@ -1092,6 +1074,24 @@
           "duration": 961,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "FULL MATCH: Rey Mysterio & Juventud Guerrera vs. La Parka & Psychosis: WCW Nitro, Dec. 15, 1997",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=qxKQOMKr7aw",
+          "youtube_id": "qxKQOMKr7aw",
+          "duration": 508,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Goldberg vs. Kevin Nash vs. Bam Bam Bigelow: WCW Nitro, Dec. 14, 1998",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=mwk0FTtcaQ8",
+          "youtube_id": "mwk0FTtcaQ8",
+          "duration": 545,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

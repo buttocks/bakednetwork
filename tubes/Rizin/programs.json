@@ -447,6 +447,24 @@
           "duration": 7245,
           "source": "Internet Archive",
           "source_channel": "RIZIN Landmark.15 | 17 July 2026"
+        },
+        {
+          "title": "Full Fight | 神龍誠 vs. トニー・ララミー / Makoto Shinryu vs. Tony Laramie -2026.11.8 RIZIN.55",
+          "episode": "RIZIN FIGHTING FEDERATION · official programming",
+          "url": "https://www.youtube.com/watch?v=dwybPK60MGk",
+          "youtube_id": "dwybPK60MGk",
+          "duration": 1780,
+          "source": "YouTube",
+          "source_channel": "RIZIN FIGHTING FEDERATION"
+        },
+        {
+          "title": "Full Fight | 井上直樹 vs. イリスベク・ティレノフ / Naoki Inoue vs. Yrysbek Tilenov - 2026.11.8 RIZIN.55",
+          "episode": "RIZIN FIGHTING FEDERATION · official programming",
+          "url": "https://www.youtube.com/watch?v=gUvAQU625_w",
+          "youtube_id": "gUvAQU625_w",
+          "duration": 1688,
+          "source": "YouTube",
+          "source_channel": "RIZIN FIGHTING FEDERATION"
         }
       ]
     }

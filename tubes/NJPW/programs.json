@@ -72,24 +72,6 @@
           "source_channel": "NJPW World Pro-Wrestling"
         },
         {
-          "title": "FREE FULL EPISODE! Brody King vs Bateman, Jeff Cobb, more! | STRONG ep 32",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=SUiVEcY7R8k",
-          "youtube_id": "SUiVEcY7R8k",
-          "duration": 3018,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE MATCH R'n'R Express & Tanahashi vs Connors, TJP & Alex Zayne The New Beginning Atlanta 2020",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=oX8-uBiKZy8",
-          "youtube_id": "oX8-uBiKZy8",
-          "duration": 1389,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "1990.06.30b-NJPW-Keiji Muto VS Brad Rheingans",
           "episode": "Archived match",
           "url": "https://archive.org/download/njpw-crush-the-super-heavy-burning-wave-series-wrestling-scramble-wpw/1990.06.30b-NJPW-Keiji%20Muto%20VS%20Brad%20Rheingans.mp4",
@@ -739,6 +721,22 @@
           "duration": 2749,
           "source": "Internet Archive",
           "source_channel": "Kenny Omega vs. Will Ospreay - Singles Match: NJPW Wrestle Kingdom 17 In Tokyo Dome (1/4/2"
+        },
+        {
+          "title": "1982.04.21b-NJPW-WWF Jr. Heavyweight Championship-Tiger Mask (V-6) VS Black Tiger",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.04.21b-NJPW-WWF%20Jr.%20Heavyweight%20Championship-Tiger%20Mask%20%28V-6%29%20VS%20Black%20Tiger.mp4",
+          "duration": 1307,
+          "source": "Internet Archive",
+          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
+        },
+        {
+          "title": "1982.04.21c-NJPW-Tatsumi Fujinami's Heavyweight Trial of Ten Games~The 3rd Bullet-Tatsumi Fujinami VS Abdullah the Butcher",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.04.21c-NJPW-Tatsumi%20Fujinami%27s%20Heavyweight%20Trial%20of%20Ten%20Games~The%203rd%20Bullet-Tatsumi%20Fujinami%20VS%20Abdullah%20the%20Butcher.mp4",
+          "duration": 903,
+          "source": "Internet Archive",
+          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
         }
       ]
     },

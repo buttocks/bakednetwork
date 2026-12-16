@@ -8,32 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL EVENT: WCW Great American Bash 1989 | Flair vs. Funk; WarGames, Sting vs. Muta and MORE!",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=tc6ek2-vTPw",
-          "youtube_id": "tc6ek2-vTPw",
-          "duration": 9827,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Diamond Dallas Page & Roddy Piper vs. Sting & Lex Luger: WCW Nitro, Sept. 7, 1998",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=w5lw-jAZRH0",
-          "youtube_id": "w5lw-jAZRH0",
-          "duration": 643,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "WCW Monday Nitro - 4 20 98 - Goldberg Cuts a Promo",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20-%204_20_98%20-%20Goldberg%20Cuts%20a%20Promo.mp4",
-          "duration": 626,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
           "title": "WCW Monday Nitro - 4 20 98 - Raven Cuts a Promo",
           "episode": "Archived match",
           "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20-%204_20_98%20-%20Raven%20Cuts%20a%20Promo.mp4",
@@ -770,6 +744,31 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20pre-show%20-%20Kansas%20City%2C%20MO%20-%205_11_98.mp4",
           "duration": 606,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "FULL MATCH: Rey Mysterio & Juventud Guerrera vs. La Parka & Psychosis: WCW Nitro, Dec. 15, 1997",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=qxKQOMKr7aw",
+          "youtube_id": "qxKQOMKr7aw",
+          "duration": 508,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW Monday Nitro pre-show - Las Vegas, NV - 7 13 98",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20pre-show%20-%20Las%20Vegas%2C%20NV%20-%207_13_98.mp4",
+          "duration": 1098,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "WCW Monday Nitro pre-show - Rochester, NY - 9 28 98",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20pre-show%20-%20Rochester%2C%20NY%20-%209_28_98.mp4",
+          "duration": 1185,
           "source": "Internet Archive",
           "source_channel": "The WCW Feed on CER Two"
         }

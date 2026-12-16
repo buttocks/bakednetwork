@@ -320,6 +320,14 @@
           "duration": 4011,
           "source": "Internet Archive",
           "source_channel": "WWE Christmas"
+        },
+        {
+          "title": "WWE All Stars (PS2) - Path of Champions Longplay",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wwe-all-stars-ps-2-path-of-champions-longplay/WWE%20All%20Stars%20%28PS2%29%20-%20Path%20of%20Champions%20Longplay.mp4",
+          "duration": 12132,
+          "source": "Internet Archive",
+          "source_channel": "WWE All Stars (PS2) Path Of Champions Longplay"
         }
       ]
     }

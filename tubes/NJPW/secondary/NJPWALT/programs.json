@@ -7,22 +7,6 @@
       "description": "Alternate independently scheduled wrestling programming",
       "programs": [
         {
-          "title": "NJPW G1 Climax 36",
-          "episode": "Day 19 · Aug 16, 2026",
-          "url": "https://archive.org/download/njpw-g-1-climax-36-day-19-16-08-26/NJPW%20G1%20Climax%2036%20Day%2019%2016-08-26.ia.mp4",
-          "duration": 12945,
-          "source": "Internet Archive",
-          "source_channel": "NJPW G1 Climax"
-        },
-        {
-          "title": "NJPW Wrestle Kingdom 2",
-          "episode": "Apr 1, 2008 · Part 1",
-          "url": "https://archive.org/download/njpw-4.1.2008-pt-1/NJPW%204.1.2008%20pt1.ia.mp4",
-          "duration": 7767,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Wrestle Kingdom"
-        },
-        {
           "title": "NJPW Wrestle Kingdom 2",
           "episode": "Apr 1, 2008 · Part 2",
           "url": "https://archive.org/download/njpw-4.1.2008-pt-1/NJPW%204.1.2008%20pt2.ia.mp4",
@@ -767,6 +751,22 @@
           "duration": 3369,
           "source": "YouTube",
           "source_channel": "NEW JAPAN PRO-WRESTLING"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 16 13-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-16-13-12-26/NJPW%20World%20Tag%20League%202026%20Day%2016%2013-12-26.mp4",
+          "duration": 12597,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 16 13-12-26"
+        },
+        {
+          "title": "2 Kenny Omega vs. Will Ospreay II - 2023-01-04 NJPW",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/kenny-omega-vs.-will-ospreay-singles-match-njpw-wrestle-kingdom-17-in-tokyo-d/2%20Kenny%20Omega%20vs.%20Will%20Ospreay%20II%20-%202023-01-04%20NJPW.mp4",
+          "duration": 2749,
+          "source": "Internet Archive",
+          "source_channel": "Kenny Omega vs. Will Ospreay - Singles Match: NJPW Wrestle Kingdom 17 In Tokyo Dome (1/4/2"
         }
       ]
     }

@@ -671,6 +671,23 @@
           "duration": 6183,
           "source": "Internet Archive",
           "source_channel": "Toryumon - 2003/05/11"
+        },
+        {
+          "title": "Toryumon - 2003.02.22-2004.03.05 - Best Selection 1",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/toryumon-2003.02.22-2004.03.05-best-selection-1/Toryumon%20-%202003.02.22-2004.03.05%20-%20Best%20Selection%201.mp4",
+          "duration": 7199,
+          "source": "Internet Archive",
+          "source_channel": "Toryumon - 2003/02/22-2004/03/05 - Best Selection 1"
+        },
+        {
+          "title": "【DRAGONGATE NETWORK】12.15 THE GATE OF MIYANE 2026 第1試合",
+          "episode": "DRAGONGATE · official programming",
+          "url": "https://www.youtube.com/watch?v=84GuHZbpQpw",
+          "youtube_id": "84GuHZbpQpw",
+          "duration": 1519,
+          "source": "YouTube",
+          "source_channel": "DRAGONGATE"
         }
       ]
     }

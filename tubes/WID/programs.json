@@ -297,33 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "FREE FULL EPISODE! Brody King vs Bateman, Jeff Cobb, more! | STRONG ep 32",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=SUiVEcY7R8k",
-          "youtube_id": "SUiVEcY7R8k",
-          "duration": 3018,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE MATCH FinJuice vs GoD The New Beginning in Atlanta 2020",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=N7PMKvzwIsQ",
-          "youtube_id": "N7PMKvzwIsQ",
-          "duration": 1698,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE FULL EPISODE! Jun Kasai & El Desperado vs Jon Moxley & Homicide! | STRONG on Demand",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=aiICls1g1To",
-          "youtube_id": "aiICls1g1To",
-          "duration": 3301,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE FULL EPISODE: Juice Robinson vs Hikuleo Texas Bullrope Match! STRONG Ep63",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=ngRQszGorzs",
@@ -1093,6 +1066,32 @@
           "duration": 4853,
           "source": "YouTube",
           "source_channel": "WCW"
+        },
+        {
+          "title": "NJPW World Tag League 2026 Day 16 13-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-16-13-12-26/NJPW%20World%20Tag%20League%202026%20Day%2016%2013-12-26.mp4",
+          "duration": 12597,
+          "source": "Internet Archive",
+          "source_channel": "NJPW World Tag League 2026 Day 16 13-12-26"
+        },
+        {
+          "title": "TNA Genesis 2009 (FULL EVENT) | Foley Returns to the Ring, Sting vs. Rhino, Angle vs. Jarrett",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=igBS3AqPyiA",
+          "youtube_id": "igBS3AqPyiA",
+          "duration": 10571,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "Trey Miguel BEATS NXT's Stacks to WIN TNA International Title (FULL MATCH) | TNA No Surrender 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=BW6mMg8YMVI",
+          "youtube_id": "BW6mMg8YMVI",
+          "duration": 961,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
         }
       ]
     }

@@ -7,14 +7,6 @@
       "description": "Alternate independently scheduled wrestling programming",
       "programs": [
         {
-          "title": "NJPW Wrestle Kingdom 2",
-          "episode": "Apr 1, 2008 · Part 2",
-          "url": "https://archive.org/download/njpw-4.1.2008-pt-1/NJPW%204.1.2008%20pt2.ia.mp4",
-          "duration": 8044,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Wrestle Kingdom"
-        },
-        {
           "title": "NJPW Wrestle Kingdom 20",
           "episode": "Jan 4, 2026",
           "url": "https://archive.org/download/njpw-wrestle-kingdom-20-in-tokyo-dome-04-01-26/NJPW%20Wrestle%20Kingdom%2020%20In%20Tokyo%20Dome%2004-01-26.ia.mp4",
@@ -767,6 +759,15 @@
           "duration": 2749,
           "source": "Internet Archive",
           "source_channel": "Kenny Omega vs. Will Ospreay - Singles Match: NJPW Wrestle Kingdom 17 In Tokyo Dome (1/4/2"
+        },
+        {
+          "title": "FREE MATCH: Goto & Roppongi3K vs BULLET CLUB: Showdown in LA",
+          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
+          "url": "https://www.youtube.com/watch?v=Y9r6COCGK3M",
+          "youtube_id": "Y9r6COCGK3M",
+          "duration": 1374,
+          "source": "YouTube",
+          "source_channel": "NEW JAPAN PRO-WRESTLING"
         }
       ]
     }

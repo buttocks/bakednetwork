@@ -297,24 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "FREE FULL EPISODE! Lio Rush vs Taiji Ishimori! Suzuki-Gun vs Team Filthy! | STRONG #64",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=aiAL4j9_sAw",
-          "youtube_id": "aiAL4j9_sAw",
-          "duration": 4220,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE FULL EPISODE! Hiroshi Tanahashi vs Alex Shelley! | STRONG on Demand",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=FxwHIXOW5dQ",
-          "youtube_id": "FxwHIXOW5dQ",
-          "duration": 3088,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE FULL EPISODE! CHAOS, Mascara Dorada, Ren Narita vs BULLET CLUB! | STRONG Ep94",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=1s51jB5XUBQ",
@@ -1090,6 +1072,24 @@
           "url": "https://www.youtube.com/watch?v=mwk0FTtcaQ8",
           "youtube_id": "mwk0FTtcaQ8",
           "duration": 545,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EPISODE: Nash vs. Bagwell; Luger vs. DDP | WCW Monday Nitro, Jan. 23, 2001",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=-VE-12SNElU",
+          "youtube_id": "-VE-12SNElU",
+          "duration": 5373,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Sting vs. Lex Luger | Iron Man Tournament Match: Starrcade 1989",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=bGz_0EF2IXM",
+          "youtube_id": "bGz_0EF2IXM",
+          "duration": 815,
           "source": "YouTube",
           "source_channel": "WCW"
         }

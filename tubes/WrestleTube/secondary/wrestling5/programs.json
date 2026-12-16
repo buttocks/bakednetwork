@@ -7,24 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "LUCHA COMPLETA: Penta y Fénix vs. Hijo del Vikingo y Laredo Kid | Lucha Libre AAA",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=S1EPVYogT44",
-          "youtube_id": "S1EPVYogT44",
-          "duration": 989,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "LUCHA COMPLETA: Dominik Mysterio vs. Dragon Lee | Héroes Inmortales de Lucha Libre AAA",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=ZKzpk754bjQ",
-          "youtube_id": "ZKzpk754bjQ",
-          "duration": 1675,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "LUCHA COMPLETA: La Parka vs. Galeno del Mal | Lucha Libre AAA",
           "episode": "Lucha Libre AAA · official programming",
           "url": "https://www.youtube.com/watch?v=JDpPHzCJDnE",
@@ -810,6 +792,24 @@
           "url": "https://www.youtube.com/watch?v=mwk0FTtcaQ8",
           "youtube_id": "mwk0FTtcaQ8",
           "duration": 545,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EPISODE: Nash vs. Bagwell; Luger vs. DDP | WCW Monday Nitro, Jan. 23, 2001",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=-VE-12SNElU",
+          "youtube_id": "-VE-12SNElU",
+          "duration": 5373,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Sting vs. Lex Luger | Iron Man Tournament Match: Starrcade 1989",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=bGz_0EF2IXM",
+          "youtube_id": "bGz_0EF2IXM",
+          "duration": 815,
           "source": "YouTube",
           "source_channel": "WCW"
         }

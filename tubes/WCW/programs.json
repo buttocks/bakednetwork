@@ -8,23 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "WCW Monday Nitro - 4 20 98 - Raven Cuts a Promo",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20-%204_20_98%20-%20Raven%20Cuts%20a%20Promo.mp4",
-          "duration": 1141,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
-          "title": "FULL EPISODE: Cornette warns Rock ‘n’ Roll Express before Starrcade | WCW, Oct. 31, 1987",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=agwY-EihFN8",
-          "youtube_id": "agwY-EihFN8",
-          "duration": 4941,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Ric Flair vs. Hulk Hogan | WCW Title Match: WCW Bash at the Beach 1994",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=u2AO7j7-9Vw",
@@ -769,6 +752,22 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20pre-show%20-%20Rochester%2C%20NY%20-%209_28_98.mp4",
           "duration": 1185,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "WCW Thunder Pre-Show - Birmingham, AL - 2 19 98",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Thunder%20Pre-Show%20-%20Birmingham%2C%20AL%20-%202_19_98.mp4",
+          "duration": 814,
+          "source": "Internet Archive",
+          "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "WCW Thunder Pre-Show - Casper, WY - 8 5 98",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Thunder%20Pre-Show%20-%20Casper%2C%20WY%20-%208_5_98.mp4",
+          "duration": 991,
           "source": "Internet Archive",
           "source_channel": "The WCW Feed on CER Two"
         }

@@ -297,15 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "FREE FULL EPISODE! CHAOS, Mascara Dorada, Ren Narita vs BULLET CLUB! | STRONG Ep94",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=1s51jB5XUBQ",
-          "youtube_id": "1s51jB5XUBQ",
-          "duration": 3473,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE FULL EPISODE! Jay White vs Robbie Eagles, Minoru Suzuki, more! | STRONG ep 61",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=t5gasAZ2xuo",
@@ -1090,6 +1081,15 @@
           "url": "https://www.youtube.com/watch?v=bGz_0EF2IXM",
           "youtube_id": "bGz_0EF2IXM",
           "duration": 815,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Creative Control vs. Bret Hart & Goldberg | WCW World Tag Team Title Match: WCW Thunder",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=IWM0unFgBaY",
+          "youtube_id": "IWM0unFgBaY",
+          "duration": 438,
           "source": "YouTube",
           "source_channel": "WCW"
         }

@@ -8,33 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL MATCH: Ric Flair vs. Hulk Hogan | WCW Title Match: WCW Bash at the Beach 1994",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=u2AO7j7-9Vw",
-          "youtube_id": "u2AO7j7-9Vw",
-          "duration": 1772,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Rey Mysterio vs. Jushin “Thunder” Liger: WCW Starrcade 1996",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=OBOkRebBSTw",
-          "youtube_id": "OBOkRebBSTw",
-          "duration": 954,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Randy Savage vs. Hollywood Hogan | WCW Title Match: Nitro, April 20, 1998",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=Y7kusvF6tOM",
-          "youtube_id": "Y7kusvF6tOM",
-          "duration": 1289,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Scott Steiner vs. Ric Flair: WCW, Sept. 22, 1990",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=2S3tdWxc5UM",
@@ -770,6 +743,31 @@
           "duration": 991,
           "source": "Internet Archive",
           "source_channel": "The WCW Feed on CER Two"
+        },
+        {
+          "title": "FULL MATCH: Sting vs. Vampiro | Human Torch Match: Great American Bash 2000",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=VTiVHZw_KRc",
+          "youtube_id": "VTiVHZw_KRc",
+          "duration": 788,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW.Worldwide.01.05.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.01.05.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2588,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.01.12.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.01.12.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2566,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
         }
       ]
     }

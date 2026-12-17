@@ -8,24 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "FULL MATCH: The Road Warriors vs. The Fabulous Freebirds: Clash of the Champions IX, Nov. 15, 1989",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=YqSXEr5jCps",
-          "youtube_id": "YqSXEr5jCps",
-          "duration": 533,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Sting & Scott Steiner vs. Bam Bam Bigelow & Mike Awesome: WCW Nitro, Nov. 13, 2000",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=saChePUQ-Ls",
-          "youtube_id": "saChePUQ-Ls",
-          "duration": 421,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL EPISODE: Nitro’s best tag team matches of 2000 | WCW Monday Nitro, Dec. 25, 2000",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=Q2Cb6Erdpf4",
@@ -1047,6 +1029,22 @@
           "duration": 5373,
           "source": "YouTube",
           "source_channel": "WCW"
+        },
+        {
+          "title": "WCW.Worldwide.01.05.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.01.05.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2588,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.01.12.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.01.12.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2566,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
         }
       ]
     }

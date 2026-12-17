@@ -7,15 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "LUCHA COMPLETA: La Parka vs. Galeno del Mal | Lucha Libre AAA",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=JDpPHzCJDnE",
-          "youtube_id": "JDpPHzCJDnE",
-          "duration": 672,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "LUCHA COMPLETA: Roxanne Perez vs. La Hiedra vs. Faby Apache vs. Nattie | Triplemanía 34",
           "episode": "Lucha Libre AAA · official programming",
           "url": "https://www.youtube.com/watch?v=5osfZbQkf2U",
@@ -810,6 +801,15 @@
           "url": "https://www.youtube.com/watch?v=bGz_0EF2IXM",
           "youtube_id": "bGz_0EF2IXM",
           "duration": 815,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Creative Control vs. Bret Hart & Goldberg | WCW World Tag Team Title Match: WCW Thunder",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=IWM0unFgBaY",
+          "youtube_id": "IWM0unFgBaY",
+          "duration": 438,
           "source": "YouTube",
           "source_channel": "WCW"
         }

@@ -8,24 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "FULL EPISODE: Nitro’s best tag team matches of 2000 | WCW Monday Nitro, Dec. 25, 2000",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=Q2Cb6Erdpf4",
-          "youtube_id": "Q2Cb6Erdpf4",
-          "duration": 4904,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL EVENT: WCW Starrcade 1985 | Flair vs. Rhodes; Magnum T.A. vs. Blanchard",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=xWYUu-Ptt6E",
-          "youtube_id": "xWYUu-Ptt6E",
-          "duration": 10373,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL EPISODE: Sting’s WCW debut; JJ Dillon introduces Shogun | WCW, Oct. 17, 1987",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=uo3Sd_1LQ78",
@@ -1043,6 +1025,22 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.01.12.97.VHSRip.x264-o77XWT.mp4",
           "duration": 2566,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "AEW Dynamite & Collision Special on MyAEW 16-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/aew-dynamite-collision-special-on-my-aew-16-12-26/AEW%20Dynamite%20%26%20Collision%20Special%20on%20MyAEW%2016-12-26.mp4",
+          "duration": 13077,
+          "source": "Internet Archive",
+          "source_channel": "AEW Dynamite & Collision Special on MyAEW 16-12-26"
+        },
+        {
+          "title": "WCW.Worldwide.01.19.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.01.19.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2575,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

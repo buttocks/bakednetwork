@@ -8,24 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL MATCH: Scott Steiner vs. Ric Flair: WCW, Sept. 22, 1990",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=2S3tdWxc5UM",
-          "youtube_id": "2S3tdWxc5UM",
-          "duration": 651,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL EPISODE: Goldberg vs. Booker T; Tag Team Caged Heat: WCW Monday Nitro, July 24, 2020",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=9s4NOI24Ixo",
-          "youtube_id": "9s4NOI24Ixo",
-          "duration": 5618,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "WCW Monday Nitro Pre-Show - Auburn Hills, MI - 6 08 98",
           "episode": "Archived match",
           "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Auburn%20Hills%2C%20MI%20-%206_08_98.mp4",
@@ -766,6 +748,22 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.01.12.97.VHSRip.x264-o77XWT.mp4",
           "duration": 2566,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.01.19.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.01.19.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2575,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.01.26.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.01.26.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2557,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

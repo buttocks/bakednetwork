@@ -7,24 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "LUCHA COMPLETA: Roxanne Perez vs. La Hiedra vs. Faby Apache vs. Nattie | Triplemanía 34",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=5osfZbQkf2U",
-          "youtube_id": "5osfZbQkf2U",
-          "duration": 1032,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
-          "title": "LUCHA COMPLETA: La Catalina vs. Flammer | AAA Triplemanía 34",
-          "episode": "Lucha Libre AAA · official programming",
-          "url": "https://www.youtube.com/watch?v=uD91v4vkLNY",
-          "youtube_id": "uD91v4vkLNY",
-          "duration": 783,
-          "source": "YouTube",
-          "source_channel": "Lucha Libre AAA"
-        },
-        {
           "title": "NJPW Academy Showcase Spring 2026 | FULL EVENT",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=ObiaRPte7V4",
@@ -812,6 +794,24 @@
           "duration": 438,
           "source": "YouTube",
           "source_channel": "WCW"
+        },
+        {
+          "title": "TNA Bound For Glory 2026 (FULL EVENT) | Leon Slater vs. Nic Nemeth, Hardys vs. syX",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=LJx43MqhEEQ",
+          "youtube_id": "LJx43MqhEEQ",
+          "duration": 11501,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "I QUIT MATCH: Moose vs. Willie Mack (FULL MATCH) | TNA Genesis 2021",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=dK8XIO3SEcc",
+          "youtube_id": "dK8XIO3SEcc",
+          "duration": 1638,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
         }
       ]
     }

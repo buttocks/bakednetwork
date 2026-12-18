@@ -297,24 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "FREE FULL EPISODE! Jay White vs Robbie Eagles, Minoru Suzuki, more! | STRONG ep 61",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=t5gasAZ2xuo",
-          "youtube_id": "t5gasAZ2xuo",
-          "duration": 4869,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE FULL EPISODE! Hiroshi Tanahashi vs Will Ospreay! | STRONG on Demand",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=FS1aqIEdRYM",
-          "youtube_id": "FS1aqIEdRYM",
-          "duration": 3570,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE FULL EPISODE! Moxley vs KENTA, more! | STRONG Ep 29",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=4pBGFWiPfe4",
@@ -1092,6 +1074,24 @@
           "duration": 438,
           "source": "YouTube",
           "source_channel": "WCW"
+        },
+        {
+          "title": "TNA Bound For Glory 2026 (FULL EVENT) | Leon Slater vs. Nic Nemeth, Hardys vs. syX",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=LJx43MqhEEQ",
+          "youtube_id": "LJx43MqhEEQ",
+          "duration": 11501,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "I QUIT MATCH: Moose vs. Willie Mack (FULL MATCH) | TNA Genesis 2021",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=dK8XIO3SEcc",
+          "youtube_id": "dK8XIO3SEcc",
+          "duration": 1638,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
         }
       ]
     }

@@ -8,30 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "WCW Monday Nitro Pre-Show - Chicago, IL - 3 30 98",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Chicago%2C%20IL%20-%203_30_98.mp4",
-          "duration": 1032,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
-          "title": "WCW Monday Nitro Pre-Show - Columbia, SC - 10 5 98",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Columbia%2C%20SC%20-%2010_5_98.mp4",
-          "duration": 2698,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
-          "title": "WCW Backstage Assault (PS1) - Overpowered Hardcore Gauntlet Playthrough",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/wcw-backstage-assault-ps-1-overpowered-hardcore-gauntlet-playthrough/WCW%20Backstage%20Assault%20%28PS1%29%20-%20Overpowered%20Hardcore%20Gauntlet%20Playthrough.mp4",
-          "duration": 1354,
-          "source": "Internet Archive",
-          "source_channel": "WCW Backstage Assault (PS1) Overpowered Hardcore Gauntlet Playthrough"
-        },
-        {
           "title": "WCW Monday Nitro Pre-Show - Denver, CO - 8 3 98",
           "episode": "Archived match",
           "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Denver%2C%20CO%20-%208_3_98.mp4",
@@ -764,6 +740,31 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.02.09.97.VHSRip.x264-o77XWT.mp4",
           "duration": 2583,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "FULL MATCH: Bret Hart & Goldberg vs. Kevin Nash | House of Pain Handicap Match: WCW Thunder",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=Q7duUDJQiuo",
+          "youtube_id": "Q7duUDJQiuo",
+          "duration": 527,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW.Worldwide.02.16.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.02.16.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2524,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.02.23.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.02.23.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2580,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

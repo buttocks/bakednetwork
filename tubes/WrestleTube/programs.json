@@ -8,33 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "FULL MATCH: Ric Flair & Arn Anderson vs. Steve Austin & Vader: WCW Saturday Night, Nov. 13, 1993",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=fWWa7rSlR2A",
-          "youtube_id": "fWWa7rSlR2A",
-          "duration": 2028,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Nasty Boys vs. Sting & British Bulldog | WCW Tag Title Match: Clash of the Champions XXV",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=XzA50Fv5JQI",
-          "youtube_id": "XzA50Fv5JQI",
-          "duration": 767,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL EPISODE: Steiner’s next challenger determined; Funk vs. Meng | WCW Monday Nitro, Dec. 18, 2000",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=zoAaKI0tG1g",
-          "youtube_id": "zoAaKI0tG1g",
-          "duration": 5186,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL EVENT: WCW Starrcade 1984 | Flair vs. Rhodes; Steamboat vs. Blanchard",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=YHTpoEoXy2U",
@@ -1041,6 +1014,31 @@
           "duration": 4568,
           "source": "Internet Archive",
           "source_channel": "AEW. Collision. 2026.12.16. TBS. 1080p. WEB. HFR. AVCHD SC SDH"
+        },
+        {
+          "title": "TNA Bound For Glory 2026 (FULL EVENT) | Leon Slater vs. Nic Nemeth, Hardys vs. syX",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=LJx43MqhEEQ",
+          "youtube_id": "LJx43MqhEEQ",
+          "duration": 11501,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "wwe Smackdown upn August 18 2006",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wwe-smackdown-upn-august-18-2006/wwe%20Smackdown%20upn%20August%2018%202006%20.webm",
+          "duration": 5207,
+          "source": "Internet Archive",
+          "source_channel": "Wwe Smackdown Upn August 18 2006"
+        },
+        {
+          "title": "WWE BROCK LESNAR Y JOHN CENA PARODIA LOQUENDO",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wwe-brock-lesnar-y-john-cena-parodia-loquendo/WWE%20BROCK%20LESNAR%20Y%20JOHN%20CENA%20PARODIA%20LOQUENDO.mp4",
+          "duration": 513,
+          "source": "Internet Archive",
+          "source_channel": "WWE BROCK LESNAR Y JOHN CENA PARODIA LOQUENDO"
         }
       ]
     }

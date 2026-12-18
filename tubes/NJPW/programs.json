@@ -72,14 +72,6 @@
           "source_channel": "NJPW World Pro-Wrestling"
         },
         {
-          "title": "1998.02.07d-NJPW-Antonio Inoki Retirement Match Announcement-World Pro-Wrestling-Fighting Spirit '98 2.28OA-OP",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/fighting-spirit-98-hyper-battle-98-and-antonio-inoki-retirement-match-world-pro-wrestling/1998.02.07d-NJPW-Antonio%20Inoki%20Retirement%20Match%20Announcement-World%20Pro-Wrestling-Fighting%20Spirit%20%2798%202.28OA-OP.mp4",
-          "duration": 536,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Fighting Spirit '98, Hyper Battle '98 & Antonio Inoki Retirement Match ~ World Pro-Wr"
-        },
-        {
           "title": "1982.01.22b-NJPW-Seiji Sakaguchi & Riki Choshu VS Rusher Kimura & Animal Hamaguchi",
           "episode": "Archived match",
           "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.01.22b-NJPW-Seiji%20Sakaguchi%20%26%20Riki%20Choshu%20VS%20Rusher%20Kimura%20%26%20Animal%20Hamaguchi.mp4",
@@ -737,6 +729,15 @@
           "duration": 882,
           "source": "Internet Archive",
           "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
+        },
+        {
+          "title": "FREE FULL EPISODE! Jay White vs Robbie Eagles, Minoru Suzuki, more! | STRONG ep 61",
+          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
+          "url": "https://www.youtube.com/watch?v=t5gasAZ2xuo",
+          "youtube_id": "t5gasAZ2xuo",
+          "duration": 4869,
+          "source": "YouTube",
+          "source_channel": "NEW JAPAN PRO-WRESTLING"
         }
       ]
     },
@@ -903,15 +904,6 @@
           "duration": 880,
           "source": "Internet Archive",
           "source_channel": "NJPW 23.9.2012 Destruction 2012"
-        },
-        {
-          "title": "FREE MATCH: Amazing Red & TJP vs Alex Zayne & Aaron Solow: Showdown in LA",
-          "episode": "NEW JAPAN PRO-WRESTLING · official full match",
-          "url": "https://www.youtube.com/watch?v=_fbDJxxw-UM",
-          "youtube_id": "_fbDJxxw-UM",
-          "duration": 927,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
         },
         {
           "title": "FREE MATCH Ricky Morton&Robert Gibson vs Yano Toru&Colt Cabana The New Beginning USA 2020",
@@ -1503,6 +1495,15 @@
           "url": "https://www.youtube.com/watch?v=Y9r6COCGK3M",
           "youtube_id": "Y9r6COCGK3M",
           "duration": 1374,
+          "source": "YouTube",
+          "source_channel": "NEW JAPAN PRO-WRESTLING"
+        },
+        {
+          "title": "FREE FULL EPISODE! Jay White vs Robbie Eagles, Minoru Suzuki, more! | STRONG ep 61",
+          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
+          "url": "https://www.youtube.com/watch?v=t5gasAZ2xuo",
+          "youtube_id": "t5gasAZ2xuo",
+          "duration": 4869,
           "source": "YouTube",
           "source_channel": "NEW JAPAN PRO-WRESTLING"
         }

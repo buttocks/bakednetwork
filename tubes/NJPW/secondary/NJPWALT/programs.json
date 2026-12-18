@@ -7,14 +7,6 @@
       "description": "Alternate independently scheduled wrestling programming",
       "programs": [
         {
-          "title": "NJPW Wrestle Kingdom 20",
-          "episode": "Jan 4, 2026",
-          "url": "https://archive.org/download/njpw-wrestle-kingdom-20-in-tokyo-dome-04-01-26/NJPW%20Wrestle%20Kingdom%2020%20In%20Tokyo%20Dome%2004-01-26.ia.mp4",
-          "duration": 19695,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Wrestle Kingdom"
-        },
-        {
           "title": "NJPW Wrestling Dontaku 2026",
           "episode": "Apr 20, 2026",
           "url": "https://archive.org/download/njpw.-road.-to.-wrestling.-dontaku.-2026.04.26.-ja.-720p.-web.h-264-hc_202605/NJPW.Road.To.Wrestling.Dontaku.2026.04.20.EN.720p.WEB.h264-HC.mp4",
@@ -766,6 +758,15 @@
           "url": "https://www.youtube.com/watch?v=Y9r6COCGK3M",
           "youtube_id": "Y9r6COCGK3M",
           "duration": 1374,
+          "source": "YouTube",
+          "source_channel": "NEW JAPAN PRO-WRESTLING"
+        },
+        {
+          "title": "FREE FULL EPISODE! Jay White vs Robbie Eagles, Minoru Suzuki, more! | STRONG ep 61",
+          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
+          "url": "https://www.youtube.com/watch?v=t5gasAZ2xuo",
+          "youtube_id": "t5gasAZ2xuo",
+          "duration": 4869,
           "source": "YouTube",
           "source_channel": "NEW JAPAN PRO-WRESTLING"
         }

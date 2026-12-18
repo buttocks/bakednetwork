@@ -8,24 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "FULL EPISODE: Sting’s WCW debut; JJ Dillon introduces Shogun | WCW, Oct. 17, 1987",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=uo3Sd_1LQ78",
-          "youtube_id": "uo3Sd_1LQ78",
-          "duration": 4849,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Goldberg vs. Bam Bam Bigelow vs. Lex Luger: WCW Thunder Nov. 8, 2000",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=Ul7HB1dLy_M",
-          "youtube_id": "Ul7HB1dLy_M",
-          "duration": 593,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Ric Flair & Arn Anderson vs. Steve Austin & Vader: WCW Saturday Night, Nov. 13, 1993",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=fWWa7rSlR2A",
@@ -1043,6 +1025,22 @@
           "duration": 2575,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "AEW.Collision.2026.12.16.MAX.720p.WEBRip.HFR.h264-HEEL",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/aew.-collision.-2026.12.16.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh/AEW.Collision.2026.12.16.MAX.720p.WEBRip.HFR.h264-HEEL.mp4",
+          "duration": 4643,
+          "source": "Internet Archive",
+          "source_channel": "AEW. Collision. 2026.12.16. TBS. 1080p. WEB. HFR. AVCHD SC SDH"
+        },
+        {
+          "title": "AEW.Collision.2026.12.16.TBS.1080p.WEB.HFR.AVCHD-SC-SDH",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/aew.-collision.-2026.12.16.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh/AEW.Collision.2026.12.16.TBS.1080p.WEB.HFR.AVCHD-SC-SDH.mp4",
+          "duration": 4568,
+          "source": "Internet Archive",
+          "source_channel": "AEW. Collision. 2026.12.16. TBS. 1080p. WEB. HFR. AVCHD SC SDH"
         }
       ]
     }

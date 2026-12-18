@@ -8,22 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "WCW Monday Nitro Pre-Show - Auburn Hills, MI - 6 08 98",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Auburn%20Hills%2C%20MI%20-%206_08_98.mp4",
-          "duration": 1404,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
-          "title": "WCW Monday Nitro Pre-Show - Chattanooga, TN - 11 30 98",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Chattanooga%2C%20TN%20-%2011_30_98.mp4",
-          "duration": 748,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
           "title": "WCW Monday Nitro Pre-Show - Chicago, IL - 3 30 98",
           "episode": "Archived match",
           "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Chicago%2C%20IL%20-%203_30_98.mp4",
@@ -764,6 +748,22 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.01.26.97.VHSRip.x264-o77XWT.mp4",
           "duration": 2557,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.02.02.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.02.02.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2584,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.02.09.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.02.09.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2583,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

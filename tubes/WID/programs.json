@@ -297,15 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "FREE FULL EPISODE! Moxley vs KENTA, more! | STRONG Ep 29",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=4pBGFWiPfe4",
-          "youtube_id": "4pBGFWiPfe4",
-          "duration": 3018,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FULL MATCH: WCW Championship Triple Cage WarGames Match: WCW Nitro, Sept. 4, 2000",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=2LOjy17-P38",
@@ -1092,6 +1083,15 @@
           "duration": 1638,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "LUCHA COMPLETA: Rey Mysterio y Rey Fenix vs. Dominik y El Grande Americano | AAA Guerra de Titanes",
+          "episode": "Lucha Libre AAA · official programming",
+          "url": "https://www.youtube.com/watch?v=67k_UxFMzyM",
+          "youtube_id": "67k_UxFMzyM",
+          "duration": 1597,
+          "source": "YouTube",
+          "source_channel": "Lucha Libre AAA"
         }
       ]
     }

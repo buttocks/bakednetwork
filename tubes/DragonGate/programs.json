@@ -688,6 +688,24 @@
           "duration": 1519,
           "source": "YouTube",
           "source_channel": "DRAGONGATE"
+        },
+        {
+          "title": "【DRAGONGATE NETWORK】2026.12.19 アクロス福岡 夜の部 第1試合",
+          "episode": "DRAGONGATE · official programming",
+          "url": "https://www.youtube.com/watch?v=JjdG0P50SjY",
+          "youtube_id": "JjdG0P50SjY",
+          "duration": 875,
+          "source": "YouTube",
+          "source_channel": "DRAGONGATE"
+        },
+        {
+          "title": "【DRAGONGATE NETWORK】2026.12.19 アクロス福岡 昼の部 第1試合",
+          "episode": "DRAGONGATE · official programming",
+          "url": "https://www.youtube.com/watch?v=T-HdWIHv_5g",
+          "youtube_id": "T-HdWIHv_5g",
+          "duration": 1156,
+          "source": "YouTube",
+          "source_channel": "DRAGONGATE"
         }
       ]
     }

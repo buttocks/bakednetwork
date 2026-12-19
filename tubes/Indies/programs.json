@@ -167,15 +167,6 @@
           "playback_verified_run": 45733706339
         },
         {
-          "title": "[Free Match] Gabby Forza/Bear Bronson v Brooke Havok/Anthony Greene | Intergender Mixed Tag (Beyond)",
-          "episode": "Beyond Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=rbINaZ-NuB8",
-          "youtube_id": "rbINaZ-NuB8",
-          "duration": 1259,
-          "source": "YouTube",
-          "source_channel": "Beyond Wrestling"
-        },
-        {
           "title": "[Free Match] Tyree Taylor vs. Dustin Waller | Wrestling Open #1 Contender Tournament (2/19/26)",
           "episode": "Beyond Wrestling · official programming",
           "url": "https://www.youtube.com/watch?v=HaIxJ-Wdy44",
@@ -818,6 +809,15 @@
           "url": "https://www.youtube.com/watch?v=gdDRKsYyvto",
           "youtube_id": "gdDRKsYyvto",
           "duration": 1380,
+          "source": "YouTube",
+          "source_channel": "Beyond Wrestling"
+        },
+        {
+          "title": "[Free Match] Miracle Generation vs. Ichiban & Brando Lee | Wrestling Open 5/7/26 (Tag Team, Beyond)",
+          "episode": "Beyond Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=pIRDJiLolwQ",
+          "youtube_id": "pIRDJiLolwQ",
+          "duration": 1008,
           "source": "YouTube",
           "source_channel": "Beyond Wrestling"
         }

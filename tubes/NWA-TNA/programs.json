@@ -359,6 +359,14 @@
           "duration": 11501,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "TNA Impact Wrestling 17-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/tna-impact-wrestling-17-12-26/TNA%20Impact%20Wrestling%2017-12-26.mp4",
+          "duration": 5656,
+          "source": "Internet Archive",
+          "source_channel": "TNA Impact Wrestling 17-12-26"
         }
       ]
     },

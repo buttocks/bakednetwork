@@ -7,15 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "FREE FULL EPISODE! Kazuchika Okada vs Hiroshi Tanahashi! | STRONG on Demand",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=1ty5MxMOXZc",
-          "youtube_id": "1ty5MxMOXZc",
-          "duration": 3316,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE FULL EPISODE! Eddie Kingston vs Jay White! | STRONG on Demand",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=17rC_6x88v0",
@@ -812,6 +803,15 @@
           "duration": 1597,
           "source": "YouTube",
           "source_channel": "Lucha Libre AAA"
+        },
+        {
+          "title": "NJPW Academy Showcase Spring 2026 | FULL EVENT",
+          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
+          "url": "https://www.youtube.com/watch?v=ObiaRPte7V4",
+          "youtube_id": "ObiaRPte7V4",
+          "duration": 6542,
+          "source": "YouTube",
+          "source_channel": "NEW JAPAN PRO-WRESTLING"
         }
       ]
     }

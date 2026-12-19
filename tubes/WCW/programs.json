@@ -8,75 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "WCW Monday Nitro Pre-Show - Gainesville, FL - 4 19 99",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Gainesville%2C%20FL%20-%204_19_99.mp4",
-          "duration": 2368,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
-          "title": "FULL MATCH: The first-ever WarGames Match: Great American Bash 1987",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=SMi1dm9SiNY",
-          "youtube_id": "SMi1dm9SiNY",
-          "duration": 1009,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "WCW NWO Revenge - Battle Royal Match",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/wcw-nwo-revenge-battle-royal-match/WCW_NWO%20Revenge%20-%20Battle%20Royal%20Match.mp4",
-          "duration": 4416,
-          "source": "Internet Archive",
-          "source_channel": "WCW NWO Revenge Battle Royal Match"
-        },
-        {
-          "title": "WCW.Worldwide.01.06.01.VHSRip.x264-o77XWT",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/wcw-worldwide-2001-XWT/WCW.Worldwide.01.06.01.VHSRip.x264-o77XWT.mp4",
-          "duration": 2125,
-          "source": "Internet Archive",
-          "source_channel": "WCW Worldwide (2001)"
-        },
-        {
-          "title": "FULL EVENT: WCW Bash at the Beach 1998 | Hogan & Rodman vs. DDP & Malone and MORE!",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=ZC43HL9y5wE",
-          "youtube_id": "ZC43HL9y5wE",
-          "duration": 9465,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Goldberg, Booker T & Sting vs. Jeff Jarrett & KroniK: WCW Thunder, Oct. 25, 2000",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=jU4-ivf8Zdo",
-          "youtube_id": "jU4-ivf8Zdo",
-          "duration": 852,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL EPISODE: Sting confronts The nWo; Goldberg vs. Barbarian: WCW Monday Nitro, Sept. 29, 1997",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=N3Pmy2wdBfQ",
-          "youtube_id": "N3Pmy2wdBfQ",
-          "duration": 6090,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Big Van Vader vs. British Bulldog | WCW Title Match: WCW Clash of the Champions XXIV",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=5zy2KeCSbg0",
-          "youtube_id": "5zy2KeCSbg0",
-          "duration": 945,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Ultimo Dragon vs. Psychosis: WCW Great American Bash 1997",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=7EogXkZ9OFM",
@@ -765,6 +696,76 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.03.09.97.VHSRip.x264-o77XWT.mp4",
           "duration": 2585,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "FULL MATCH: \"Macho Man\" Randy Savage vs. The Giant | WCW World Title Match: WCW Nitro, Dec. 18, 1995",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=YdXZtQUdvCw",
+          "youtube_id": "YdXZtQUdvCw",
+          "duration": 733,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EPISODE: Goldberg in action; London Lethal Lottery | WCW Monday Nitro, Nov. 13, 2000",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=lZOOnknpD2E",
+          "youtube_id": "lZOOnknpD2E",
+          "duration": 5416,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Scott Steiner & The Giant vs. Rick Steiner & Buff Bagwell: WCW Halloween Havoc 1998",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=48NNGXjpg8A",
+          "youtube_id": "48NNGXjpg8A",
+          "duration": 1166,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EVENT: WCW Clash of the Champions 2 | Sting & Dusty vs. Arn & Tully",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=11czwgY6gcM",
+          "youtube_id": "11czwgY6gcM",
+          "duration": 6345,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Goldberg vs. The Giant | WCW Title Match: WCW Nitro, Aug. 17, 1998",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=deK5kelg4jc",
+          "youtube_id": "deK5kelg4jc",
+          "duration": 543,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EVENT: WCW Halloween Havoc 1989 | Sting & Flair vs. Funk & Muta in Thunderdome",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=jeGj0Odz69k",
+          "youtube_id": "jeGj0Odz69k",
+          "duration": 10197,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW.Worldwide.03.16.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.03.16.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2586,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.03.23.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.03.23.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2575,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

@@ -297,24 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "FULL MATCH: WCW Championship Triple Cage WarGames Match: WCW Nitro, Sept. 4, 2000",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=2LOjy17-P38",
-          "youtube_id": "2LOjy17-P38",
-          "duration": 1259,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Sting vs. Rick Rude | King of Cable Semi Final: Clash of the Champions XXI",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=WLtvQYVp9R0",
-          "youtube_id": "WLtvQYVp9R0",
-          "duration": 1549,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL EPISODE: Nitro’s best singles matches of 2000 | WCW Monday Nitro, Jan. 1, 2001",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=PORGX9kq_yM",
@@ -1092,6 +1074,24 @@
           "duration": 1597,
           "source": "YouTube",
           "source_channel": "Lucha Libre AAA"
+        },
+        {
+          "title": "FULL EPISODE: Sting hints at Scorpion Deathlock; Road Warriors ready for war | WCW, Nov. 21, 1987",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=gVg-mMHntg4",
+          "youtube_id": "gVg-mMHntg4",
+          "duration": 4951,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: \"Macho Man\" Randy Savage vs. The Giant | WCW World Title Match: WCW Nitro, Dec. 18, 1995",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=YdXZtQUdvCw",
+          "youtube_id": "YdXZtQUdvCw",
+          "duration": 733,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

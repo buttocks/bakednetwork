@@ -8,51 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "FULL MATCH: Lex Luger vs. Scott Steiner: WCW Thunder, Nov. 5, 1998",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=BxYJfUkwZsI",
-          "youtube_id": "BxYJfUkwZsI",
-          "duration": 549,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Sting vs. Ric Flair: WCW Nitro, Nov. 6, 1995",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=uqoLTM34sts",
-          "youtube_id": "uqoLTM34sts",
-          "duration": 874,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: The Public Enemy vs. The Steiner Brothers | WCW Tag Team Title Philadelphia Street Fight",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=7Bm4vhcWZh0",
-          "youtube_id": "7Bm4vhcWZh0",
-          "duration": 482,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Sting & Mike Awesome vs. Jeff Jarrett & Vampiro: WCW Thunder, Nov. 1, 2000",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=UVCwSpvdGQM",
-          "youtube_id": "UVCwSpvdGQM",
-          "duration": 569,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL EPISODE: Goldberg faces his trainer; Steiner vs. A-Wall | WCW Monday Nitro, Dec. 12, 2000",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=K9PBibXqcTo",
-          "youtube_id": "K9PBibXqcTo",
-          "duration": 5294,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL EVENT: WCW BattleBowl 1993 | Sting, Flair, Vader and more enter The Lethal Lottery",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=cAFE_tpdzJo",
@@ -1038,6 +993,49 @@
           "duration": 5656,
           "source": "Internet Archive",
           "source_channel": "TNA Impact Wrestling 17-12-26"
+        },
+        {
+          "title": "FULL EPISODE: Sting hints at Scorpion Deathlock; Road Warriors ready for war | WCW, Nov. 21, 1987",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=gVg-mMHntg4",
+          "youtube_id": "gVg-mMHntg4",
+          "duration": 4951,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: \"Macho Man\" Randy Savage vs. The Giant | WCW World Title Match: WCW Nitro, Dec. 18, 1995",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=YdXZtQUdvCw",
+          "youtube_id": "YdXZtQUdvCw",
+          "duration": 733,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Bret Hart & Goldberg vs. Kevin Nash | House of Pain Handicap Match: WCW Thunder",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=Q7duUDJQiuo",
+          "youtube_id": "Q7duUDJQiuo",
+          "duration": 527,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WWE Smackdown Vs Raw 2008 (PSP) - Hell in a Cell First Blood 6-Man Battle Royal Match Hack",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wwe-smackdown-vs-raw-2008-psp-hell-in-a-cell-first-blood-6-man-battle-royal-match-hack/WWE%20Smackdown%20Vs%20Raw%202008%20%28PSP%29%20-%20Hell%20in%20a%20Cell%20First%20Blood%206-Man%20Battle%20Royal%20Match%20Hack.mp4",
+          "duration": 588,
+          "source": "Internet Archive",
+          "source_channel": "WWE Smackdown Vs Raw 2008 ( PSP) Hell In A Cell First Blood 6 Man Battle Royal Match Hack"
+        },
+        {
+          "title": "WWE Smackdown Vs Raw 2008 (PSP) - Falls Count Anywhere TLC 6-Man Battle Royal Match Hack",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wwe-smackdown-vs-raw-2008-psp-falls-count-anywhere-tlc-6-man-battle-royal-match-hack/WWE%20Smackdown%20Vs%20Raw%202008%20%28PSP%29%20-%20Falls%20Count%20Anywhere%20TLC%206-Man%20Battle%20Royal%20Match%20Hack.mp4",
+          "duration": 498,
+          "source": "Internet Archive",
+          "source_channel": "WWE Smackdown Vs Raw 2008 (PSP) Falls Count Anywhere TLC 6 Man Battle Royal Match Hack"
         }
       ]
     }

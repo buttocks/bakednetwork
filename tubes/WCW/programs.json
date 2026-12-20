@@ -8,32 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL MATCH: Ultimo Dragon vs. Psychosis: WCW Great American Bash 1997",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=7EogXkZ9OFM",
-          "youtube_id": "7EogXkZ9OFM",
-          "duration": 1006,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Sting & Ultimate Warrior vs. Bret Hart & Hollywood Hogan: WCW Nitro, Oct. 12, 1998",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=N9Fixj3Zz6E",
-          "youtube_id": "N9Fixj3Zz6E",
-          "duration": 812,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "WCW.Worldwide.01.13.01.VHSRip.x264-o77XWT",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/wcw-worldwide-2001-XWT/WCW.Worldwide.01.13.01.VHSRip.x264-o77XWT.mp4",
-          "duration": 2271,
-          "source": "Internet Archive",
-          "source_channel": "WCW Worldwide (2001)"
-        },
-        {
           "title": "WCW.Worldwide.01.20.01.VHSRip.x264-o77XWT",
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-2001-XWT/WCW.Worldwide.01.20.01.VHSRip.x264-o77XWT.mp4",
@@ -766,6 +740,31 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.03.23.97.VHSRip.x264-o77XWT.mp4",
           "duration": 2575,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "FULL EPISODE: Sting hints at Scorpion Deathlock; Road Warriors ready for war | WCW, Nov. 21, 1987",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=gVg-mMHntg4",
+          "youtube_id": "gVg-mMHntg4",
+          "duration": 4951,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW.Worldwide.03.30.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.03.30.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2575,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.04.06.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.04.06.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2577,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

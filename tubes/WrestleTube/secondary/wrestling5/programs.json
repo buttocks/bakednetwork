@@ -7,24 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "FREE FULL EPISODE! Eddie Kingston vs Jay White! | STRONG on Demand",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=17rC_6x88v0",
-          "youtube_id": "17rC_6x88v0",
-          "duration": 4383,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE FULL EPISODE! Giulia vs Willow Nightingale! | STRONG on Demand",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=qC-2SCTRNLU",
-          "youtube_id": "qC-2SCTRNLU",
-          "duration": 3600,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE FULL EPISODE! Jay White vs Swerve Strickland! | STRONG ep 82",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=wewTONK-rgI",
@@ -812,6 +794,24 @@
           "duration": 6542,
           "source": "YouTube",
           "source_channel": "NEW JAPAN PRO-WRESTLING"
+        },
+        {
+          "title": "FULL EPISODE: Sting hints at Scorpion Deathlock; Road Warriors ready for war | WCW, Nov. 21, 1987",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=gVg-mMHntg4",
+          "youtube_id": "gVg-mMHntg4",
+          "duration": 4951,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: \"Macho Man\" Randy Savage vs. The Giant | WCW World Title Match: WCW Nitro, Dec. 18, 1995",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=YdXZtQUdvCw",
+          "youtube_id": "YdXZtQUdvCw",
+          "duration": 733,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

@@ -167,15 +167,6 @@
           "playback_verified_run": 45733706339
         },
         {
-          "title": "[Free Match] Fancy Ryan Clancy vs. Brando Lee | Wrestling Open #1 Contender Tournament (2/12/26)",
-          "episode": "Beyond Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=VdaRKzfJx5g",
-          "youtube_id": "VdaRKzfJx5g",
-          "duration": 1236,
-          "source": "YouTube",
-          "source_channel": "Beyond Wrestling"
-        },
-        {
           "title": "[Free Match] Oxx Adams with BRG vs. Tyree Taylor | Wrestling Open #1 Contender Tournament (2/12/26)",
           "episode": "Beyond Wrestling · official programming",
           "url": "https://www.youtube.com/watch?v=nKCmIwFy3Pc",
@@ -818,6 +809,15 @@
           "url": "https://www.youtube.com/watch?v=rbINaZ-NuB8",
           "youtube_id": "rbINaZ-NuB8",
           "duration": 1259,
+          "source": "YouTube",
+          "source_channel": "Beyond Wrestling"
+        },
+        {
+          "title": "[Free Match] Tyree Taylor vs. Dustin Waller | Wrestling Open #1 Contender Tournament (2/19/26)",
+          "episode": "Beyond Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=HaIxJ-Wdy44",
+          "youtube_id": "HaIxJ-Wdy44",
+          "duration": 1097,
           "source": "YouTube",
           "source_channel": "Beyond Wrestling"
         }

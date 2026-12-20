@@ -8,33 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "FULL EVENT: WCW BattleBowl 1993 | Sting, Flair, Vader and more enter The Lethal Lottery",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=cAFE_tpdzJo",
-          "youtube_id": "cAFE_tpdzJo",
-          "duration": 9909,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL EPISODE: Ron Garvin celebrates World Title win; Taylor steals Koloff’s title | WCW, Oct 3, 1987",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=qyRQF_3QdUs",
-          "youtube_id": "qyRQF_3QdUs",
-          "duration": 2890,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Hulk Hogan vs. Ric Flair | WCW World Title Steel Cage Match: WCW Halloween Havoc 1994",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=jnm8_7cHyIU",
-          "youtube_id": "jnm8_7cHyIU",
-          "duration": 2010,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Sting vs. Sid Vicious: WCW Halloween Havoc 1993",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=qri_u0yhkoU",
@@ -1036,6 +1009,31 @@
           "duration": 498,
           "source": "Internet Archive",
           "source_channel": "WWE Smackdown Vs Raw 2008 (PSP) Falls Count Anywhere TLC 6 Man Battle Royal Match Hack"
+        },
+        {
+          "title": "FULL EVENT: WCW Starrcade 1988 | Flair vs. Luger, Road Warriors vs. Sting & Dusty",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=2e5IGpqaOSU",
+          "youtube_id": "2e5IGpqaOSU",
+          "duration": 10351,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WWE.The.Best.of.Sting.2014.DVDRip.x264-WD/WWE.The.Best.of.Sting.2014.Disc1.DVDRip.x264-WD",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wwe.-the.-best.of.-sting.-2014.-disc-3.-dvdrip.x-264-wd/WWE.The.Best.of.Sting.2014.DVDRip.x264-WD/WWE.The.Best.of.Sting.2014.Disc1.DVDRip.x264-WD.mp4",
+          "duration": 8415,
+          "source": "Internet Archive",
+          "source_channel": "WWE The Best of Sting 2014 Disc 1-3 DVDRip x264"
+        },
+        {
+          "title": "AEW.Worlds.End.2026.720p.MYAEW",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/aew.-worlds.-end.-2026.720p.-myaew/AEW.Worlds.End.2026.720p.MYAEW.mp4",
+          "duration": 19944,
+          "source": "Internet Archive",
+          "source_channel": "AEW. Worlds. End. 2026.720p. MYAEW"
         }
       ]
     }

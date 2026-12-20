@@ -7,24 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "FREE FULL EPISODE! Jay White vs Swerve Strickland! | STRONG ep 82",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=wewTONK-rgI",
-          "youtube_id": "wewTONK-rgI",
-          "duration": 3473,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE FULL EPISODE! Mercedes Moné vs Willow Nightingale! | STRONG on Demand",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=RQaF8SnPrbI",
-          "youtube_id": "RQaF8SnPrbI",
-          "duration": 3885,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE MATCH! El Desperado vs Jon Moxley No DQ July 30 2022",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=TT8CSWx4n8Q",
@@ -810,6 +792,24 @@
           "url": "https://www.youtube.com/watch?v=YdXZtQUdvCw",
           "youtube_id": "YdXZtQUdvCw",
           "duration": 733,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EVENT: WCW Starrcade 1988 | Flair vs. Luger, Road Warriors vs. Sting & Dusty",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=2e5IGpqaOSU",
+          "youtube_id": "2e5IGpqaOSU",
+          "duration": 10351,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Bret Hart & Goldberg vs. Kevin Nash | House of Pain Handicap Match: WCW Thunder",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=Q7duUDJQiuo",
+          "youtube_id": "Q7duUDJQiuo",
+          "duration": 527,
           "source": "YouTube",
           "source_channel": "WCW"
         }

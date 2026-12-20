@@ -8,31 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "WCW.Worldwide.01.20.01.VHSRip.x264-o77XWT",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/wcw-worldwide-2001-XWT/WCW.Worldwide.01.20.01.VHSRip.x264-o77XWT.mp4",
-          "duration": 2459,
-          "source": "Internet Archive",
-          "source_channel": "WCW Worldwide (2001)"
-        },
-        {
-          "title": "FULL MATCH: Vader vs. Ric Flair | WCW Title vs. Career Match: WCW Starrcade 1993",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=wQ-RtSUGol8",
-          "youtube_id": "wQ-RtSUGol8",
-          "duration": 1664,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "WCW.Worldwide.01.27.01.VHSRip.x264-o77XWT",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/wcw-worldwide-2001-XWT/WCW.Worldwide.01.27.01.VHSRip.x264-o77XWT.mp4",
-          "duration": 2325,
-          "source": "Internet Archive",
-          "source_channel": "WCW Worldwide (2001)"
-        },
-        {
           "title": "WCW.Worldwide.02.03.01.VHSRip.x264-o77XWT",
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-2001-XWT/WCW.Worldwide.02.03.01.VHSRip.x264-o77XWT.mp4",
@@ -765,6 +740,31 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.04.06.97.VHSRip.x264-o77XWT.mp4",
           "duration": 2577,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "FULL EVENT: WCW Starrcade 1988 | Flair vs. Luger, Road Warriors vs. Sting & Dusty",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=2e5IGpqaOSU",
+          "youtube_id": "2e5IGpqaOSU",
+          "duration": 10351,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW.Worldwide.04.13.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.04.13.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2579,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.04.20.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.04.20.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2579,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

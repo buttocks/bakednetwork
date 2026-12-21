@@ -8,32 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL EVENT: WCW Halloween Havoc 1993 | Cactus Jack and Vader Spin the Wheel, Make the Deal",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=ftPK-rYz7Vc",
-          "youtube_id": "ftPK-rYz7Vc",
-          "duration": 10275,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Cruiserweight Battle Royal: WCW Slamboree 1998",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=OocmfbmlDNg",
-          "youtube_id": "OocmfbmlDNg",
-          "duration": 1233,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "WCW.Worldwide.02.10.01.VHSRip.x264-o77XWT",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/wcw-worldwide-2001-XWT/WCW.Worldwide.02.10.01.VHSRip.x264-o77XWT.mp4",
-          "duration": 2418,
-          "source": "Internet Archive",
-          "source_channel": "WCW Worldwide (2001)"
-        },
-        {
           "title": "WCW.Worldwide.02.17.01.VHSRip.x264-o77XWT",
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-2001-XWT/WCW.Worldwide.02.17.01.VHSRip.x264-o77XWT.mp4",
@@ -764,6 +738,31 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.05.04.97.VHSRip.x264-o77XWT.mp4",
           "duration": 2576,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "FULL EPISODE: Dusty Rhodes returns; Nash vs. Luger & Bagwell | WCW Monday Nitro, Jan. 29, 2001",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=elRL5HmClAI",
+          "youtube_id": "elRL5HmClAI",
+          "duration": 5376,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW.Worldwide.05.11.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.05.11.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2579,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.05.18.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.05.18.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2325,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

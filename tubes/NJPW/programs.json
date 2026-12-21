@@ -905,15 +905,6 @@
           "source_channel": "NJPW 23.9.2012 Destruction 2012"
         },
         {
-          "title": "FREE MATCH Ricky Morton&Robert Gibson vs Yano Toru&Colt Cabana The New Beginning USA 2020",
-          "episode": "NEW JAPAN PRO-WRESTLING · official full match",
-          "url": "https://www.youtube.com/watch?v=QP1bOvlo9oY",
-          "youtube_id": "QP1bOvlo9oY",
-          "duration": 780,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE FULL EPISODE: Juice Robinson vs Hikuleo Texas Bullrope Match! STRONG Ep63",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=ngRQszGorzs",
@@ -1505,6 +1496,14 @@
           "duration": 4869,
           "source": "YouTube",
           "source_channel": "NEW JAPAN PRO-WRESTLING"
+        },
+        {
+          "title": "NJPW Strong Style Evolution In Osaka Dome 1997.05.03 Ten-Man Tag",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-strong-style-evolution-in-osaka-dome-1997.05.03-ten-man-tag/NJPW%20Strong%20Style%20Evolution%20In%20Osaka%20Dome%201997.05.03%20Ten-Man%20Tag.mp4",
+          "duration": 1613,
+          "source": "Internet Archive",
+          "source_channel": "NJPW Strong Style Evolution In Osaka Dome 1997.05.03 Ten Man Tag"
         }
       ]
     }

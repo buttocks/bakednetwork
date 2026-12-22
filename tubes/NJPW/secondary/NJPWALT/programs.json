@@ -8,14 +8,6 @@
       "programs": [
         {
           "title": "NJPW Wrestling Dontaku 2026",
-          "episode": "Apr 20, 2026",
-          "url": "https://archive.org/download/njpw.-road.-to.-wrestling.-dontaku.-2026.04.26.-ja.-720p.-web.h-264-hc_202605/NJPW.Road.To.Wrestling.Dontaku.2026.04.20.EN.720p.WEB.h264-HC.mp4",
-          "duration": 10645,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Wrestling Dontaku"
-        },
-        {
-          "title": "NJPW Wrestling Dontaku 2026",
           "episode": "Apr 26, 2026",
           "url": "https://archive.org/download/njpw.-road.-to.-wrestling.-dontaku.-2026.04.26.-ja.-720p.-web.h-264-hc_202605/NJPW.Road.To.Wrestling.Dontaku.2026.04.26.JA.720p.WEB.h264-HC.mp4",
           "duration": 8870,
@@ -769,6 +761,14 @@
           "duration": 4869,
           "source": "YouTube",
           "source_channel": "NEW JAPAN PRO-WRESTLING"
+        },
+        {
+          "title": "NJPW Strong Style Evolution In Osaka Dome 1997.05.03 Ten-Man Tag",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-strong-style-evolution-in-osaka-dome-1997.05.03-ten-man-tag/NJPW%20Strong%20Style%20Evolution%20In%20Osaka%20Dome%201997.05.03%20Ten-Man%20Tag.mp4",
+          "duration": 1613,
+          "source": "Internet Archive",
+          "source_channel": "NJPW Strong Style Evolution In Osaka Dome 1997.05.03 Ten Man Tag"
         }
       ]
     }

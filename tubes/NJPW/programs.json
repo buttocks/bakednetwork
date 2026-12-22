@@ -72,22 +72,6 @@
           "source_channel": "NJPW World Pro-Wrestling"
         },
         {
-          "title": "1990.07.05c-NJPW-Keiji Muto VS Owen Hart",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/njpw-crush-the-super-heavy-burning-wave-series-wrestling-scramble-wpw/1990.07.05c-NJPW-Keiji%20Muto%20VS%20Owen%20Hart.mp4",
-          "duration": 881,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Crush The Super Heavy, Burning Wave Series, Wrestling Scramble, Summer Festival in Gr"
-        },
-        {
-          "title": "1998.02.07e-NJPW-IWGP Tag Championship-Keiji Muto & Masahiro Chono (C-V1) VS Manabu Nakanishi & Satoshi Kojima",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/fighting-spirit-98-hyper-battle-98-and-antonio-inoki-retirement-match-world-pro-wrestling/1998.02.07e-NJPW-IWGP%20Tag%20Championship-Keiji%20Muto%20%26%20Masahiro%20Chono%20%28C-V1%29%20VS%20Manabu%20Nakanishi%20%26%20Satoshi%20Kojima.mp4",
-          "duration": 606,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Fighting Spirit '98, Hyper Battle '98 & Antonio Inoki Retirement Match ~ World Pro-Wr"
-        },
-        {
           "title": "1998.02.08a-NJPW-Hayato Nanjo VS Tatsuhito Takaiwa",
           "episode": "Archived match",
           "url": "https://archive.org/download/fighting-spirit-98-hyper-battle-98-and-antonio-inoki-retirement-match-world-pro-wrestling/1998.02.08a-NJPW-Hayato%20Nanjo%20VS%20Tatsuhito%20Takaiwa.mp4",
@@ -735,6 +719,22 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.05.14b-NJPW-Seiji%20Sakaguchi%20VS%20Abdullah%20the%20Butcher.mp4",
           "duration": 585,
+          "source": "Internet Archive",
+          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
+        },
+        {
+          "title": "1982.05.14c-NJPW-NWA World Jr. Heavyweight Championship-Les Thornton (C-V10) VS Kantaro Hoshino",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.05.14c-NJPW-NWA%20World%20Jr.%20Heavyweight%20Championship-Les%20Thornton%20%28C-V10%29%20VS%20Kantaro%20Hoshino.mp4",
+          "duration": 709,
+          "source": "Internet Archive",
+          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
+        },
+        {
+          "title": "1982.05.14e-NJPW-Tatsumi Fujinami & Yoshiaki Yatsu VS Hulk Hogan & Playboy Buddy Rose",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.05.14e-NJPW-Tatsumi%20Fujinami%20%26%20Yoshiaki%20Yatsu%20VS%20Hulk%20Hogan%20%26%20Playboy%20Buddy%20Rose.mp4",
+          "duration": 1163,
           "source": "Internet Archive",
           "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
         }

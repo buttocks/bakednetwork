@@ -8,23 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "WCW.Worldwide.02.17.01.VHSRip.x264-o77XWT",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/wcw-worldwide-2001-XWT/WCW.Worldwide.02.17.01.VHSRip.x264-o77XWT.mp4",
-          "duration": 2399,
-          "source": "Internet Archive",
-          "source_channel": "WCW Worldwide (2001)"
-        },
-        {
-          "title": "FULL EVENT: WCW Uncensored 2000 – Hogan vs. Flair in a Yapapi Strap Match, Sting vs. Luger and MORE!",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=YQEaj31Riq4",
-          "youtube_id": "YQEaj31Riq4",
-          "duration": 9256,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Hollywood Hogan vs. Sting – WCW World Title Match: Starrcade 1997",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=6DJjBNBupBc",
@@ -763,6 +746,22 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.05.18.97.VHSRip.x264-o77XWT.mp4",
           "duration": 2325,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.05.25.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.05.25.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2335,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.06.01.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.06.01.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2338,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

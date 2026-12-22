@@ -8,15 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "FULL EVENT: WCW Halloween Havoc 2000 | Booker T vs. Steiner; Goldberg vs. KroniK |",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=-vWCmMTAszk",
-          "youtube_id": "-vWCmMTAszk",
-          "duration": 10107,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "EXCLUSIVE: Brody King, Ciampa, The Jet, Ricochet & Jay White react to Continental Classic matchups",
           "episode": "All Elite Wrestling · official programming",
           "url": "https://www.youtube.com/watch?v=D0lhTTw4wsE",
@@ -1031,6 +1022,15 @@
           "duration": 5533,
           "source": "Internet Archive",
           "source_channel": "WWE Smackdown Vs Raw 2006 (PS2) Legends Tour Playthrough"
+        },
+        {
+          "title": "Léi Yǐng Lee vs. Xia Brookside: Knockouts World Title (FULL MATCH) | TNA Slammiversary 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=h58Ymm6wrEA",
+          "youtube_id": "h58Ymm6wrEA",
+          "duration": 1070,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
         }
       ]
     }

@@ -297,15 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "FULL MATCH: The Road Warriors vs. The Fabulous Freebirds: Clash of the Champions IX, Nov. 15, 1989",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=YqSXEr5jCps",
-          "youtube_id": "YqSXEr5jCps",
-          "duration": 533,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Sting & Scott Steiner vs. Bam Bam Bigelow & Mike Awesome: WCW Nitro, Nov. 13, 2000",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=saChePUQ-Ls",
@@ -1092,6 +1083,15 @@
           "duration": 1549,
           "source": "YouTube",
           "source_channel": "WCW"
+        },
+        {
+          "title": "Léi Yǐng Lee vs. Xia Brookside: Knockouts World Title (FULL MATCH) | TNA Slammiversary 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=h58Ymm6wrEA",
+          "youtube_id": "h58Ymm6wrEA",
+          "duration": 1070,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
         }
       ]
     }

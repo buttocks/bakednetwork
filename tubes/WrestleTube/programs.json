@@ -8,15 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "EXCLUSIVE: Brody King, Ciampa, The Jet, Ricochet & Jay White react to Continental Classic matchups",
-          "episode": "All Elite Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=D0lhTTw4wsE",
-          "youtube_id": "D0lhTTw4wsE",
-          "duration": 503,
-          "source": "YouTube",
-          "source_channel": "All Elite Wrestling"
-        },
-        {
           "title": "wwe-smackdown-smackdown-september-1-2006.mkv-vkvideodownload",
           "episode": "Archived match",
           "url": "https://archive.org/download/wwe-smackdown-smackdown-september-1-2006.mkv-vkvideodownload/wwe-smackdown-smackdown-september-1-2006.mkv-vkvideodownload.mp4",
@@ -1031,6 +1022,14 @@
           "duration": 1070,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "WWE.The.True.Story.Of.The.Royal.Rumble.720p.H264-XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wwe.-the.-true.-story.-of.-the.-royal.-rumble.-720p.-h-264-xwt/WWE.The.True.Story.Of.The.Royal.Rumble.720p.H264-XWT.mp4",
+          "duration": 3868,
+          "source": "Internet Archive",
+          "source_channel": "WWE The True Story Of The Royal Rumble 720p H264"
         }
       ]
     }

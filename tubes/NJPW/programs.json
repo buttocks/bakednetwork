@@ -72,14 +72,6 @@
           "source_channel": "NJPW World Pro-Wrestling"
         },
         {
-          "title": "1998.02.08a-NJPW-Hayato Nanjo VS Tatsuhito Takaiwa",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/fighting-spirit-98-hyper-battle-98-and-antonio-inoki-retirement-match-world-pro-wrestling/1998.02.08a-NJPW-Hayato%20Nanjo%20VS%20Tatsuhito%20Takaiwa.mp4",
-          "duration": 520,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Fighting Spirit '98, Hyper Battle '98 & Antonio Inoki Retirement Match ~ World Pro-Wr"
-        },
-        {
           "title": "1982.01.29b-NJPW-WWF Jr. Heavyweight Championship-Tiger Mask (C-V1) VS Dynamite Kid",
           "episode": "Archived match",
           "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.01.29b-NJPW-WWF%20Jr.%20Heavyweight%20Championship-Tiger%20Mask%20%28C-V1%29%20VS%20Dynamite%20Kid.mp4",
@@ -737,6 +729,14 @@
           "duration": 1163,
           "source": "Internet Archive",
           "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
+        },
+        {
+          "title": "NJPW Strong Style Evolution In Osaka Dome 1997.05.03 Ten-Man Tag",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-strong-style-evolution-in-osaka-dome-1997.05.03-ten-man-tag/NJPW%20Strong%20Style%20Evolution%20In%20Osaka%20Dome%201997.05.03%20Ten-Man%20Tag.mp4",
+          "duration": 1613,
+          "source": "Internet Archive",
+          "source_channel": "NJPW Strong Style Evolution In Osaka Dome 1997.05.03 Ten Man Tag"
         }
       ]
     },

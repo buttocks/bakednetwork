@@ -297,24 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "FULL EPISODE: Nitro’s best tag team matches of 2000 | WCW Monday Nitro, Dec. 25, 2000",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=Q2Cb6Erdpf4",
-          "youtube_id": "Q2Cb6Erdpf4",
-          "duration": 4904,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL EVENT: WCW Starrcade 1985 | Flair vs. Rhodes; Magnum T.A. vs. Blanchard",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=xWYUu-Ptt6E",
-          "youtube_id": "xWYUu-Ptt6E",
-          "duration": 10373,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL EPISODE: Sting’s WCW debut; JJ Dillon introduces Shogun | WCW, Oct. 17, 1987",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=uo3Sd_1LQ78",
@@ -1092,6 +1074,24 @@
           "duration": 10537,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "FULL MATCH: Goldberg vs. Lex Luger | No Holds Barred Match: WCW Starrcade 2000",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=ad46t-mG7DA",
+          "youtube_id": "ad46t-mG7DA",
+          "duration": 762,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EPISODE: Dusty Rhodes returns; Nash vs. Luger & Bagwell | WCW Monday Nitro, Jan. 29, 2001",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=elRL5HmClAI",
+          "youtube_id": "elRL5HmClAI",
+          "duration": 5376,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

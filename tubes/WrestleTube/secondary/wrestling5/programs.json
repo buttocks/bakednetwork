@@ -7,24 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "FREE FULL EPISODE! KAIRI vs Mercedes Moné! | STRONG on Demand",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=BYh7goWhN7w",
-          "youtube_id": "BYh7goWhN7w",
-          "duration": 3751,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE FULL EPISODE! Brody King vs Bateman, Jeff Cobb, more! | STRONG ep 32",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=SUiVEcY7R8k",
-          "youtube_id": "SUiVEcY7R8k",
-          "duration": 3018,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE MATCH FinJuice vs GoD The New Beginning in Atlanta 2020",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=N7PMKvzwIsQ",
@@ -812,6 +794,24 @@
           "duration": 10537,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "FULL MATCH: Goldberg vs. Lex Luger | No Holds Barred Match: WCW Starrcade 2000",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=ad46t-mG7DA",
+          "youtube_id": "ad46t-mG7DA",
+          "duration": 762,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EPISODE: Dusty Rhodes returns; Nash vs. Luger & Bagwell | WCW Monday Nitro, Jan. 29, 2001",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=elRL5HmClAI",
+          "youtube_id": "elRL5HmClAI",
+          "duration": 5376,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

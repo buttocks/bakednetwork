@@ -7,22 +7,6 @@
       "description": "Alternate independently scheduled wrestling programming",
       "programs": [
         {
-          "title": "NJPW Wrestling Dontaku 2026",
-          "episode": "May 3, 2026",
-          "url": "https://archive.org/download/njpw.-road.-to.-wrestling.-dontaku.-2026.04.26.-ja.-720p.-web.h-264-hc_202605/NJPW.Wrestling.Dontaku.2026.05.03.EN.720p.WEB.h264-HC.mp4",
-          "duration": 13221,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Wrestling Dontaku"
-        },
-        {
-          "title": "NJPW Dominion 2021",
-          "episode": "Day 2 · Jun 2, 2021",
-          "url": "https://archive.org/download/njpw-road-to-dominion-day-2-02-06-21/NJPW%20Road%20To%20Dominion%20Day%202%2002-06-21.mp4",
-          "duration": 7479,
-          "source": "Internet Archive",
-          "source_channel": "New Japan Pro-Wrestling"
-        },
-        {
           "title": "NJPW Best Of The Super Junior 33 Day 11",
           "episode": "Jun 2, 2026",
           "url": "https://archive.org/download/njpw-best-of-the-super-junior-33-day-11-02-06-26/NJPW%20Best%20Of%20The%20Super%20Junior%2033%20Day%2011%2002-06-26.ia.mp4",
@@ -769,6 +753,23 @@
           "duration": 9949,
           "source": "Internet Archive",
           "source_channel": "NJPW Road To Tokyo Dome 2026 Day 2 20-12-26"
+        },
+        {
+          "title": "FREE MATCH Jeff Cobb vs Lance Archer The New Beginning USA 2020",
+          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
+          "url": "https://www.youtube.com/watch?v=faQCM4SdowM",
+          "youtube_id": "faQCM4SdowM",
+          "duration": 1473,
+          "source": "YouTube",
+          "source_channel": "NEW JAPAN PRO-WRESTLING"
+        },
+        {
+          "title": "NJPW Road To Tokyo Dome 2026 Day 3 21-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-road-to-tokyo-dome-2026-day-3-21-12-26/NJPW%20Road%20To%20Tokyo%20Dome%202026%20Day%203%2021-12-26.mp4",
+          "duration": 10003,
+          "source": "Internet Archive",
+          "source_channel": "NJPW Road To Tokyo Dome 2026 Day 3 21-12-26"
         }
       ]
     }

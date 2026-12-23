@@ -625,6 +625,15 @@
           "duration": 5376,
           "source": "YouTube",
           "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Goldberg vs. Lex Luger | No Holds Barred Match: WCW Starrcade 2000",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=ad46t-mG7DA",
+          "youtube_id": "ad46t-mG7DA",
+          "duration": 762,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

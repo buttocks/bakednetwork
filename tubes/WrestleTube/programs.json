@@ -8,33 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "Joe Hendry vs. Cedric Alexander vs. Moose (FULL MATCH) | TNA Genesis 2026",
-          "episode": "TNA Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=8Uz7wsBW9hE",
-          "youtube_id": "8Uz7wsBW9hE",
-          "duration": 1313,
-          "source": "YouTube",
-          "source_channel": "TNA Wrestling"
-        },
-        {
-          "title": "Amazing Red and Jerry Lynn vs. Triple X (FULL MATCH) | NWA-TNA PPV #41",
-          "episode": "TNA Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=DOL1Kh5zhXc",
-          "youtube_id": "DOL1Kh5zhXc",
-          "duration": 1080,
-          "source": "YouTube",
-          "source_channel": "TNA Wrestling"
-        },
-        {
-          "title": "Abyss vs. AJ Styles: TNA World Title (FULL MATCH) | TNA Destination X 2010",
-          "episode": "TNA Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=cEs1wP_Bkuw",
-          "youtube_id": "cEs1wP_Bkuw",
-          "duration": 1360,
-          "source": "YouTube",
-          "source_channel": "TNA Wrestling"
-        },
-        {
           "title": "WWE Smackdown! Shut Your Mouth - King of The Ring Longplay",
           "episode": "Archived match",
           "url": "https://archive.org/download/wwe-smackdown-shut-your-mouth-king-of-the-ring-longplay/WWE%20Smackdown%21%20Shut%20Your%20Mouth%20-%20King%20of%20The%20Ring%20Longplay.mp4",
@@ -1030,6 +1003,32 @@
           "duration": 9949,
           "source": "Internet Archive",
           "source_channel": "NJPW Road To Tokyo Dome 2026 Day 2 20-12-26"
+        },
+        {
+          "title": "FULL MATCH: Goldberg vs. Lex Luger | No Holds Barred Match: WCW Starrcade 2000",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=ad46t-mG7DA",
+          "youtube_id": "ad46t-mG7DA",
+          "duration": 762,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EPISODE: Dusty Rhodes returns; Nash vs. Luger & Bagwell | WCW Monday Nitro, Jan. 29, 2001",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=elRL5HmClAI",
+          "youtube_id": "elRL5HmClAI",
+          "duration": 5376,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "NJPW Road To Tokyo Dome 2026 Day 3 21-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-road-to-tokyo-dome-2026-day-3-21-12-26/NJPW%20Road%20To%20Tokyo%20Dome%202026%20Day%203%2021-12-26.mp4",
+          "duration": 10003,
+          "source": "Internet Archive",
+          "source_channel": "NJPW Road To Tokyo Dome 2026 Day 3 21-12-26"
         }
       ]
     }

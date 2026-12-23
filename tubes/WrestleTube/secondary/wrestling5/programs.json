@@ -7,15 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "FREE MATCH  Will Ospreay vs. Amazing Red SUPER J-CUP 2019",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=8yKk4ixzxp0",
-          "youtube_id": "8yKk4ixzxp0",
-          "duration": 1913,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE FULL EPISODE! KAIRI vs Mercedes Moné! | STRONG on Demand",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=BYh7goWhN7w",
@@ -810,6 +801,15 @@
           "url": "https://www.youtube.com/watch?v=h58Ymm6wrEA",
           "youtube_id": "h58Ymm6wrEA",
           "duration": 1070,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "TNA Final Resolution 2009 (FULL EVENT) | Styles vs. Daniels, Angle vs. Wolfe",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=NqZ1q8-Tajg",
+          "youtube_id": "NqZ1q8-Tajg",
+          "duration": 10537,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
         }

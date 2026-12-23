@@ -8,23 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "wwe-smackdown-smackdown-september-1-2006.mkv-vkvideodownload",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/wwe-smackdown-smackdown-september-1-2006.mkv-vkvideodownload/wwe-smackdown-smackdown-september-1-2006.mkv-vkvideodownload.mp4",
-          "duration": 5126,
-          "source": "Internet Archive",
-          "source_channel": "wwe-smackdown-smackdown-september-1-2006.mkv-vkvideodownload"
-        },
-        {
-          "title": "TNA Destination X 2010 (FULL EVENT) | Angle vs. Anderson, Styles vs. Abyss, Ultimate X",
-          "episode": "TNA Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=vU-N9w8vScA",
-          "youtube_id": "vU-N9w8vScA",
-          "duration": 10148,
-          "source": "YouTube",
-          "source_channel": "TNA Wrestling"
-        },
-        {
           "title": "Joe Hendry vs. Cedric Alexander vs. Moose (FULL MATCH) | TNA Genesis 2026",
           "episode": "TNA Wrestling · official programming",
           "url": "https://www.youtube.com/watch?v=8Uz7wsBW9hE",
@@ -1030,6 +1013,23 @@
           "duration": 3868,
           "source": "Internet Archive",
           "source_channel": "WWE The True Story Of The Royal Rumble 720p H264"
+        },
+        {
+          "title": "TNA Final Resolution 2009 (FULL EVENT) | Styles vs. Daniels, Angle vs. Wolfe",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=NqZ1q8-Tajg",
+          "youtube_id": "NqZ1q8-Tajg",
+          "duration": 10537,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "NJPW Road To Tokyo Dome 2026 Day 2 20-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-road-to-tokyo-dome-2026-day-2-20-12-26/NJPW%20Road%20To%20Tokyo%20Dome%202026%20Day%202%2020-12-26.mp4",
+          "duration": 9949,
+          "source": "Internet Archive",
+          "source_channel": "NJPW Road To Tokyo Dome 2026 Day 2 20-12-26"
         }
       ]
     }

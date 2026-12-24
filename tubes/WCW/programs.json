@@ -8,31 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "WCW.Worldwide.03.24.01.VHSRip.x264-o77XWT",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/wcw-worldwide-2001-XWT/WCW.Worldwide.03.24.01.VHSRip.x264-o77XWT.mp4",
-          "duration": 2348,
-          "source": "Internet Archive",
-          "source_channel": "WCW Worldwide (2001)"
-        },
-        {
-          "title": "WCW.Worldwide.03.31.01.VHSRip.x264-o77XWT",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/wcw-worldwide-2001-XWT/WCW.Worldwide.03.31.01.VHSRip.x264-o77XWT.mp4",
-          "duration": 2473,
-          "source": "Internet Archive",
-          "source_channel": "WCW Worldwide (2001)"
-        },
-        {
-          "title": "FULL EVENT: WCW Starrcade 1991 | The Lethal Lottery leads to BattleBowl",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=vSVH_SecVCI",
-          "youtube_id": "vSVH_SecVCI",
-          "duration": 10191,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: nWo Invitational Battle Royal: WCW Road Wild 1998",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=rJxZiooRbGE",
@@ -760,6 +735,31 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.07.13.97.VHSRip.x264-o77XWT.mp4",
           "duration": 2579,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "FULL MATCH: The Outsiders vs. Lex Luger, Sting & Randy Savage: WCW Bash at the Beach 1996",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=u8pGDWojsfA",
+          "youtube_id": "u8pGDWojsfA",
+          "duration": 1730,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW.Worldwide.07.20.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.07.20.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2579,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.07.27.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.07.27.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2577,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

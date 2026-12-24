@@ -731,6 +731,14 @@
           "duration": 1345,
           "source": "YouTube",
           "source_channel": "DRAGONGATE"
+        },
+        {
+          "title": "Toryumon - 2003.08.22",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/toryumon-2003.08.22/Toryumon%20-%202003.08.22.mp4",
+          "duration": 6884,
+          "source": "Internet Archive",
+          "source_channel": "Toryumon - 2003/08/22"
         }
       ]
     }

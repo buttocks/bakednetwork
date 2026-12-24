@@ -195,6 +195,14 @@
           "duration": 8822,
           "source": "Internet Archive",
           "source_channel": "AJPW Road To Zennichi New Year's Eve 2026 22-12-26"
+        },
+        {
+          "title": "AJPW 2012.12.07",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/ajpw-2012.12.07/AJPW%202012.12.07.mp4",
+          "duration": 7208,
+          "source": "Internet Archive",
+          "source_channel": "AJPW 2012.12.07"
         }
       ]
     }

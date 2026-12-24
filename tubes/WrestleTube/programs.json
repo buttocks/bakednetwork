@@ -8,22 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "WWE Smackdown! Shut Your Mouth - King of The Ring Longplay",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/wwe-smackdown-shut-your-mouth-king-of-the-ring-longplay/WWE%20Smackdown%21%20Shut%20Your%20Mouth%20-%20King%20of%20The%20Ring%20Longplay.mp4",
-          "duration": 3323,
-          "source": "Internet Archive",
-          "source_channel": "WWE Smackdown! Shut Your Mouth King Of The Ring Longplay"
-        },
-        {
-          "title": "TNA Impact Wrestling 26-11-26",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/tna-impact-wrestling-26-11-26/TNA%20Impact%20Wrestling%2026-11-26.mp4",
-          "duration": 5578,
-          "source": "Internet Archive",
-          "source_channel": "TNA Impact Wrestling 26-11-26"
-        },
-        {
           "title": "WWE.RAW.2026.11.23.NF.DEF.720p.WEBRip.h264-HEEL",
           "episode": "Archived match",
           "url": "https://archive.org/download/wwe.-raw.-2026.11.23.-nf.-def.-720p.-webrip.h-264-heel/WWE.RAW.2026.11.23.NF.DEF.720p.WEBRip.h264-HEEL.mp4",
@@ -1029,6 +1013,22 @@
           "duration": 10003,
           "source": "Internet Archive",
           "source_channel": "NJPW Road To Tokyo Dome 2026 Day 3 21-12-26"
+        },
+        {
+          "title": "02 WCW SuperBrawl IV 1994",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/07-wcw-bash-at-the-beach-1994/02%20WCW%20SuperBrawl%20IV%201994.mp4",
+          "duration": 10187,
+          "source": "Internet Archive",
+          "source_channel": "1994 WCW Pay-Per-Views"
+        },
+        {
+          "title": "AEW Dynamite Holiday Bash 2026 23-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/aew-dynamite-holiday-bash-2026-23-12-26/AEW%20Dynamite%20Holiday%20Bash%202026%2023-12-26.mp4",
+          "duration": 8312,
+          "source": "Internet Archive",
+          "source_channel": "AEW Dynamite Holiday Bash 2026 23-12-26"
         }
       ]
     }

@@ -167,24 +167,6 @@
           "playback_verified_run": 45733706339
         },
         {
-          "title": "[ Full Match ] Shane 'Swerve' Strickland vs Brody King | DEFY Wrestling - Yo! DEFY Graps (11/10/17)",
-          "episode": "DEFY Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=z_-7NuyTbYo",
-          "youtube_id": "z_-7NuyTbYo",
-          "duration": 1730,
-          "source": "YouTube",
-          "source_channel": "DEFY Wrestling"
-        },
-        {
-          "title": "[ Full Match ] Artemis Spencer, Speedball Bailey & Nick Gage vs Sovereign | DEFY Pantheon (11/18/23)",
-          "episode": "DEFY Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=dIH9i0x9Yzc",
-          "youtube_id": "dIH9i0x9Yzc",
-          "duration": 1338,
-          "source": "YouTube",
-          "source_channel": "DEFY Wrestling"
-        },
-        {
           "title": "[ Full Match ] Timothy Thatcher vs Zack Sabre Jr. | DEFY Wrestling - Streets of Rage (04/13/25)",
           "episode": "DEFY Wrestling · official programming",
           "url": "https://www.youtube.com/watch?v=he9MOJ00CbQ",
@@ -818,6 +800,24 @@
           "url": "https://www.youtube.com/watch?v=VZedEPslRkI",
           "youtube_id": "VZedEPslRkI",
           "duration": 686,
+          "source": "YouTube",
+          "source_channel": "Beyond Wrestling"
+        },
+        {
+          "title": "[Free Match] TJ Crawford & Eye Black Jack vs. Stetson Ranch | Wrestling Open 10/9/25 (WWE NXT AEW)",
+          "episode": "Beyond Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=Gep0W-aytjg",
+          "youtube_id": "Gep0W-aytjg",
+          "duration": 897,
+          "source": "YouTube",
+          "source_channel": "Beyond Wrestling"
+        },
+        {
+          "title": "[Free Match] \"Big Boofa\" Dezmond Cole vs. DJ Powers | Wrestling Open 10/9/25 (WWE ID, NXT, AEW, ROH)",
+          "episode": "Beyond Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=uP_S5F8vAkE",
+          "youtube_id": "uP_S5F8vAkE",
+          "duration": 732,
           "source": "YouTube",
           "source_channel": "Beyond Wrestling"
         }

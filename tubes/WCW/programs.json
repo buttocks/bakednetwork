@@ -8,24 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL MATCH: nWo Invitational Battle Royal: WCW Road Wild 1998",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=rJxZiooRbGE",
-          "youtube_id": "rJxZiooRbGE",
-          "duration": 1090,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Ric Flair vs. Eddie Guerrero | WCW U.S. Title Match: WCW Hog Wild 1996",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=MPj2jxB6j_Q",
-          "youtube_id": "MPj2jxB6j_Q",
-          "duration": 1105,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Hollywood Hogan vs. Warrior: WCW Halloween Havoc 1998",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=ddjDSryU7UQ",
@@ -760,6 +742,22 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.07.27.97.VHSRip.x264-o77XWT.mp4",
           "duration": 2577,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "02 WCW SuperBrawl IV 1994",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/07-wcw-bash-at-the-beach-1994/02%20WCW%20SuperBrawl%20IV%201994.mp4",
+          "duration": 10187,
+          "source": "Internet Archive",
+          "source_channel": "1994 WCW Pay-Per-Views"
+        },
+        {
+          "title": "WCW.Worldwide.08.03.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.08.03.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2590,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

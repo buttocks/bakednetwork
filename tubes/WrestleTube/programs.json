@@ -8,51 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "Xochitl Hamada & La Diabolica & Aja Kong & vs Maeda Takahasi & Esther Moreno",
-          "episode": "Lucha Click · women’s tag",
-          "url": "https://www.dailymotion.com/video/x9vdimo",
-          "dailymotion_id": "x9vdimo",
-          "duration": 1858,
-          "source": "Dailymotion",
-          "source_channel": "Lucha Click"
-        },
-        {
-          "title": "Octagon & Hijo de Octagon vs Pantera jr & Sasaki Daisuke - Lucha Fiesta Japon",
-          "episode": "Lucha Fiesta Japón",
-          "url": "https://www.dailymotion.com/video/x9prx2o",
-          "dailymotion_id": "x9prx2o",
-          "duration": 1621,
-          "source": "Dailymotion",
-          "source_channel": "Lucha Click"
-        },
-        {
-          "title": "Perro Aguayo & Gran Hamada vs Cuchillo & Rambo & Dr Wagner jr",
-          "episode": "Lucha Click · lucha libre",
-          "url": "https://www.dailymotion.com/video/x9vd8b4",
-          "dailymotion_id": "x9vd8b4",
-          "duration": 1430,
-          "source": "Dailymotion",
-          "source_channel": "Lucha Click"
-        },
-        {
-          "title": "Axxel & Blackman & Rayman vs Broncas & Espanto Jr & Fuerza Guerrera",
-          "episode": "Lucha Click · lucha libre",
-          "url": "https://www.dailymotion.com/video/x9m4ltm",
-          "dailymotion_id": "x9m4ltm",
-          "duration": 1322,
-          "source": "Dailymotion",
-          "source_channel": "Lucha Click"
-        },
-        {
-          "title": "Psycho Clown Vs. Dr. Wagner Jr. - GCW Gringo Locos - The World on Lucha (2022.04.01)",
-          "episode": "GCW Gringo Locos",
-          "url": "https://www.dailymotion.com/video/x8aabtm",
-          "dailymotion_id": "x8aabtm",
-          "duration": 2184,
-          "source": "Dailymotion",
-          "source_channel": "Wrestling Replay"
-        },
-        {
           "title": "yuki kamifuku vs miu watanabe - jul 29, 2023",
           "episode": "TJPW · BakedNetwork",
           "url": "https://www.dailymotion.com/video/xc0b3a6",
@@ -1026,6 +981,49 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/07-wcw-bash-at-the-beach-1994/04%20WCW%20Spring%20Stampede%201994.mp4",
           "duration": 10193,
+          "source": "Internet Archive",
+          "source_channel": "1994 WCW Pay-Per-Views"
+        },
+        {
+          "title": "FULL MATCH: Ilja Dragunov vs Hechicero - AEW National Championship | AEW Worlds End 2026 Buy In",
+          "episode": "All Elite Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=ttd-va5cN9o",
+          "youtube_id": "ttd-va5cN9o",
+          "duration": 1013,
+          "source": "YouTube",
+          "source_channel": "All Elite Wrestling"
+        },
+        {
+          "title": "TEXAS DEATHMATCH: Mike Santana vs. Frankie Kazarian (FULL MATCH) | TNA Genesis 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=6IrWvG3AjKY",
+          "youtube_id": "6IrWvG3AjKY",
+          "duration": 1792,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "Jason Hotch vs. Mustafa Ali: STEEL CAGE (FULL MATCH) | TNA Lockdown 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=JcbIAPPEnTM",
+          "youtube_id": "JcbIAPPEnTM",
+          "duration": 1169,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "WWF Attitude (PS1) - Overpowered Career Mode Longplay",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wwf-attitude-ps-1-overpowered-career-mode-longplay/WWF%20Attitude%20%28PS1%29%20-%20Overpowered%20Career%20Mode%20Longplay.mp4",
+          "duration": 15352,
+          "source": "Internet Archive",
+          "source_channel": "WWF Attitude  PS1) Overpowered Career Mode Longplay"
+        },
+        {
+          "title": "05 WCW Slamboree 1994",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/07-wcw-bash-at-the-beach-1994/05%20WCW%20Slamboree%201994.mp4",
+          "duration": 10001,
           "source": "Internet Archive",
           "source_channel": "1994 WCW Pay-Per-Views"
         }

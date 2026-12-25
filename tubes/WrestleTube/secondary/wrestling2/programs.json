@@ -721,6 +721,24 @@
           "duration": 1169,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "FULL MATCH: Ilja Dragunov vs Hechicero - AEW National Championship | AEW Worlds End 2026 Buy In",
+          "episode": "All Elite Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=ttd-va5cN9o",
+          "youtube_id": "ttd-va5cN9o",
+          "duration": 1013,
+          "source": "YouTube",
+          "source_channel": "All Elite Wrestling"
+        },
+        {
+          "title": "TEXAS DEATHMATCH: Mike Santana vs. Frankie Kazarian (FULL MATCH) | TNA Genesis 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=6IrWvG3AjKY",
+          "youtube_id": "6IrWvG3AjKY",
+          "duration": 1792,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
         }
       ]
     }

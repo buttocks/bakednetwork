@@ -297,24 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "FULL EPISODE: Sting’s WCW debut; JJ Dillon introduces Shogun | WCW, Oct. 17, 1987",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=uo3Sd_1LQ78",
-          "youtube_id": "uo3Sd_1LQ78",
-          "duration": 4849,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Goldberg vs. Bam Bam Bigelow vs. Lex Luger: WCW Thunder Nov. 8, 2000",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=Ul7HB1dLy_M",
-          "youtube_id": "Ul7HB1dLy_M",
-          "duration": 593,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Ric Flair & Arn Anderson vs. Steve Austin & Vader: WCW Saturday Night, Nov. 13, 1993",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=fWWa7rSlR2A",
@@ -1092,6 +1074,24 @@
           "duration": 5376,
           "source": "YouTube",
           "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Ilja Dragunov vs Hechicero - AEW National Championship | AEW Worlds End 2026 Buy In",
+          "episode": "All Elite Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=ttd-va5cN9o",
+          "youtube_id": "ttd-va5cN9o",
+          "duration": 1013,
+          "source": "YouTube",
+          "source_channel": "All Elite Wrestling"
+        },
+        {
+          "title": "TEXAS DEATHMATCH: Mike Santana vs. Frankie Kazarian (FULL MATCH) | TNA Genesis 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=6IrWvG3AjKY",
+          "youtube_id": "6IrWvG3AjKY",
+          "duration": 1792,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
         }
       ]
     }

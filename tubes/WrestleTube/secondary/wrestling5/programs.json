@@ -7,24 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "FREE MATCH FinJuice vs GoD The New Beginning in Atlanta 2020",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=N7PMKvzwIsQ",
-          "youtube_id": "N7PMKvzwIsQ",
-          "duration": 1698,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE FULL EPISODE! Jun Kasai & El Desperado vs Jon Moxley & Homicide! | STRONG on Demand",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=aiICls1g1To",
-          "youtube_id": "aiICls1g1To",
-          "duration": 3301,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE FULL EPISODE: Juice Robinson vs Hikuleo Texas Bullrope Match! STRONG Ep63",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=ngRQszGorzs",
@@ -812,6 +794,24 @@
           "duration": 5376,
           "source": "YouTube",
           "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Ilja Dragunov vs Hechicero - AEW National Championship | AEW Worlds End 2026 Buy In",
+          "episode": "All Elite Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=ttd-va5cN9o",
+          "youtube_id": "ttd-va5cN9o",
+          "duration": 1013,
+          "source": "YouTube",
+          "source_channel": "All Elite Wrestling"
+        },
+        {
+          "title": "TEXAS DEATHMATCH: Mike Santana vs. Frankie Kazarian (FULL MATCH) | TNA Genesis 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=6IrWvG3AjKY",
+          "youtube_id": "6IrWvG3AjKY",
+          "duration": 1792,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
         }
       ]
     }

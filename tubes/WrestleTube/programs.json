@@ -8,23 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "WWE.RAW.2026.11.23.NF.DEF.720p.WEBRip.h264-HEEL",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/wwe.-raw.-2026.11.23.-nf.-def.-720p.-webrip.h-264-heel/WWE.RAW.2026.11.23.NF.DEF.720p.WEBRip.h264-HEEL.mp4",
-          "duration": 8724,
-          "source": "Internet Archive",
-          "source_channel": "WWE. RAW. 2026.11.23. NF. DEF. 720p. WEBRip.h 264 HEEL"
-        },
-        {
-          "title": "Los Villanos vs Los Mercenarios Americanos - WWA",
-          "episode": "WWA · Lucha Click",
-          "url": "https://www.dailymotion.com/video/x9xijqw",
-          "dailymotion_id": "x9xijqw",
-          "duration": 1288,
-          "source": "Dailymotion",
-          "source_channel": "Lucha Click"
-        },
-        {
           "title": "Xochitl Hamada & La Diabolica & Aja Kong & vs Maeda Takahasi & Esther Moreno",
           "episode": "Lucha Click · women’s tag",
           "url": "https://www.dailymotion.com/video/x9vdimo",
@@ -1029,6 +1012,22 @@
           "duration": 8312,
           "source": "Internet Archive",
           "source_channel": "AEW Dynamite Holiday Bash 2026 23-12-26"
+        },
+        {
+          "title": "video capture .aew.. dynamite ..december 23 2026 2026-12-24 12-54-14",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/video-capture-.aew..-dynamite-..december-23-2026-2026-12-24-12-54-14/video%20capture%20.aew..%20dynamite%20..december%2023%202026%20%202026-12-24%2012-54-14.mp4",
+          "duration": 12028,
+          "source": "Internet Archive",
+          "source_channel": "Video Capture .aew.. Dynamite ..december 23 2026 2026 12 24 12 54 14"
+        },
+        {
+          "title": "04 WCW Spring Stampede 1994",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/07-wcw-bash-at-the-beach-1994/04%20WCW%20Spring%20Stampede%201994.mp4",
+          "duration": 10193,
+          "source": "Internet Archive",
+          "source_channel": "1994 WCW Pay-Per-Views"
         }
       ]
     }

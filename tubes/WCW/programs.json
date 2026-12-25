@@ -8,24 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL MATCH: Hollywood Hogan vs. Warrior: WCW Halloween Havoc 1998",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=ddjDSryU7UQ",
-          "youtube_id": "ddjDSryU7UQ",
-          "duration": 1245,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Kevin Nash & Scott Steiner vs. Booker T & \"The Cat\" | WCW Title: Thunder, Sept. 13, 2000",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=cel8JkPs2IQ",
-          "youtube_id": "cel8JkPs2IQ",
-          "duration": 473,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL EVENT: WCW Slamboree 2000 | DDP vs. Jarrett vs. Arquette; Hogan vs. Kidman",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=wc_9lNnPoXM",
@@ -758,6 +740,22 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.08.03.97.VHSRip.x264-o77XWT.mp4",
           "duration": 2590,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "04 WCW Spring Stampede 1994",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/07-wcw-bash-at-the-beach-1994/04%20WCW%20Spring%20Stampede%201994.mp4",
+          "duration": 10193,
+          "source": "Internet Archive",
+          "source_channel": "1994 WCW Pay-Per-Views"
+        },
+        {
+          "title": "WCW.Worldwide.08.10.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.08.10.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2575,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

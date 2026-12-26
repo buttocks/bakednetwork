@@ -72,22 +72,6 @@
           "source_channel": "NJPW World Pro-Wrestling"
         },
         {
-          "title": "1982.02.05b-NJPW-WWF Jr. Heavyweight Championship-Tiger Mask (C-V2) VS Bret Hart",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.02.05b-NJPW-WWF%20Jr.%20Heavyweight%20Championship-Tiger%20Mask%20%28C-V2%29%20VS%20Bret%20Hart.mp4",
-          "duration": 1429,
-          "source": "Internet Archive",
-          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
-        },
-        {
-          "title": "1990.07.22c-NJPW-Koji Kitao VS Vladimir Berkovich",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/njpw-crush-the-super-heavy-burning-wave-series-wrestling-scramble-wpw/1990.07.22c-NJPW-Koji%20Kitao%20VS%20Vladimir%20Berkovich.mp4",
-          "duration": 655,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Crush The Super Heavy, Burning Wave Series, Wrestling Scramble, Summer Festival in Gr"
-        },
-        {
           "title": "1990.07.22d-NJPW-Riki Choshu, Masa Saito VS The Great Kokena, Wild Samoan",
           "episode": "Archived match",
           "url": "https://archive.org/download/njpw-crush-the-super-heavy-burning-wave-series-wrestling-scramble-wpw/1990.07.22d-NJPW-Riki%20Choshu%2C%20Masa%20Saito%20VS%20The%20Great%20Kokena%2C%20Wild%20Samoan.mp4",
@@ -736,6 +720,22 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.06.04c-NJPW-Hulk%20Hogan%20%26%20Tatsumi%20Fujinami%20%26%20Yoshiaki%20Yatsu%20VS%20Abdullah%20the%20Butcher%20%26%20Bad%20News%20Allen%20%26%20S.D.%20Jones.mp4",
           "duration": 1650,
+          "source": "Internet Archive",
+          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
+        },
+        {
+          "title": "1982.06.11b-NJPW-NWA World Jr. Heavyweight Championship-Les Thornton (C-V11) VS Tiger Mask",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.06.11b-NJPW-NWA%20World%20Jr.%20Heavyweight%20Championship-Les%20Thornton%20%28C-V11%29%20VS%20Tiger%20Mask.mp4",
+          "duration": 1164,
+          "source": "Internet Archive",
+          "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
+        },
+        {
+          "title": "1982.06.11c-NJPW-Tatsumi Fujinami VS Perro Aguayo",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.06.11c-NJPW-Tatsumi%20Fujinami%20VS%20Perro%20Aguayo.mp4",
+          "duration": 634,
           "source": "Internet Archive",
           "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
         }

@@ -297,15 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "FULL MATCH: Ric Flair & Arn Anderson vs. Steve Austin & Vader: WCW Saturday Night, Nov. 13, 1993",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=fWWa7rSlR2A",
-          "youtube_id": "fWWa7rSlR2A",
-          "duration": 2028,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Nasty Boys vs. Sting & British Bulldog | WCW Tag Title Match: Clash of the Champions XXV",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=XzA50Fv5JQI",
@@ -1090,6 +1081,15 @@
           "url": "https://www.youtube.com/watch?v=6IrWvG3AjKY",
           "youtube_id": "6IrWvG3AjKY",
           "duration": 1792,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "Jason Hotch vs. Mustafa Ali: STEEL CAGE (FULL MATCH) | TNA Lockdown 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=JcbIAPPEnTM",
+          "youtube_id": "JcbIAPPEnTM",
+          "duration": 1169,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
         }

@@ -7,15 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "FREE FULL EPISODE: Juice Robinson vs Hikuleo Texas Bullrope Match! STRONG Ep63",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=ngRQszGorzs",
-          "youtube_id": "ngRQszGorzs",
-          "duration": 5021,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE MATCH: LIJ vs BULLET CLUB: Showdown in LA",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=YSfOYYvjqOY",
@@ -810,6 +801,15 @@
           "url": "https://www.youtube.com/watch?v=6IrWvG3AjKY",
           "youtube_id": "6IrWvG3AjKY",
           "duration": 1792,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "Jason Hotch vs. Mustafa Ali: STEEL CAGE (FULL MATCH) | TNA Lockdown 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=JcbIAPPEnTM",
+          "youtube_id": "JcbIAPPEnTM",
+          "duration": 1169,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
         }

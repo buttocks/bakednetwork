@@ -8,24 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "WWE Evolution 2025 - Bayley vs Lyra Valkyria vs Becky Lynch (Triple Threat Match, WWE Women's Intercontinental Championship)",
-          "episode": "WWE Evolution 2025",
-          "url": "https://www.dailymotion.com/video/xak5u32",
-          "dailymotion_id": "xak5u32",
-          "duration": 1423,
-          "source": "Dailymotion",
-          "source_channel": "Wrestling Eternity"
-        },
-        {
-          "title": "WWE Night of Champions 2025 - Randy Orton vs Cody Rhodes (Men's King of the Ring Tournament Final Match)",
-          "episode": "WWE Night of Champions 2025",
-          "url": "https://www.dailymotion.com/video/xa6av5u",
-          "dailymotion_id": "xa6av5u",
-          "duration": 1971,
-          "source": "Dailymotion",
-          "source_channel": "Wrestling Eternity"
-        },
-        {
           "title": "WWE Money In The Bank 2025 - Becky Lynch vs Lyra Valkyria (Last Chance Match, WWE Women's Intercontinental Championship)",
           "episode": "WWE Money in the Bank 2025",
           "url": "https://www.dailymotion.com/video/xa4tn74",
@@ -1021,6 +1003,23 @@
           "duration": 6562,
           "source": "Internet Archive",
           "source_channel": "AEW Collision Holiday Bash 2026 26-12-26"
+        },
+        {
+          "title": "FULL EVENT: WCW Starrcade 1990 | Sting vs. The Black Scorpion, Pat O’Connor Cup",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=FChUOtrr0cI",
+          "youtube_id": "FChUOtrr0cI",
+          "duration": 10199,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "video capture aew.... collision december 26 2026 2026-12-27 06-47-36",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/video-capture-aew....-collision-december-26-2026-2026-12-27-06-47-36/video%20capture%20aew....%20collision%20december%2026%202026%202026-12-27%2006-47-36.mp4",
+          "duration": 8667,
+          "source": "Internet Archive",
+          "source_channel": "Video Capture Aew.... Collision December 26 2026 2026 12 27 06 47 36"
         }
       ]
     }

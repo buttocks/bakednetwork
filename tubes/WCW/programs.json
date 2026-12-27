@@ -8,32 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL MATCH: Hulk Hogan, Randy Savage and more compete in HUGE Battle Royal: WCW Thunder, May 3, 2000",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=IZFmZAiItTA",
-          "youtube_id": "IZFmZAiItTA",
-          "duration": 1540,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Scott Hall & The Giant vs. Sting & Bret Hart | WCW Tag Title Match: Nitro, Aug. 3, 1998",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=q-EjSSk9RyU",
-          "youtube_id": "q-EjSSk9RyU",
-          "duration": 780,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "WCW Monday Nitro Pre-Show - Rapid City, SD - 8 10 98",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Rapid%20City%2C%20SD%20-%208_10_98.mp4",
-          "duration": 2307,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
           "title": "WCW Monday Nitro Pre-Show - Salt Lake City, UT - 7 20 98",
           "episode": "Archived match",
           "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Salt%20Lake%20City%2C%20UT%20-%207_20_98.mp4",
@@ -754,6 +728,31 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.08.31.97.VHSRip.x264-o77XWT.mp4",
           "duration": 1759,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "FULL EVENT: WCW Starrcade 1990 | Sting vs. The Black Scorpion, Pat O’Connor Cup",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=FChUOtrr0cI",
+          "youtube_id": "FChUOtrr0cI",
+          "duration": 10199,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW.Worldwide.09.07.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.09.07.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2562,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.09.14.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.09.14.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2563,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

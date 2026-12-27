@@ -7,24 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "FREE FULL EPISODE! Hiroshi Tanahashi vs Alex Shelley! | STRONG on Demand",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=FxwHIXOW5dQ",
-          "youtube_id": "FxwHIXOW5dQ",
-          "duration": 3088,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE FULL EPISODE! CHAOS, Mascara Dorada, Ren Narita vs BULLET CLUB! | STRONG Ep94",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=1s51jB5XUBQ",
-          "youtube_id": "1s51jB5XUBQ",
-          "duration": 3473,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE FULL EPISODE! Jay White vs Robbie Eagles, Minoru Suzuki, more! | STRONG ep 61",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=t5gasAZ2xuo",
@@ -810,6 +792,24 @@
           "url": "https://www.youtube.com/watch?v=_iiwmCUdUlE",
           "youtube_id": "_iiwmCUdUlE",
           "duration": 570,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EVENT: WCW Starrcade 1990 | Sting vs. The Black Scorpion, Pat O’Connor Cup",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=FChUOtrr0cI",
+          "youtube_id": "FChUOtrr0cI",
+          "duration": 10199,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Eddie Guerrero vs. Shinjiro Otani: Starrcade 1995",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=p_EytoGzc1g",
+          "youtube_id": "p_EytoGzc1g",
+          "duration": 970,
           "source": "YouTube",
           "source_channel": "WCW"
         }

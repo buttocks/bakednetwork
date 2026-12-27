@@ -297,24 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "FULL MATCH: Nasty Boys vs. Sting & British Bulldog | WCW Tag Title Match: Clash of the Champions XXV",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=XzA50Fv5JQI",
-          "youtube_id": "XzA50Fv5JQI",
-          "duration": 767,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL EPISODE: Steiner’s next challenger determined; Funk vs. Meng | WCW Monday Nitro, Dec. 18, 2000",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=zoAaKI0tG1g",
-          "youtube_id": "zoAaKI0tG1g",
-          "duration": 5186,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL EVENT: WCW Starrcade 1984 | Flair vs. Rhodes; Steamboat vs. Blanchard",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=YHTpoEoXy2U",
@@ -1092,6 +1074,24 @@
           "duration": 1169,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "FULL EPISODE: Horsemen riding high after Starrcade; Rhodes hints at retirement | WCW, Nov. 28, 1987",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=BxV3Kml7NgE",
+          "youtube_id": "BxV3Kml7NgE",
+          "duration": 5486,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Lex Luger vs. \"Macho Man\" Randy Savage: nWo Monday Nitro, Dec. 22, 1997",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=_iiwmCUdUlE",
+          "youtube_id": "_iiwmCUdUlE",
+          "duration": 570,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

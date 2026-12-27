@@ -7,24 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "FREE MATCH: LIJ vs BULLET CLUB: Showdown in LA",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=YSfOYYvjqOY",
-          "youtube_id": "YSfOYYvjqOY",
-          "duration": 1792,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FREE FULL EPISODE! Lio Rush vs Taiji Ishimori! Suzuki-Gun vs Team Filthy! | STRONG #64",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=aiAL4j9_sAw",
-          "youtube_id": "aiAL4j9_sAw",
-          "duration": 4220,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
           "title": "FREE FULL EPISODE! Hiroshi Tanahashi vs Alex Shelley! | STRONG on Demand",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=FxwHIXOW5dQ",
@@ -812,6 +794,24 @@
           "duration": 1169,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "FULL EPISODE: Horsemen riding high after Starrcade; Rhodes hints at retirement | WCW, Nov. 28, 1987",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=BxV3Kml7NgE",
+          "youtube_id": "BxV3Kml7NgE",
+          "duration": 5486,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Lex Luger vs. \"Macho Man\" Randy Savage: nWo Monday Nitro, Dec. 22, 1997",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=_iiwmCUdUlE",
+          "youtube_id": "_iiwmCUdUlE",
+          "duration": 570,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

@@ -8,42 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "Chris Dickinson Vs. Tomohiro Ishii - NJPW Lone Star Shootout (2022.04.01)",
-          "episode": "NJPW Lone Star Shootout",
-          "url": "https://www.dailymotion.com/video/x8a2owg",
-          "dailymotion_id": "x8a2owg",
-          "duration": 1381,
-          "source": "Dailymotion",
-          "source_channel": "Wrestling Replay"
-        },
-        {
-          "title": "NJPW STRONG Feb 13, 2021 Episode 27 ROAD to THE NEW BEGINNING USA 2021",
-          "episode": "NJPW STRONG",
-          "url": "https://www.dailymotion.com/video/x7zacg2",
-          "dailymotion_id": "x7zacg2",
-          "duration": 3266,
-          "source": "Dailymotion",
-          "source_channel": "Baked Network 4"
-        },
-        {
-          "title": "Abyss Vs. Judas Mesias - Barbed Wire Massacre Match 2 (Against All Odds 2008)",
-          "episode": "TNA · Against All Odds 2008",
-          "url": "https://www.dailymotion.com/video/x8b198v",
-          "dailymotion_id": "x8b198v",
-          "duration": 1146,
-          "source": "Dailymotion",
-          "source_channel": "Wrestling Replay"
-        },
-        {
-          "title": "WWE Evolution 2025 - Rhea Ripley vs Iyo Sky (Women's World Championship)",
-          "episode": "WWE Evolution 2025",
-          "url": "https://www.dailymotion.com/video/xakh7ca",
-          "dailymotion_id": "xakh7ca",
-          "duration": 2292,
-          "source": "Dailymotion",
-          "source_channel": "Wrestling Eternity"
-        },
-        {
           "title": "WWE Evolution 2025 - Bayley vs Lyra Valkyria vs Becky Lynch (Triple Threat Match, WWE Women's Intercontinental Championship)",
           "episode": "WWE Evolution 2025",
           "url": "https://www.dailymotion.com/video/xak5u32",
@@ -1022,6 +986,41 @@
           "duration": 9897,
           "source": "Internet Archive",
           "source_channel": "1994 WCW Pay-Per-Views"
+        },
+        {
+          "title": "FULL EPISODE: Horsemen riding high after Starrcade; Rhodes hints at retirement | WCW, Nov. 28, 1987",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=BxV3Kml7NgE",
+          "youtube_id": "BxV3Kml7NgE",
+          "duration": 5486,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Lex Luger vs. \"Macho Man\" Randy Savage: nWo Monday Nitro, Dec. 22, 1997",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=_iiwmCUdUlE",
+          "youtube_id": "_iiwmCUdUlE",
+          "duration": 570,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Eddie Guerrero vs. Shinjiro Otani: Starrcade 1995",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=p_EytoGzc1g",
+          "youtube_id": "p_EytoGzc1g",
+          "duration": 970,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "AEW Collision Holiday Bash 2026 26-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/aew-collision-holiday-bash-2026-26-12-26/AEW%20Collision%20Holiday%20Bash%202026%2026-12-26.mp4",
+          "duration": 6562,
+          "source": "Internet Archive",
+          "source_channel": "AEW Collision Holiday Bash 2026 26-12-26"
         }
       ]
     }

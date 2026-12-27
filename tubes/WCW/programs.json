@@ -8,32 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "WCW Monday Nitro Pre-Show - Minneapolis, MN - 4 13 98",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Minneapolis%2C%20MN%20-%204_13_98.mp4",
-          "duration": 3202,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
-          "title": "FULL MATCH: \"Macho Man\" Randy Savage vs. Lex Luger | WCW World Title Match: WCW Nitro, Dec. 4, 1995",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=698P02lEoK8",
-          "youtube_id": "698P02lEoK8",
-          "duration": 1059,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: \"Macho Man\" Randy Savage vs. Ric Flair: WCW Great American Bash 1995",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=cdx672qkWfU",
-          "youtube_id": "cdx672qkWfU",
-          "duration": 1136,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Hulk Hogan, Randy Savage and more compete in HUGE Battle Royal: WCW Thunder, May 3, 2000",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=IZFmZAiItTA",
@@ -755,6 +729,31 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.08.17.97.VHSRip.x264-o77XWT.mp4",
           "duration": 1393,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "FULL EPISODE: Horsemen riding high after Starrcade; Rhodes hints at retirement | WCW, Nov. 28, 1987",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=BxV3Kml7NgE",
+          "youtube_id": "BxV3Kml7NgE",
+          "duration": 5486,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW.Worldwide.08.24.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.08.24.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2581,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.08.31.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.08.31.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 1759,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

@@ -167,24 +167,6 @@
           "playback_verified_run": 45733706339
         },
         {
-          "title": "[ Full Match ] Vikingo vs Nick Wayne | DEFY Wrestling - Air Raid (12/17/22)",
-          "episode": "DEFY Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=97uhgTW477A",
-          "youtube_id": "97uhgTW477A",
-          "duration": 1071,
-          "source": "YouTube",
-          "source_channel": "DEFY Wrestling"
-        },
-        {
-          "title": "[ Full Match ] SCU vs Myers, Schaff, Swerve | DEFY Wrestling - Never Dies (01/19/19)",
-          "episode": "DEFY Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=KhqExFC9wgA",
-          "youtube_id": "KhqExFC9wgA",
-          "duration": 1340,
-          "source": "YouTube",
-          "source_channel": "DEFY Wrestling"
-        },
-        {
           "title": "[ 5 Free Matches ] DEFY Holiday Special | DEFY Wrestling (12/15/24)",
           "episode": "DEFY Wrestling · official programming",
           "url": "https://www.youtube.com/watch?v=NWzl7ikwu_4",
@@ -818,6 +800,24 @@
           "url": "https://www.youtube.com/watch?v=rrlYM8eIRGs",
           "youtube_id": "rrlYM8eIRGs",
           "duration": 712,
+          "source": "YouTube",
+          "source_channel": "DEFY Wrestling"
+        },
+        {
+          "title": "[ Full Match ] Marina Shafir vs Shoko Nakajima | DEFY Wrestling - Triangler DTD (11/10/24)",
+          "episode": "DEFY Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=woyyunjI3Jg",
+          "youtube_id": "woyyunjI3Jg",
+          "duration": 982,
+          "source": "YouTube",
+          "source_channel": "DEFY Wrestling"
+        },
+        {
+          "title": "[ Full Match ] Jeff Cobb vs Jacob Fatu | DEFY Wrestling - Marauders (10/29/21)",
+          "episode": "DEFY Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=ZcXosUhtQh0",
+          "youtube_id": "ZcXosUhtQh0",
+          "duration": 982,
           "source": "YouTube",
           "source_channel": "DEFY Wrestling"
         }

@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   publish:
-    name: Upload v1.11 APK to GitHub Releases
+    name: Upload v1.13 APK to GitHub Releases
     runs-on: ubuntu-latest
     steps:
       - name: Download the Android APK
@@ -19,12 +19,17 @@ jobs:
         run: |
           set -euo pipefail
           curl --fail --location --retry 3 --retry-delay 3 \
-            --output baked-live-1.11.apk \
-            'https://grindhouse.b-cdn.net/baked-live-1.11.apk'
-          test "$(stat -c%s baked-live-1.11.apk)" -gt 100000
-          unzip -tqq baked-live-1.11.apk
-          unzip -Z -1 baked-live-1.11.apk | grep -qx 'AndroidManifest.xml'
-          sha256sum baked-live-1.11.apk | tee SHA256SUMS.txt
+            --output baked-live-1.13.apk \
+            'https://grindhouse.b-cdn.net/baked.apk'
+          test "$(stat -c%s baked-live-1.13.apk)" -gt 100000
+          unzip -tqq baked-live-1.13.apk
+          unzip -Z -1 baked-live-1.13.apk | grep -qx 'AndroidManifest.xml'
+          printf '%s  %s\n' 'ef47698e62af1c62516f42fd0a1ef4c5a9053f160aa773982397e05e94b2651c' baked-live-1.13.apk > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          apksigner="$(find "$ANDROID_HOME/build-tools" -maxdepth 2 -type f -name apksigner | sort -V | tail -n 1)"
+          test -n "$apksigner"
+          "$apksigner" verify --print-certs baked-live-1.13.apk | tee verification.txt
+          grep -Fqx 'Signer #1 certificate SHA-256 digest: 7857904d549ce513374f3bd8473079383e081b8227df734d0486ad82415011c6' verification.txt
 
       - name: Create or update GitHub release
         shell: bash
@@ -34,14 +39,17 @@ jobs:
         run: |
           set -euo pipefail
           cat > RELEASE_NOTES.md <<'EOF'
-          # Baked Live v1.11 for Android
+          # Baked Live v1.13 for Android
 
           **Created by keatingfish.**
 
           Baked Live is an Android application for Android phones, Android tablets,
           Android TV, and Google TV.
 
-          Download **baked-live-1.11.apk** from the Assets section below.
+          Download **baked-live-1.13.apk** from the Assets section below.
+
+          Package: `com.unofficial.bakedtv.full` · Version: `1.13-full` · Build: `113`.
+          Mirrored unchanged from the provided CDN; the APK checksum and signing certificate are verified before publishing.
 
           For installation instructions, TV remote controls, casting, and chat:
           https://github.com/buttocks/bakednetwork/blob/main/android/README.md
@@ -52,11 +60,12 @@ jobs:
           This release contains the Android APK. Browser-based companion
           features on computers do not mean a desktop application is available.
           EOF
-          if gh release view v1.11 >/dev/null 2>&1; then
-            gh release upload v1.11 baked-live-1.11.apk SHA256SUMS.txt --clobber
+          if gh release view v1.13 >/dev/null 2>&1; then
+            echo 'Release v1.13 already exists; refusing to overwrite its assets.' >&2
+            exit 1
           else
-            gh release create v1.11 baked-live-1.11.apk SHA256SUMS.txt \
+            gh release create v1.13 baked-live-1.13.apk SHA256SUMS.txt \
               --target "${GITHUB_SHA}" \
-              --latest --title 'Baked Live v1.11 (Android)' \
+              --latest --title 'Baked Live v1.13 (Android)' \
               --notes-file RELEASE_NOTES.md
           fi

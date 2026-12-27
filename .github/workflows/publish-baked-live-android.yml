@@ -28,8 +28,9 @@ jobs:
           sha256sum -c SHA256SUMS.txt
           apksigner="$(find "$ANDROID_HOME/build-tools" -maxdepth 2 -type f -name apksigner | sort -V | tail -n 1)"
           test -n "$apksigner"
-          "$apksigner" verify --print-certs baked-live-1.13.apk | tee verification.txt
-          grep -Fqx 'Signer #1 certificate SHA-256 digest: 7857904d549ce513374f3bd8473079383e081b8227df734d0486ad82415011c6' verification.txt
+          "$apksigner" verify --verbose --print-certs baked-live-1.13.apk | tee verification.txt
+          grep -Fqx 'Verified using v2 scheme (APK Signature Scheme v2): true' verification.txt
+          grep -Fqx 'V2 Signer: certificate SHA-256 digest: 7857904d549ce513374f3bd8473079383e081b8227df734d0486ad82415011c6' verification.txt
 
       - name: Create or update GitHub release
         shell: bash

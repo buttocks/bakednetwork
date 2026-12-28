@@ -297,22 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "NJPW World Tag League 2026 Day 2 24-11-26",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-2-24-11-26/NJPW%20World%20Tag%20League%202026%20Day%202%2024-11-26.mp4",
-          "duration": 7609,
-          "source": "Internet Archive",
-          "source_channel": "NJPW World Tag League 2026 Day 2 24-11-26"
-        },
-        {
-          "title": "NJPW World Tag League 2026 Day 1 23-11-26",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/njpw-world-tag-league-2026-day-1-23-11-26/NJPW%20World%20Tag%20League%202026%20Day%201%2023-11-26.mp4",
-          "duration": 10000,
-          "source": "Internet Archive",
-          "source_channel": "NJPW World Tag League 2026 Day 1 23-11-26"
-        },
-        {
           "title": "WWF Survivor Series 1993",
           "episode": "Archived match",
           "url": "https://archive.org/download/wwf-survivor-series-1993/WWF%20Survivor%20Series%201993.mp4",
@@ -1092,6 +1076,24 @@
           "duration": 970,
           "source": "YouTube",
           "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Queen Aminata vs Lena Kross - TBS Championship | AEW Worlds End 2026 Buy In",
+          "episode": "All Elite Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=S_Z-872-UAw",
+          "youtube_id": "S_Z-872-UAw",
+          "duration": 837,
+          "source": "YouTube",
+          "source_channel": "All Elite Wrestling"
+        },
+        {
+          "title": "FULL MATCH: Megan Bayne vs Thunder Rosa | AEW Worlds End 2026 Buy In",
+          "episode": "All Elite Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=v2DCvUrHnpo",
+          "youtube_id": "v2DCvUrHnpo",
+          "duration": 678,
+          "source": "YouTube",
+          "source_channel": "All Elite Wrestling"
         }
       ]
     }

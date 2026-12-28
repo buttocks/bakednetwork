@@ -8,23 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "WCW Monday Nitro Pre-Show - Salt Lake City, UT - 7 20 98",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Salt%20Lake%20City%2C%20UT%20-%207_20_98.mp4",
-          "duration": 1409,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
-          "title": "FULL MATCH: Randy Savage joins The nWo: WCW SuperBrawl VII",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=7z0zRZD5l2A",
-          "youtube_id": "7z0zRZD5l2A",
-          "duration": 1194,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Ric Flair vs. Rick Rude | WCW International World Championship Match: Fall Brawl 1993",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=Evsp0N8i3-M",
@@ -753,6 +736,22 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.09.14.97.VHSRip.x264-o77XWT.mp4",
           "duration": 2563,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.09.21.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.09.21.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2592,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.09.28.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.09.28.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2595,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

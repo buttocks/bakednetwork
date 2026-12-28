@@ -8,24 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "WWE Money In The Bank 2025 - Becky Lynch vs Lyra Valkyria (Last Chance Match, WWE Women's Intercontinental Championship)",
-          "episode": "WWE Money in the Bank 2025",
-          "url": "https://www.dailymotion.com/video/xa4tn74",
-          "dailymotion_id": "xa4tn74",
-          "duration": 1613,
-          "source": "Dailymotion",
-          "source_channel": "Wrestling Eternity"
-        },
-        {
-          "title": "WWE Saturday Night's Main Event XL - Goldberg vs Gunther (World Heavyweight Championship)",
-          "episode": "WWE Saturday Night’s Main Event XL",
-          "url": "https://www.dailymotion.com/video/xa738g8",
-          "dailymotion_id": "xa738g8",
-          "duration": 1476,
-          "source": "Dailymotion",
-          "source_channel": "Wrestling Eternity"
-        },
-        {
           "title": "NXT Takeover : Respect 2015 - Sasha Banks vs Bayley (30-minute Iron Man Match, NXT Women's Championship)",
           "episode": "NXT Takeover: Respect 2015",
           "url": "https://www.dailymotion.com/video/x9njvks",
@@ -1020,6 +1002,24 @@
           "duration": 8667,
           "source": "Internet Archive",
           "source_channel": "Video Capture Aew.... Collision December 26 2026 2026 12 27 06 47 36"
+        },
+        {
+          "title": "FULL MATCH: Queen Aminata vs Lena Kross - TBS Championship | AEW Worlds End 2026 Buy In",
+          "episode": "All Elite Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=S_Z-872-UAw",
+          "youtube_id": "S_Z-872-UAw",
+          "duration": 837,
+          "source": "YouTube",
+          "source_channel": "All Elite Wrestling"
+        },
+        {
+          "title": "FULL MATCH: Megan Bayne vs Thunder Rosa | AEW Worlds End 2026 Buy In",
+          "episode": "All Elite Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=v2DCvUrHnpo",
+          "youtube_id": "v2DCvUrHnpo",
+          "duration": 678,
+          "source": "YouTube",
+          "source_channel": "All Elite Wrestling"
         }
       ]
     }

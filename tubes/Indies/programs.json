@@ -167,22 +167,6 @@
           "playback_verified_run": 45733706339
         },
         {
-          "title": "2005 11 18 CHIKARA - True Stories",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/2005-11-18-chikara-true-stories/2005_11_18_CHIKARA_-_True_Stories.mp4",
-          "duration": 8459,
-          "source": "Internet Archive",
-          "source_channel": "2005.11.18 CHIKARA True Stories"
-        },
-        {
-          "title": "2005 11 13 CHIKARA - Running In The Red",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/2005-11-13-chikara-running-in-the-red/2005_11_13_CHIKARA_-_Running_In_The_Red.mp4",
-          "duration": 11962,
-          "source": "Internet Archive",
-          "source_channel": "2005.11.13 CHIKARA Running In The Red"
-        },
-        {
           "title": "2005 10 30 CHIKARA - Extra Credit",
           "episode": "Archived match",
           "url": "https://archive.org/download/2005-10-30-chikara-extra-credit/2005_10_30_CHIKARA_-_Extra_Credit.mp4",
@@ -819,6 +803,24 @@
           "url": "https://www.youtube.com/watch?v=XxvIYlc1bYY",
           "youtube_id": "XxvIYlc1bYY",
           "duration": 1506,
+          "source": "YouTube",
+          "source_channel": "DEFY Wrestling"
+        },
+        {
+          "title": "[ Full Match ] Swerve Strickland vs MVP | DEFY Wrestling - Requiem (06/09/18)",
+          "episode": "DEFY Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=uxOCR9EyqEY",
+          "youtube_id": "uxOCR9EyqEY",
+          "duration": 1376,
+          "source": "YouTube",
+          "source_channel": "DEFY Wrestling"
+        },
+        {
+          "title": "[ Full Match ] Artemis Spencer vs Mark Haskins | DEFY Wrestling - For the Glory (07/19/23)",
+          "episode": "DEFY Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=JKUn0e2oU6A",
+          "youtube_id": "JKUn0e2oU6A",
+          "duration": 1271,
           "source": "YouTube",
           "source_channel": "DEFY Wrestling"
         }

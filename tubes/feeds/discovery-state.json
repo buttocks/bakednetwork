@@ -2,7 +2,7 @@
   "schema": 1,
   "channels": {
     "luchatube/lucha": {
-      "archive_cursor": 0,
+      "archive_cursor": 1,
       "seen": [
         "https://archive.org/download/approved_match_picks_06_2025/%2806.01%29%20%7BAJPW%7D%20Dan%20Tamura%20vs.%20Seiki%20Yoshioka%20%5BAJPW%20World%20Tag%20Team%20Title%5D%20%28Super%20Power%20Series%202025%29.ia.mp4",
         "https://archive.org/download/approved_match_picks_06_2025/%2806.01%29%20%7BAJPW%7D%20Dan%20Tamura%20vs.%20Seiki%20Yoshioka%20%5BAJPW%20World%20Tag%20Team%20Title%5D%20%28Super%20Power%20Series%202025%29.mp4",
@@ -59,11 +59,11 @@
         "https://www.youtube.com/watch?v=y2tumtp4m8I",
         "https://www.youtube.com/watch?v=7uaXMNpGzBs"
       ],
-      "last_scan": "2026-12-29T12:37:29.654351+00:00",
+      "last_scan": "2026-12-29T22:14:49.797702+00:00",
       "last_added": "2026-12-26T11:00:17.220022+00:00"
     },
     "NJPW/classics": {
-      "archive_cursor": 0,
+      "archive_cursor": 1,
       "seen": [
         "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.01.01c-NJPW-Riki%20Choshu%20VS%20Animal%20Hamaguchi.mp4",
         "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.01.01d-NJPW-WWF%20Jr.%20Heavyweight%20Throne%20Decisive%20Battle-Tiger%20Mask%20VS%20Dynamite%20Kid.mp4",
@@ -219,13 +219,14 @@
         "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.06.11b-NJPW-NWA%20World%20Jr.%20Heavyweight%20Championship-Les%20Thornton%20%28C-V11%29%20VS%20Tiger%20Mask.mp4",
         "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.06.11c-NJPW-Tatsumi%20Fujinami%20VS%20Perro%20Aguayo.mp4",
         "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.06.11d-NJPW-Hulk%20Hogan%20%26%20Seiji%20Sakaguchi%20VS%20Abdullah%20the%20Butcher%20%26%20Bad%20News%20Allen.mp4",
-        "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.06.18b-NJPW-Tatsumi%20Fujinami%27s%20Heavyweight%20Trial%20of%20Ten%20Games-The%204th%20Bullet-Tatsumi%20Fujinami%20VS%20El%20Canek.mp4"
+        "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.06.18b-NJPW-Tatsumi%20Fujinami%27s%20Heavyweight%20Trial%20of%20Ten%20Games-The%204th%20Bullet-Tatsumi%20Fujinami%20VS%20El%20Canek.mp4",
+        "https://archive.org/download/njpw-world-pro-wrestling-1982-2-1983-60fps/1982.06.18c-NJPW-WWF%20Jr.%20Heavyweight%20Championship-Tiger%20Mask%20%28C-V1%29%20VS%20Ultraman.mp4"
       ],
-      "last_scan": "2026-12-29T12:37:32.545184+00:00",
-      "last_added": "2026-12-28T13:12:55.778669+00:00"
+      "last_scan": "2026-12-29T22:14:54.984385+00:00",
+      "last_added": "2026-12-29T22:14:54.984352+00:00"
     },
     "NJPW/events": {
-      "archive_cursor": 0,
+      "archive_cursor": 1,
       "seen": [
         "https://archive.org/download/njpw-g-1-climax-35-final-17-08-25/NJPW%20G1%20Climax%2035%20Final%2017-08-25.mp4",
         "https://archive.org/download/njpw-g-1-climax-36-day-19-16-08-26/NJPW%20G1%20Climax%2036%20Day%2019%2016-08-26.mp4",
@@ -315,7 +316,7 @@
         "https://www.youtube.com/watch?v=faQCM4SdowM",
         "https://archive.org/download/njpw-road-to-tokyo-dome-2026-day-3-21-12-26/NJPW%20Road%20To%20Tokyo%20Dome%202026%20Day%203%2021-12-26.mp4"
       ],
-      "last_scan": "2026-12-29T12:37:33.460865+00:00",
+      "last_scan": "2026-12-29T22:15:02.477886+00:00",
       "last_added": "2026-12-23T21:22:06.053631+00:00"
     },
     "WCW/wcw": {
@@ -546,10 +547,13 @@
         "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.10.05.97.VHSRip.x264-o77XWT.mp4",
         "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.10.12.97.VHSRip.x264-o77XWT.mp4",
         "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.10.19.97.VHSRip.x264-o77XWT.mp4",
-        "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.10.26.97.VHSRip.x264-o77XWT.mp4"
+        "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.10.26.97.VHSRip.x264-o77XWT.mp4",
+        "https://www.youtube.com/watch?v=jPXgjM1ZxT8",
+        "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.11.02.97.VHSRip.x264-o77XWT.mp4",
+        "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.11.09.97.VHSRip.x264-o77XWT.mp4"
       ],
-      "last_added": "2026-12-29T12:37:38.584732+00:00",
-      "last_scan": "2026-12-29T12:37:38.584767+00:00"
+      "last_added": "2026-12-29T22:15:14.142639+00:00",
+      "last_scan": "2026-12-29T22:15:14.142673+00:00"
     },
     "WWE-WWF/wwf-wwe": {
       "archive_cursor": 0,
@@ -601,7 +605,7 @@
         "https://archive.org/download/wwf-attitude-ps-1-overpowered-career-mode-longplay/WWF%20Attitude%20%28PS1%29%20-%20Overpowered%20Career%20Mode%20Longplay.mp4"
       ],
       "last_added": "2026-12-25T21:20:49.813362+00:00",
-      "last_scan": "2026-12-29T12:37:25.687649+00:00"
+      "last_scan": "2026-12-29T22:14:34.790838+00:00"
     },
     "RetroWrestling/retro": {
       "archive_cursor": 0,
@@ -625,7 +629,7 @@
         "https://www.youtube.com/watch?v=aINnXZ85lTE"
       ],
       "last_added": "2026-11-25T01:59:30.060167+00:00",
-      "last_scan": "2026-12-29T12:37:41.553966+00:00"
+      "last_scan": "2026-12-29T22:15:22.983272+00:00"
     },
     "WrestleTube/wrestling": {
       "archive_cursor": 0,
@@ -833,7 +837,7 @@
         "https://www.youtube.com/watch?v=xBoiZ1NxmiM"
       ],
       "last_added": "2026-12-29T00:38:49.663052+00:00",
-      "last_scan": "2026-12-29T12:37:45.211955+00:00"
+      "last_scan": "2026-12-29T22:15:30.187891+00:00"
     },
     "NWA-TNA/nwa-tna": {
       "archive_cursor": 0,
@@ -872,7 +876,7 @@
         "https://www.youtube.com/watch?v=xBoiZ1NxmiM"
       ],
       "last_added": "2026-12-29T00:38:50.668310+00:00",
-      "last_scan": "2026-12-29T12:37:47.012551+00:00"
+      "last_scan": "2026-12-29T22:15:35.836077+00:00"
     },
     "DDT/ddt": {
       "archive_cursor": 0,
@@ -885,7 +889,7 @@
         "https://www.youtube.com/watch?v=VbA2je5uS2o",
         "https://www.youtube.com/watch?v=siq_HT3s_I0"
       ],
-      "last_scan": "2026-12-29T12:37:51.051500+00:00",
+      "last_scan": "2026-12-29T22:15:40.903029+00:00",
       "last_added": "2026-12-25T11:35:00.094161+00:00"
     },
     "AJPW/ajpw": {
@@ -911,7 +915,7 @@
         "https://archive.org/download/ajpw-2012.12.07/AJPW%202012.12.07.mp4"
       ],
       "last_added": "2026-12-24T11:32:03.472124+00:00",
-      "last_scan": "2026-12-29T12:37:55.188839+00:00"
+      "last_scan": "2026-12-29T22:15:51.654689+00:00"
     },
     "NOAH/noah": {
       "archive_cursor": 0,
@@ -933,7 +937,7 @@
         "https://www.youtube.com/watch?v=KbPomXI9XQw",
         "https://www.youtube.com/watch?v=lMDDOmGiJKY"
       ],
-      "last_scan": "2026-12-29T12:38:05.139012+00:00",
+      "last_scan": "2026-12-29T22:16:10.200085+00:00",
       "last_added": "2026-12-29T12:38:05.138983+00:00"
     },
     "DragonGate/dg": {
@@ -971,7 +975,7 @@
         "https://www.youtube.com/watch?v=onHUKHXVA04",
         "https://archive.org/download/toryumon-2003.07.06-13/Toryumon%20-%202003.07.06%2B13.mp4"
       ],
-      "last_scan": "2026-12-29T12:38:14.471992+00:00",
+      "last_scan": "2026-12-29T22:16:24.865365+00:00",
       "last_added": "2026-12-28T13:13:42.774992+00:00"
     },
     "Joshi/joshi": {
@@ -990,7 +994,7 @@
         "https://www.youtube.com/watch?v=0enO2b9-YvA"
       ],
       "last_added": "2026-12-29T12:38:28.989920+00:00",
-      "last_scan": "2026-12-29T12:38:28.989944+00:00"
+      "last_scan": "2026-12-29T22:16:42.881349+00:00"
     },
     "Puro/puro": {
       "archive_cursor": 0,
@@ -1045,13 +1049,14 @@
         "https://www.youtube.com/watch?v=9imbwVVysUk",
         "https://www.youtube.com/watch?v=onHUKHXVA04",
         "https://www.youtube.com/watch?v=lMDDOmGiJKY",
-        "https://www.youtube.com/watch?v=KbPomXI9XQw"
+        "https://www.youtube.com/watch?v=KbPomXI9XQw",
+        "https://www.youtube.com/watch?v=m__mdQ6pxmI"
       ],
-      "last_added": "2026-12-29T12:38:33.943954+00:00",
-      "last_scan": "2026-12-29T12:38:33.943979+00:00"
+      "last_added": "2026-12-29T22:16:55.630661+00:00",
+      "last_scan": "2026-12-29T22:16:55.630690+00:00"
     },
     "NJPW/secondary/NJPWALT/njpwalt": {
-      "archive_cursor": 4,
+      "archive_cursor": 5,
       "seen": [
         "https://www.youtube.com/watch?v=3Tuy-dsmheY",
         "https://www.youtube.com/watch?v=BYh7goWhN7w",
@@ -1097,7 +1102,7 @@
         "https://archive.org/download/njpw-road-to-tokyo-dome-2026-day-3-21-12-26/NJPW%20Road%20To%20Tokyo%20Dome%202026%20Day%203%2021-12-26.mp4"
       ],
       "last_added": "2026-12-23T21:22:49.566549+00:00",
-      "last_scan": "2026-12-29T12:38:40.766346+00:00"
+      "last_scan": "2026-12-29T22:17:00.675564+00:00"
     },
     "DragonGate/secondary/DGalt/dgalt": {
       "archive_cursor": 0,
@@ -1134,7 +1139,7 @@
         "https://www.youtube.com/watch?v=onHUKHXVA04",
         "https://archive.org/download/toryumon-2003.07.06-13/Toryumon%20-%202003.07.06%2B13.mp4"
       ],
-      "last_scan": "2026-12-29T12:38:42.530593+00:00",
+      "last_scan": "2026-12-29T22:17:12.386786+00:00",
       "last_added": "2026-12-28T13:14:05.960001+00:00"
     },
     "Joshi/secondary/joshi2/joshi2": {
@@ -1153,7 +1158,7 @@
         "https://www.youtube.com/watch?v=0enO2b9-YvA"
       ],
       "last_added": "2026-12-29T12:38:45.287115+00:00",
-      "last_scan": "2026-12-29T12:38:45.287142+00:00"
+      "last_scan": "2026-12-29T22:17:25.040270+00:00"
     },
     "Indies/indies": {
       "archive_cursor": 0,
@@ -1210,15 +1215,17 @@
         "https://www.youtube.com/watch?v=NWzl7ikwu_4",
         "https://www.youtube.com/watch?v=Brx1sSdfwy4",
         "https://www.youtube.com/watch?v=kzEIHgR7MNQ",
-        "https://www.youtube.com/watch?v=XxvIYlc1bYY"
+        "https://www.youtube.com/watch?v=XxvIYlc1bYY",
+        "https://www.youtube.com/watch?v=uxOCR9EyqEY",
+        "https://www.youtube.com/watch?v=JKUn0e2oU6A"
       ],
-      "last_scan": "2026-12-29T12:38:51.376824+00:00",
-      "last_added": "2026-12-29T12:38:51.376799+00:00"
+      "last_scan": "2026-12-29T22:17:41.403433+00:00",
+      "last_added": "2026-12-29T22:17:41.403403+00:00"
     },
     "Shoot/shoot": {
       "archive_cursor": 0,
       "seen": [],
-      "last_scan": "2026-12-29T12:39:08.327513+00:00"
+      "last_scan": "2026-12-29T22:18:06.119745+00:00"
     },
     "Boxing/boxing": {
       "archive_cursor": 0,
@@ -1243,7 +1250,7 @@
         "https://www.youtube.com/watch?v=3ccmqCSIMRQ"
       ],
       "last_added": "2026-12-19T10:10:58.044743+00:00",
-      "last_scan": "2026-12-29T12:39:21.982943+00:00"
+      "last_scan": "2026-12-29T22:18:21.367831+00:00"
     },
     "Rizin/rizin": {
       "archive_cursor": 0,
@@ -1264,7 +1271,7 @@
         "https://www.youtube.com/watch?v=zA48TysLDB4",
         "https://www.youtube.com/watch?v=TMcI0h0z8ss"
       ],
-      "last_scan": "2026-12-29T12:39:25.350019+00:00",
+      "last_scan": "2026-12-29T22:18:27.176318+00:00",
       "last_added": "2026-12-29T00:40:02.870138+00:00"
     },
     "Sumo/sumo": {
@@ -1312,7 +1319,7 @@
         "https://archive.org/download/kyushuBasho24-D7/Grand%20Sumo%20Highlights-Day%207%20of%20the%20November%202024%20Tournament.mp4"
       ],
       "last_added": "2026-11-26T03:31:22.156962+00:00",
-      "last_scan": "2026-12-29T12:39:33.131393+00:00"
+      "last_scan": "2026-12-29T22:18:48.426930+00:00"
     },
     "WID/wid": {
       "archive_cursor": 0,
@@ -1418,7 +1425,7 @@
         "https://www.youtube.com/watch?v=xBoiZ1NxmiM"
       ],
       "last_added": "2026-12-29T00:40:11.610481+00:00",
-      "last_scan": "2026-12-29T12:39:40.073187+00:00"
+      "last_scan": "2026-12-29T22:19:02.077323+00:00"
     },
     "WrestleTube/secondary/wrestling2/wrestling2": {
       "archive_cursor": 0,
@@ -1446,7 +1453,7 @@
         "https://www.youtube.com/watch?v=dAP5Z68P7J8",
         "https://www.youtube.com/watch?v=xBoiZ1NxmiM"
       ],
-      "last_scan": "2026-12-29T12:39:42.593543+00:00",
+      "last_scan": "2026-12-29T22:19:03.737387+00:00",
       "last_added": "2026-12-29T00:40:12.091597+00:00"
     },
     "WrestleTube/secondary/wrestling3/wrestling3": {
@@ -1477,10 +1484,11 @@
         "https://www.youtube.com/watch?v=_iiwmCUdUlE",
         "https://www.youtube.com/watch?v=BxV3Kml7NgE",
         "https://www.youtube.com/watch?v=FChUOtrr0cI",
-        "https://www.youtube.com/watch?v=RIhLzZEanKQ"
+        "https://www.youtube.com/watch?v=RIhLzZEanKQ",
+        "https://www.youtube.com/watch?v=jPXgjM1ZxT8"
       ],
-      "last_scan": "2026-12-29T12:39:44.665947+00:00",
-      "last_added": "2026-12-29T00:40:12.632595+00:00"
+      "last_scan": "2026-12-29T22:19:08.916485+00:00",
+      "last_added": "2026-12-29T22:19:08.916457+00:00"
     },
     "WrestleTube/secondary/Wrestling4/wrestling4": {
       "archive_cursor": 0,
@@ -1493,7 +1501,7 @@
         "https://www.youtube.com/watch?v=67k_UxFMzyM"
       ],
       "last_added": "2026-12-17T20:38:28.978388+00:00",
-      "last_scan": "2026-12-29T12:39:50.148542+00:00"
+      "last_scan": "2026-12-29T22:19:23.594711+00:00"
     },
     "WrestleTube/secondary/wrestling5/wrestling5": {
       "archive_cursor": 0,
@@ -1575,7 +1583,7 @@
         "https://www.youtube.com/watch?v=xBoiZ1NxmiM"
       ],
       "last_added": "2026-12-29T00:40:18.816466+00:00",
-      "last_scan": "2026-12-29T12:39:51.948335+00:00"
+      "last_scan": "2026-12-29T22:19:28.142934+00:00"
     },
     "MTV/mtv": {
       "archive_cursor": 0,
@@ -1588,7 +1596,7 @@
         "https://archive.org/download/20220118-054601/20220118_054601.mp4",
         "https://archive.org/download/britney-spears-im-a-slave-4-u-live-performance-at-the-2001-mtv-vmas/Britney%20Spears%20_I%27m%20A%20Slave%204%20U_%20Live%20Performance%20at%20the%202001%20MTV%20VMAs.mp4"
       ],
-      "last_scan": "2026-12-29T12:40:21.777463+00:00",
+      "last_scan": "2026-12-29T22:19:55.122524+00:00",
       "last_added": "2026-12-22T21:32:03.170288+00:00"
     },
     "NWA-TNA/nwa-tna-early": {
@@ -1624,7 +1632,7 @@
     "ROH/roh": {
       "archive_cursor": 0,
       "seen": [],
-      "last_scan": "2026-12-29T12:40:21.786860+00:00"
+      "last_scan": "2026-12-29T22:19:55.131934+00:00"
     }
   },
   "next_channel": 0

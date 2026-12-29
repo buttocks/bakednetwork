@@ -8,32 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL MATCH: Creative Control vs. Bret Hart & Goldberg | WCW World Tag Team Title Match: WCW Thunder",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=IWM0unFgBaY",
-          "youtube_id": "IWM0unFgBaY",
-          "duration": 438,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Chamber of Horrors Match: WCW Halloween Havoc 1991",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=tsfMUobQTkQ",
-          "youtube_id": "tsfMUobQTkQ",
-          "duration": 1178,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "WCW Monday Nitro Promo Shoot - Rapid City, SD - 8 10 98",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Promo%20Shoot%20-%20Rapid%20City%2C%20SD%20-%208_10_98.mp4",
-          "duration": 505,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
           "title": "WCW Monday Nitro Spring Break Pre-Show - Panama City, FL - 3 22 99",
           "episode": "Archived match",
           "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Spring%20Break%20Pre-Show%20-%20Panama%20City%2C%20FL%20-%203_22_99.mp4",
@@ -752,6 +726,31 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.10.26.97.VHSRip.x264-o77XWT.mp4",
           "duration": 2436,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "FULL MATCH: Road Warriors vs. Lex Luger & Sting: WCW The Main Event, Dec. 25, 1988",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=jPXgjM1ZxT8",
+          "youtube_id": "jPXgjM1ZxT8",
+          "duration": 811,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW.Worldwide.11.02.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.11.02.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2449,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.11.09.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.11.09.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2430,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

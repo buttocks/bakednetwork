@@ -7,15 +7,6 @@
       "description": "Official wrestling programming",
       "programs": [
         {
-          "title": "【全試合ダイジェスト】秋の両国、GHC6大王座戦！内藤哲也 vs OZAWA、大熱狂のGHCヘビー級選手権！10.25両国大会まとめ！｜10.25両国大会はレッスルユニバースで見逃し配信中！",
-          "episode": "プロレスリング・ノア公式チャンネル · official programming",
-          "url": "https://www.youtube.com/watch?v=YuxEHlyiSGs",
-          "youtube_id": "YuxEHlyiSGs",
-          "duration": 2463,
-          "source": "YouTube",
-          "source_channel": "プロレスリング・ノア公式チャンネル"
-        },
-        {
           "title": "【緊急無料公開】両国直前！煌牙が、清宮・Inamura・OZAWA【方舟御三家】を大糾弾！丸藤 & 拳王 & 煌牙 vs 清宮 &  Inamura & 小柳｜2026.10.20保土ヶ谷",
           "episode": "プロレスリング・ノア公式チャンネル · official programming",
           "url": "https://www.youtube.com/watch?v=kQ93sptarTQ",
@@ -811,6 +802,15 @@
           "url": "https://www.youtube.com/watch?v=KbPomXI9XQw",
           "youtube_id": "KbPomXI9XQw",
           "duration": 4006,
+          "source": "YouTube",
+          "source_channel": "プロレスリング・ノア公式チャンネル"
+        },
+        {
+          "title": "【全試合ダイジェスト】超満員の聖地！内藤哲也 vs 拳王、GHCヘビー！NOAH Jr. GRAND PRIX 2 開幕戦！11.9後楽園まとめ｜11.9後楽園大会はレッスルユニバースで見逃し配信中！",
+          "episode": "プロレスリング・ノア公式チャンネル · official programming",
+          "url": "https://www.youtube.com/watch?v=m__mdQ6pxmI",
+          "youtube_id": "m__mdQ6pxmI",
+          "duration": 2174,
           "source": "YouTube",
           "source_channel": "プロレスリング・ノア公式チャンネル"
         }

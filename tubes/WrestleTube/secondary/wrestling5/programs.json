@@ -7,24 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "FREE FULL EPISODE! Moxley vs KENTA, more! | STRONG Ep 29",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=4pBGFWiPfe4",
-          "youtube_id": "4pBGFWiPfe4",
-          "duration": 3018,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
-        },
-        {
-          "title": "FULL MATCH: WCW Championship Triple Cage WarGames Match: WCW Nitro, Sept. 4, 2000",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=2LOjy17-P38",
-          "youtube_id": "2LOjy17-P38",
-          "duration": 1259,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Sting vs. Rick Rude | King of Cable Semi Final: Clash of the Champions XXI",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=WLtvQYVp9R0",
@@ -812,6 +794,24 @@
           "duration": 678,
           "source": "YouTube",
           "source_channel": "All Elite Wrestling"
+        },
+        {
+          "title": "MONSTER'S BALL: Abyss vs. Bully Ray (FULL MATCH) | TNA Genesis 2012",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=dAP5Z68P7J8",
+          "youtube_id": "dAP5Z68P7J8",
+          "duration": 1289,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "The Hardys vs. The System: TNA World Tag Team Titles (FULL MATCH) | TNA Rebellion 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=xBoiZ1NxmiM",
+          "youtube_id": "xBoiZ1NxmiM",
+          "duration": 912,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
         }
       ]
     }

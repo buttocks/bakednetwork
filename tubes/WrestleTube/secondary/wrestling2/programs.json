@@ -757,6 +757,24 @@
           "duration": 837,
           "source": "YouTube",
           "source_channel": "All Elite Wrestling"
+        },
+        {
+          "title": "MONSTER'S BALL: Abyss vs. Bully Ray (FULL MATCH) | TNA Genesis 2012",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=dAP5Z68P7J8",
+          "youtube_id": "dAP5Z68P7J8",
+          "duration": 1289,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "The Hardys vs. The System: TNA World Tag Team Titles (FULL MATCH) | TNA Rebellion 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=xBoiZ1NxmiM",
+          "youtube_id": "xBoiZ1NxmiM",
+          "duration": 912,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
         }
       ]
     }

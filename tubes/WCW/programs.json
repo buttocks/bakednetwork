@@ -8,31 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL MATCH: Ric Flair vs. Rick Rude | WCW International World Championship Match: Fall Brawl 1993",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=Evsp0N8i3-M",
-          "youtube_id": "Evsp0N8i3-M",
-          "duration": 2173,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "WCW Monday Nitro Pre-Show - San Antonio, TX - 2 2 98",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20San%20Antonio%2C%20TX%20-%202_2_98.mp4",
-          "duration": 510,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
-          "title": "WCW Monday Nitro Pre-Show - San Antonio, TX - 7 27 98",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20San%20Antonio%2C%20TX%20-%207_27_98.mp4",
-          "duration": 2696,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
           "title": "WCW Monday Nitro Pre-Show - Tampa, FL - 2 16 98",
           "episode": "Archived match",
           "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Tampa%2C%20FL%20-%202_16_98.mp4",
@@ -752,6 +727,31 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.09.28.97.VHSRip.x264-o77XWT.mp4",
           "duration": 2595,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "FULL EPISODE: Steiner battles 7 men in one night | WCW Monday Nitro, Feb. 5, 2001",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=RIhLzZEanKQ",
+          "youtube_id": "RIhLzZEanKQ",
+          "duration": 5298,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW.Worldwide.10.05.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.10.05.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2567,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.10.12.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.10.12.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2551,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

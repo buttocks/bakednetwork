@@ -167,23 +167,6 @@
           "playback_verified_run": 45733706339
         },
         {
-          "title": "[ Full Match ] KENTA vs Mark Haskins | DEFY Wrestling - The Splendid & The Vile (08/26/23)",
-          "episode": "DEFY Wrestling · official programming",
-          "url": "https://www.youtube.com/watch?v=4o4NT4ZYgqw",
-          "youtube_id": "4o4NT4ZYgqw",
-          "duration": 1971,
-          "source": "YouTube",
-          "source_channel": "DEFY Wrestling"
-        },
-        {
-          "title": "2005 11 19 CHIKARA - Hors D Ouerves Dynamite",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/2005-11-19-chikara-hors-d-ouerves-dynamite/2005_11_19_CHIKARA_-_Hors_D_Ouerves_Dynamite.mp4",
-          "duration": 6067,
-          "source": "Internet Archive",
-          "source_channel": "2005.11.19 CHIKARA Hors D'Ouerves & Dynamite"
-        },
-        {
           "title": "2005 11 18 CHIKARA - True Stories",
           "episode": "Archived match",
           "url": "https://archive.org/download/2005-11-18-chikara-true-stories/2005_11_18_CHIKARA_-_True_Stories.mp4",
@@ -818,6 +801,24 @@
           "url": "https://www.youtube.com/watch?v=Brx1sSdfwy4",
           "youtube_id": "Brx1sSdfwy4",
           "duration": 1274,
+          "source": "YouTube",
+          "source_channel": "DEFY Wrestling"
+        },
+        {
+          "title": "[ Full Match ] Mustafa Ali vs Judas Icarus | DEFY Wrestling - Seven (02/09/24)",
+          "episode": "DEFY Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=kzEIHgR7MNQ",
+          "youtube_id": "kzEIHgR7MNQ",
+          "duration": 1145,
+          "source": "YouTube",
+          "source_channel": "DEFY Wrestling"
+        },
+        {
+          "title": "[ Full Match ] \"Speedball\" Mike Bailey vs Judas Icarus | DEFY Wrestling - Genesis (10/27/23)",
+          "episode": "DEFY Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=XxvIYlc1bYY",
+          "youtube_id": "XxvIYlc1bYY",
+          "duration": 1506,
           "source": "YouTube",
           "source_channel": "DEFY Wrestling"
         }

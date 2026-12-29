@@ -7,15 +7,6 @@
       "description": "Official wrestling programming",
       "programs": [
         {
-          "title": "【全試合ダイジェスト】超満員の聖地！内藤哲也 vs 拳王、GHCヘビー！NOAH Jr. GRAND PRIX 2 開幕戦！11.9後楽園まとめ｜11.9後楽園大会はレッスルユニバースで見逃し配信中！",
-          "episode": "プロレスリング・ノア公式チャンネル · official programming",
-          "url": "https://www.youtube.com/watch?v=m__mdQ6pxmI",
-          "youtube_id": "m__mdQ6pxmI",
-          "duration": 2174,
-          "source": "YouTube",
-          "source_channel": "プロレスリング・ノア公式チャンネル"
-        },
-        {
           "title": "【全試合ダイジェスト】秋の両国、GHC6大王座戦！内藤哲也 vs OZAWA、大熱狂のGHCヘビー級選手権！10.25両国大会まとめ！｜10.25両国大会はレッスルユニバースで見逃し配信中！",
           "episode": "プロレスリング・ノア公式チャンネル · official programming",
           "url": "https://www.youtube.com/watch?v=YuxEHlyiSGs",
@@ -804,6 +795,24 @@
           "duration": 1476,
           "source": "YouTube",
           "source_channel": "DRAGONGATE"
+        },
+        {
+          "title": "【期間限定無料公開】拳王 vs 中嶋勝彦 金剛を離れた中嶋と拳王が激突！｜2023.5.31 新宿FACE｜12.31横浜BUNTAI直前",
+          "episode": "プロレスリング・ノア公式チャンネル · official programming",
+          "url": "https://www.youtube.com/watch?v=lMDDOmGiJKY",
+          "youtube_id": "lMDDOmGiJKY",
+          "duration": 2950,
+          "source": "YouTube",
+          "source_channel": "プロレスリング・ノア公式チャンネル"
+        },
+        {
+          "title": "【期間限定無料公開】中嶋勝彦 vs 拳王 ダブル選手権試合｜GHCヘビー級＆GHCナショナル｜2021.11.28 代々木第二体育館｜12.31横浜BUNTAI直前",
+          "episode": "プロレスリング・ノア公式チャンネル · official programming",
+          "url": "https://www.youtube.com/watch?v=KbPomXI9XQw",
+          "youtube_id": "KbPomXI9XQw",
+          "duration": 4006,
+          "source": "YouTube",
+          "source_channel": "プロレスリング・ノア公式チャンネル"
         }
       ]
     }

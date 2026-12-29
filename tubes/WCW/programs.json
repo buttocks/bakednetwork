@@ -8,22 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "WCW Monday Nitro Pre-Show - Tampa, FL - 2 16 98",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Pre-Show%20-%20Tampa%2C%20FL%20-%202_16_98.mp4",
-          "duration": 1195,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
-          "title": "WCW Monday Nitro Promo Shoot - Denver, CO - 8 3 98",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Promo%20Shoot%20-%20Denver%2C%20CO%20-%208_3_98.mp4",
-          "duration": 521,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
           "title": "FULL MATCH: Creative Control vs. Bret Hart & Goldberg | WCW World Tag Team Title Match: WCW Thunder",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=IWM0unFgBaY",
@@ -752,6 +736,22 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.10.12.97.VHSRip.x264-o77XWT.mp4",
           "duration": 2551,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.10.19.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.10.19.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2411,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.10.26.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.10.26.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2436,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

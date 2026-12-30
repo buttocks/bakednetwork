@@ -8,31 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "WCW Monday Nitro pre-show - Atlanta, GA - 7 6 98",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20pre-show%20-%20Atlanta%2C%20GA%20-%207_6_98.mp4",
-          "duration": 2745,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
-          "title": "WCW Monday Nitro pre-show - Cincinnati, OH - 3 15 99",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20pre-show%20-%20Cincinnati%2C%20OH%20-%203_15_99.mp4",
-          "duration": 2773,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
-          "title": "FULL EVENT: WCW Starrcade 1994 | Hogan vs. The Butcher; Sting vs. Avalanche",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=d2ROeOWXumQ",
-          "youtube_id": "d2ROeOWXumQ",
-          "duration": 9898,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL EPISODE: Flair was born with a golden spoon; Anderson & Blanchard compete | WCW, Nov. 14, 1987",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=lBMU3K87nTk",
@@ -750,6 +725,31 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.11.23.97.VHSRip.x264-o77XWT.mp4",
           "duration": 2426,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "FULL MATCH: Ricky Steamboat & Shane Douglas vs. Vader & Rick Rude: WCW The Main Event, Jan. 3, 1993",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=9yXnMatkIUs",
+          "youtube_id": "9yXnMatkIUs",
+          "duration": 749,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "WCW.Worldwide.11.30.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.11.30.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2426,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.12.07.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.12.07.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2433,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

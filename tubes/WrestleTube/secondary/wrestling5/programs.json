@@ -7,24 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "FULL EPISODE: Nitro’s best singles matches of 2000 | WCW Monday Nitro, Jan. 1, 2001",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=PORGX9kq_yM",
-          "youtube_id": "PORGX9kq_yM",
-          "duration": 5250,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL EPISODE: Luger is ready for Rhodes at Starrcade | WCW, Oct. 24, 1987",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=6-KS23WCszw",
-          "youtube_id": "6-KS23WCszw",
-          "duration": 4943,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Booker T vs. Scott Steiner | WCW Title Straight Jacket Cage Match: WCW Mayhem 2000",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=h85Ugd13DrI",
@@ -812,6 +794,24 @@
           "duration": 10514,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "FULL MATCH: Ricky Steamboat & Shane Douglas vs. Vader & Rick Rude: WCW The Main Event, Jan. 3, 1993",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=9yXnMatkIUs",
+          "youtube_id": "9yXnMatkIUs",
+          "duration": 749,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Road Warriors vs. Lex Luger & Sting: WCW The Main Event, Dec. 25, 1988",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=jPXgjM1ZxT8",
+          "youtube_id": "jPXgjM1ZxT8",
+          "duration": 811,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

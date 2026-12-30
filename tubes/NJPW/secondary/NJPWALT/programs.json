@@ -7,14 +7,6 @@
       "description": "Alternate independently scheduled wrestling programming",
       "programs": [
         {
-          "title": "NJPW Best Of The Super Junior 33 Day 11",
-          "episode": "Jun 2, 2026",
-          "url": "https://archive.org/download/njpw-best-of-the-super-junior-33-day-11-02-06-26/NJPW%20Best%20Of%20The%20Super%20Junior%2033%20Day%2011%2002-06-26.ia.mp4",
-          "duration": 8596,
-          "source": "Internet Archive",
-          "source_channel": "New Japan Pro-Wrestling"
-        },
-        {
           "title": "NJPW Collision Day 4",
           "episode": "May 28, 2021",
           "url": "https://archive.org/download/njpw-collision-2021-day-4-28-05-21/NJPW%20Collision%202021%20Day%204%2028-05-21.mp4",
@@ -770,6 +762,15 @@
           "duration": 10003,
           "source": "Internet Archive",
           "source_channel": "NJPW Road To Tokyo Dome 2026 Day 3 21-12-26"
+        },
+        {
+          "title": "FREE FULL EPISODE! Philly Cheesesteak Ladder Match! | STRONG on Demand",
+          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
+          "url": "https://www.youtube.com/watch?v=ffUGTly3IRE",
+          "youtube_id": "ffUGTly3IRE",
+          "duration": 3853,
+          "source": "YouTube",
+          "source_channel": "NEW JAPAN PRO-WRESTLING"
         }
       ]
     }

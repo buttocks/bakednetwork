@@ -72,14 +72,6 @@
           "source_channel": "NJPW World Pro-Wrestling"
         },
         {
-          "title": "1998.02.15b-NJPW-Norio Honaga Retirement Ceremony Highlights-Liger, Samurai, Kashin VS Otani, Kanemoto, Takaiwa",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/fighting-spirit-98-hyper-battle-98-and-antonio-inoki-retirement-match-world-pro-wrestling/1998.02.15b-NJPW-Norio%20Honaga%20Retirement%20Ceremony%20Highlights-Liger%2C%20Samurai%2C%20Kashin%20VS%20Otani%2C%20Kanemoto%2C%20Takaiwa.mp4",
-          "duration": 595,
-          "source": "Internet Archive",
-          "source_channel": "NJPW Fighting Spirit '98, Hyper Battle '98 & Antonio Inoki Retirement Match ~ World Pro-Wr"
-        },
-        {
           "title": "FREE MATCH- Cabana & Gresham vs. Archer & Taylor- New Beginning USA 2019",
           "episode": "NEW JAPAN PRO-WRESTLING · official programming",
           "url": "https://www.youtube.com/watch?v=TGojF-OuYtA",
@@ -737,6 +729,15 @@
           "duration": 1086,
           "source": "Internet Archive",
           "source_channel": "NJPW 1982~1983.2 World Pro-Wrestling (60fps)"
+        },
+        {
+          "title": "FREE FULL EPISODE! Philly Cheesesteak Ladder Match! | STRONG on Demand",
+          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
+          "url": "https://www.youtube.com/watch?v=ffUGTly3IRE",
+          "youtube_id": "ffUGTly3IRE",
+          "duration": 3853,
+          "source": "YouTube",
+          "source_channel": "NEW JAPAN PRO-WRESTLING"
         }
       ]
     },
@@ -903,15 +904,6 @@
           "duration": 880,
           "source": "Internet Archive",
           "source_channel": "NJPW 23.9.2012 Destruction 2012"
-        },
-        {
-          "title": "FREE MATCH: Cobb & Taguchi vs. Goto & Romero Lion's Break 2018",
-          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
-          "url": "https://www.youtube.com/watch?v=7ewmsVLwCxA",
-          "youtube_id": "7ewmsVLwCxA",
-          "duration": 1421,
-          "source": "YouTube",
-          "source_channel": "NEW JAPAN PRO-WRESTLING"
         },
         {
           "title": "FREE FULL EPISODE! STRONG Women's 4 Way Match! | STRONG on Demand",
@@ -1502,6 +1494,15 @@
           "duration": 10003,
           "source": "Internet Archive",
           "source_channel": "NJPW Road To Tokyo Dome 2026 Day 3 21-12-26"
+        },
+        {
+          "title": "FREE FULL EPISODE! Philly Cheesesteak Ladder Match! | STRONG on Demand",
+          "episode": "NEW JAPAN PRO-WRESTLING · official programming",
+          "url": "https://www.youtube.com/watch?v=ffUGTly3IRE",
+          "youtube_id": "ffUGTly3IRE",
+          "duration": 3853,
+          "source": "YouTube",
+          "source_channel": "NEW JAPAN PRO-WRESTLING"
         }
       ]
     }

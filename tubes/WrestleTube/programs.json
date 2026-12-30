@@ -17,33 +17,6 @@
           "source_channel": "Wrestling Replay"
         },
         {
-          "title": "Ep 27 Uncharted Territory 000",
-          "episode": "Beyond Wrestling · Uncharted Territory Ep 27",
-          "url": "https://www.dailymotion.com/video/x7om2wd",
-          "dailymotion_id": "x7om2wd",
-          "duration": 2467,
-          "source": "Dailymotion",
-          "source_channel": "Baked Network DM #2"
-        },
-        {
-          "title": "Ep 27 Uncharted Territory 001",
-          "episode": "Beyond Wrestling · Uncharted Territory Ep 27",
-          "url": "https://www.dailymotion.com/video/x7om2wc",
-          "dailymotion_id": "x7om2wc",
-          "duration": 2465,
-          "source": "Dailymotion",
-          "source_channel": "Baked Network DM #2"
-        },
-        {
-          "title": "Ep 27 Uncharted Territory 002",
-          "episode": "Beyond Wrestling · Uncharted Territory Ep 27",
-          "url": "https://www.dailymotion.com/video/x7om2we",
-          "dailymotion_id": "x7om2we",
-          "duration": 2464,
-          "source": "Dailymotion",
-          "source_channel": "Baked Network DM #2"
-        },
-        {
           "title": "Effy's Big Brunch 000",
           "episode": "GCW · Effy's Big Brunch",
           "url": "https://www.dailymotion.com/video/x7wr322",
@@ -1020,6 +993,33 @@
           "duration": 10514,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "FULL MATCH: Ricky Steamboat & Shane Douglas vs. Vader & Rick Rude: WCW The Main Event, Jan. 3, 1993",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=9yXnMatkIUs",
+          "youtube_id": "9yXnMatkIUs",
+          "duration": 749,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Road Warriors vs. Lex Luger & Sting: WCW The Main Event, Dec. 25, 1988",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=jPXgjM1ZxT8",
+          "youtube_id": "jPXgjM1ZxT8",
+          "duration": 811,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EPISODE: Steiner battles 7 men in one night | WCW Monday Nitro, Feb. 5, 2001",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=RIhLzZEanKQ",
+          "youtube_id": "RIhLzZEanKQ",
+          "duration": 5298,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

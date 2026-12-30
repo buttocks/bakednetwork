@@ -297,23 +297,6 @@
           "playback_verified_run": 45737794303
         },
         {
-          "title": "WWF Survivor Series 1990 Countdown Show",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/wwf-survivor-series-1990/WWF%20Survivor%20Series%201990%20Countdown%20Show.mp4",
-          "duration": 1792,
-          "source": "Internet Archive",
-          "source_channel": "WWF Survivor Series 1990"
-        },
-        {
-          "title": "FULL MATCH: Lex Luger vs. Scott Steiner: WCW Thunder, Nov. 5, 1998",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=BxYJfUkwZsI",
-          "youtube_id": "BxYJfUkwZsI",
-          "duration": 549,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Sting vs. Ric Flair: WCW Nitro, Nov. 6, 1995",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=uqoLTM34sts",
@@ -1097,6 +1080,24 @@
           "duration": 10514,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "FULL MATCH: Ricky Steamboat & Shane Douglas vs. Vader & Rick Rude: WCW The Main Event, Jan. 3, 1993",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=9yXnMatkIUs",
+          "youtube_id": "9yXnMatkIUs",
+          "duration": 749,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: Road Warriors vs. Lex Luger & Sting: WCW The Main Event, Dec. 25, 1988",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=jPXgjM1ZxT8",
+          "youtube_id": "jPXgjM1ZxT8",
+          "duration": 811,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

@@ -7,15 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "FULL MATCH: Sting vs. Rick Rude | King of Cable Semi Final: Clash of the Champions XXI",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=WLtvQYVp9R0",
-          "youtube_id": "WLtvQYVp9R0",
-          "duration": 1549,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL EPISODE: Nitro’s best singles matches of 2000 | WCW Monday Nitro, Jan. 1, 2001",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=PORGX9kq_yM",
@@ -810,6 +801,15 @@
           "url": "https://www.youtube.com/watch?v=xBoiZ1NxmiM",
           "youtube_id": "xBoiZ1NxmiM",
           "duration": 912,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "TNA Final Resolution 2007 (FULL EVENT) | Angle vs. Joe, Sting vs. Christian vs. Abyss",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=hB742qZpd1M",
+          "youtube_id": "hB742qZpd1M",
+          "duration": 10514,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
         }

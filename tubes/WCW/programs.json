@@ -8,23 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "WCW Monday Nitro Spring Break Pre-Show - Panama City, FL - 3 22 99",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20Spring%20Break%20Pre-Show%20-%20Panama%20City%2C%20FL%20-%203_22_99.mp4",
-          "duration": 2968,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
-          "title": "FULL MATCH: Sting vs. Lex Luger | Iron Man Tournament Match: Starrcade 1989",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=bGz_0EF2IXM",
-          "youtube_id": "bGz_0EF2IXM",
-          "duration": 815,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "WCW Monday Nitro pre-show - Atlanta, GA - 7 6 98",
           "episode": "Archived match",
           "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20pre-show%20-%20Atlanta%2C%20GA%20-%207_6_98.mp4",
@@ -751,6 +734,22 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.11.09.97.VHSRip.x264-o77XWT.mp4",
           "duration": 2430,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.11.16.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.11.16.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2416,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.11.23.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.11.23.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2426,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

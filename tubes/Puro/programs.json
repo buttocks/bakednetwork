@@ -7,15 +7,6 @@
       "description": "Official wrestling programming",
       "programs": [
         {
-          "title": "【緊急無料公開】両国直前！煌牙が、清宮・Inamura・OZAWA【方舟御三家】を大糾弾！丸藤 & 拳王 & 煌牙 vs 清宮 &  Inamura & 小柳｜2026.10.20保土ヶ谷",
-          "episode": "プロレスリング・ノア公式チャンネル · official programming",
-          "url": "https://www.youtube.com/watch?v=kQ93sptarTQ",
-          "youtube_id": "kQ93sptarTQ",
-          "duration": 1018,
-          "source": "YouTube",
-          "source_channel": "プロレスリング・ノア公式チャンネル"
-        },
-        {
           "title": "【全試合ダイジェスト】いざ、秋の両国決戦へ！GHC6大王座の前哨戦！拳王vsマサ北宮、ランバージャックデスマッチ！10.15後楽園大会まとめ！｜10.15後楽園大会はレッスルユニバースで見逃し配信中！",
           "episode": "プロレスリング・ノア公式チャンネル · official programming",
           "url": "https://www.youtube.com/watch?v=4JvZH-GnKKI",
@@ -811,6 +802,15 @@
           "url": "https://www.youtube.com/watch?v=m__mdQ6pxmI",
           "youtube_id": "m__mdQ6pxmI",
           "duration": 2174,
+          "source": "YouTube",
+          "source_channel": "プロレスリング・ノア公式チャンネル"
+        },
+        {
+          "title": "【期間限定無料公開】GHC200 初代王座決定トーナメント決勝＆歴代タイトルマッチ全試合をフル公開！｜12.31横浜BUNTAI 遠藤哲哉 vs 佐々木憂流迦",
+          "episode": "プロレスリング・ノア公式チャンネル · official programming",
+          "url": "https://www.youtube.com/watch?v=t1SYAz7DBgw",
+          "youtube_id": "t1SYAz7DBgw",
+          "duration": 824,
           "source": "YouTube",
           "source_channel": "プロレスリング・ノア公式チャンネル"
         }

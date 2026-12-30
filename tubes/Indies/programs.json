@@ -167,14 +167,6 @@
           "playback_verified_run": 45733706339
         },
         {
-          "title": "2005 10 30 CHIKARA - Extra Credit",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/2005-10-30-chikara-extra-credit/2005_10_30_CHIKARA_-_Extra_Credit.mp4",
-          "duration": 6595,
-          "source": "Internet Archive",
-          "source_channel": "2005.10.30 CHIKARA Extra Credit"
-        },
-        {
           "title": "2005 10 22 CHIKARA - The Cibernetico Returneth",
           "episode": "Archived match",
           "url": "https://archive.org/download/2005-10-22-chikara-the-cibernetico-returneth/2005_10_22_CHIKARA_-_The_Cibernetico_Returneth.mp4",
@@ -821,6 +813,15 @@
           "url": "https://www.youtube.com/watch?v=JKUn0e2oU6A",
           "youtube_id": "JKUn0e2oU6A",
           "duration": 1271,
+          "source": "YouTube",
+          "source_channel": "DEFY Wrestling"
+        },
+        {
+          "title": "[ Full Match ] KENTA vs Mark Haskins | DEFY Wrestling - The Splendid & The Vile (08/26/23)",
+          "episode": "DEFY Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=4o4NT4ZYgqw",
+          "youtube_id": "4o4NT4ZYgqw",
+          "duration": 1971,
           "source": "YouTube",
           "source_channel": "DEFY Wrestling"
         }

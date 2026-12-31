@@ -8,15 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "Jushin Liger Tiger Vs. Flying Brian - WCW Nitro 9/4/95",
-          "episode": "WCW Nitro",
-          "url": "https://www.dailymotion.com/video/x57lsjv",
-          "dailymotion_id": "x57lsjv",
-          "duration": 546,
-          "source": "Dailymotion",
-          "source_channel": "Wrestling Replay"
-        },
-        {
           "title": "Effy's Big Brunch 000",
           "episode": "GCW · Effy's Big Brunch",
           "url": "https://www.dailymotion.com/video/x7wr322",
@@ -1020,6 +1011,14 @@
           "duration": 5298,
           "source": "YouTube",
           "source_channel": "WCW"
+        },
+        {
+          "title": "WWE WrestleMania XIX (GameCube) - King of The Ring Longplay",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wwe-wrestle-mania-xix-game-cube-king-of-the-ring-longplay/WWE%20WrestleMania%20XIX%20%28GameCube%29%20-%20King%20of%20The%20Ring%20Longplay.mp4",
+          "duration": 14516,
+          "source": "Internet Archive",
+          "source_channel": "WWE WrestleMania XIX (GameCube) King Of The Ring Longplay"
         }
       ]
     }

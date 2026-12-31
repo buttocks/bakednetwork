@@ -8,14 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "WCW Monday Nitro pre-show - Greenville, SC - 5 24 99",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20pre-show%20-%20Greenville%2C%20SC%20-%205_24_99.mp4",
-          "duration": 2534,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
           "title": "FULL EPISODE: Nash vs. Bagwell; Luger vs. DDP | WCW Monday Nitro, Jan. 23, 2001",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=-VE-12SNElU",
@@ -749,6 +741,14 @@
           "episode": "Archived match",
           "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.12.21.97.VHSRip.x264-o77XWT.mp4",
           "duration": 2399,
+          "source": "Internet Archive",
+          "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW.Worldwide.12.28.97.VHSRip.x264-o77XWT",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-worldwide-1997-vhs/WCW.Worldwide.12.28.97.VHSRip.x264-o77XWT.mp4",
+          "duration": 2432,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
         }

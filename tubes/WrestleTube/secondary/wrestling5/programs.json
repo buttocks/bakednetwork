@@ -7,15 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "FULL MATCH: Booker T vs. Scott Steiner | WCW Title Straight Jacket Cage Match: WCW Mayhem 2000",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=h85Ugd13DrI",
-          "youtube_id": "h85Ugd13DrI",
-          "duration": 1042,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Scott Hall vs. Booker T | WCW U.S. Title Match: WCW Mayhem 1999",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=FkbX6w0fFF0",
@@ -810,6 +801,15 @@
           "url": "https://www.youtube.com/watch?v=jPXgjM1ZxT8",
           "youtube_id": "jPXgjM1ZxT8",
           "duration": 811,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EPISODE: Steiner battles 7 men in one night | WCW Monday Nitro, Feb. 5, 2001",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=RIhLzZEanKQ",
+          "youtube_id": "RIhLzZEanKQ",
+          "duration": 5298,
           "source": "YouTube",
           "source_channel": "WCW"
         }

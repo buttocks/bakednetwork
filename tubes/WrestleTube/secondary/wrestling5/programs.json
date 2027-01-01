@@ -7,15 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "FULL MATCH: Scott Hall vs. Booker T | WCW U.S. Title Match: WCW Mayhem 1999",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=FkbX6w0fFF0",
-          "youtube_id": "FkbX6w0fFF0",
-          "duration": 693,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: The Road Warriors vs. The Fabulous Freebirds: Clash of the Champions IX, Nov. 15, 1989",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=YqSXEr5jCps",
@@ -812,6 +803,15 @@
           "duration": 5298,
           "source": "YouTube",
           "source_channel": "WCW"
+        },
+        {
+          "title": "STEEL CAGE: Elayna Black vs. Xia Brookside (FULL MATCH) | TNA Lockdown 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=GJXzzTOhH7g",
+          "youtube_id": "GJXzzTOhH7g",
+          "duration": 1056,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
         }
       ]
     }

@@ -8,15 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL EPISODE: Nash vs. Bagwell; Luger vs. DDP | WCW Monday Nitro, Jan. 23, 2001",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=-VE-12SNElU",
-          "youtube_id": "-VE-12SNElU",
-          "duration": 5373,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Goldberg vs. Kevin Nash vs. Bam Bam Bigelow: WCW Nitro, Dec. 14, 1998",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=mwk0FTtcaQ8",
@@ -751,6 +742,14 @@
           "duration": 2432,
           "source": "Internet Archive",
           "source_channel": "WCW Worldwide (1997)"
+        },
+        {
+          "title": "WCW NWO Revenge (N64) - Championship Mode Longplay (Featuring DevilHand21)",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/wcw-nwo-revenge-n-64-championship-mode-longplay-featuring-devil-hand-21/WCW_NWO%20Revenge%20%28N64%29%20-%20Championship%20Mode%20Longplay%20%28Featuring%20DevilHand21%29.mp4",
+          "duration": 15960,
+          "source": "Internet Archive",
+          "source_channel": "WCW/NWO Revenge (N64) Championship Mode Longplay (Featuring DevilHand21)"
         }
       ]
     }

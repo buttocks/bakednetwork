@@ -7,15 +7,6 @@
       "description": "Official wrestling programming",
       "programs": [
         {
-          "title": "【全試合ダイジェスト】いざ、秋の両国決戦へ！GHC6大王座の前哨戦！拳王vsマサ北宮、ランバージャックデスマッチ！10.15後楽園大会まとめ！｜10.15後楽園大会はレッスルユニバースで見逃し配信中！",
-          "episode": "プロレスリング・ノア公式チャンネル · official programming",
-          "url": "https://www.youtube.com/watch?v=4JvZH-GnKKI",
-          "youtube_id": "4JvZH-GnKKI",
-          "duration": 2087,
-          "source": "YouTube",
-          "source_channel": "プロレスリング・ノア公式チャンネル"
-        },
-        {
           "title": "【全試合ダイジェスト】LINEヤフー presents N-1 VICTORY 2026 優勝決定戦！10.4代々木大会まとめ！｜10.4代々木大会はレッスルユニバースで見逃し配信中！",
           "episode": "プロレスリング・ノア公式チャンネル · official programming",
           "url": "https://www.youtube.com/watch?v=owpf88HgvWg",
@@ -811,6 +802,15 @@
           "url": "https://www.youtube.com/watch?v=t1SYAz7DBgw",
           "youtube_id": "t1SYAz7DBgw",
           "duration": 824,
+          "source": "YouTube",
+          "source_channel": "プロレスリング・ノア公式チャンネル"
+        },
+        {
+          "title": "これを見なきゃ年を越せない！もうすぐ大晦日NOAH横浜大会！第2試合まで無料SP｜12.31横浜BUNTAIはWRESTLE UNIVERSE＆ABEMA de レッスルユニバースで生中継！",
+          "episode": "プロレスリング・ノア公式チャンネル · official programming",
+          "url": "https://www.youtube.com/watch?v=y3JPPxUUQFs",
+          "youtube_id": "y3JPPxUUQFs",
+          "duration": 6533,
           "source": "YouTube",
           "source_channel": "プロレスリング・ノア公式チャンネル"
         }

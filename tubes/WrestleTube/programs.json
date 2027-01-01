@@ -8,24 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "Mike Bailey Vs. Davey Richards - WrestleCon USA VS The World (2022-04-02)",
-          "episode": "WrestleCon · USA vs The World",
-          "url": "https://www.dailymotion.com/video/x89wwbe",
-          "dailymotion_id": "x89wwbe",
-          "duration": 1190,
-          "source": "Dailymotion",
-          "source_channel": "Wrestling Replay"
-        },
-        {
-          "title": "Alec Price Vs. JD Drake - Limitless World Championship (Limitless In Worchester) (2022.01.01)",
-          "episode": "Limitless Wrestling",
-          "url": "https://www.dailymotion.com/video/x89omxy",
-          "dailymotion_id": "x89omxy",
-          "duration": 1655,
-          "source": "Dailymotion",
-          "source_channel": "Wrestling Replay"
-        },
-        {
           "title": "WCW Monday Nitro - 4 20 98 - Goldberg Cuts a Promo",
           "episode": "Archived match",
           "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20-%204_20_98%20-%20Goldberg%20Cuts%20a%20Promo.mp4",
@@ -1009,6 +991,31 @@
           "duration": 15960,
           "source": "Internet Archive",
           "source_channel": "WCW/NWO Revenge (N64) Championship Mode Longplay (Featuring DevilHand21)"
+        },
+        {
+          "title": "LAST MAN STANDING STEEL CAGE: Leon Slater vs. Cedric Alexander (FULL MATCH) | TNA Lockdown 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=_uzuIrILyUA",
+          "youtube_id": "_uzuIrILyUA",
+          "duration": 1084,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "tna impact ................december 31 2026 the best of 2026 2027-01-01 10-38-16",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/tna-impact-................december-31-2026-the-best-of-2026-2027-01-01-10-38-16/tna%20impact%20................december%2031%202026%20the%20best%20of%202026%202027-01-01%2010-38-16.mp4",
+          "duration": 7803,
+          "source": "Internet Archive",
+          "source_channel": "Tna Impact ................december 31 2026 The Best Of 2026 2027 01 01 10 38 16"
+        },
+        {
+          "title": "AEW The Onion Holiday Bash 28-12-26",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/aew-the-onion-holiday-bash-28-12-26/AEW%20The%20Onion%20Holiday%20Bash%2028-12-26.mp4",
+          "duration": 1449,
+          "source": "Internet Archive",
+          "source_channel": "AEW The Onion Holiday Bash 28-12-26"
         }
       ]
     }

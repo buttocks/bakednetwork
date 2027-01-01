@@ -8,32 +8,6 @@
       "description": "Independent wrestling programming.",
       "programs": [
         {
-          "title": "FULL MATCH: Goldberg vs. Kevin Nash vs. Bam Bam Bigelow: WCW Nitro, Dec. 14, 1998",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=mwk0FTtcaQ8",
-          "youtube_id": "mwk0FTtcaQ8",
-          "duration": 545,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "FULL MATCH: Kevin Nash vs. Sid Vicious | WCW World Heavyweight Title Match: WCW Nitro, July 5, 1999",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=GZz4EFIdU_8",
-          "youtube_id": "GZz4EFIdU_8",
-          "duration": 636,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
-          "title": "WCW Monday Nitro pre-show - Greenville, SC - 9 14 98",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20pre-show%20-%20Greenville%2C%20SC%20-%209_14_98.mp4",
-          "duration": 950,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
           "title": "WCW Monday Nitro pre-show - Kansas City, MO - 5 11 98",
           "episode": "Archived match",
           "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20pre-show%20-%20Kansas%20City%2C%20MO%20-%205_11_98.mp4",
@@ -750,6 +724,33 @@
           "duration": 15960,
           "source": "Internet Archive",
           "source_channel": "WCW/NWO Revenge (N64) Championship Mode Longplay (Featuring DevilHand21)"
+        },
+        {
+          "title": "FULL MATCH: Steiner Brothers vs. Road Warriors: WCW Starrcade 1989",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=oHz3AJLA_hc",
+          "youtube_id": "oHz3AJLA_hc",
+          "duration": 563,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL MATCH: DDP, Lex Luger & The Giant vs. The nWo: WCW Monday Nitro, June 30, 1997",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=fh0UG8zWssY",
+          "youtube_id": "fh0UG8zWssY",
+          "duration": 709,
+          "source": "YouTube",
+          "source_channel": "WCW"
+        },
+        {
+          "title": "FULL EPISODE: Hogan reunites nWo; Nash vs. Giant: WCW Monday Nitro, Jan. 11, 1999",
+          "episode": "WCW · official programming",
+          "url": "https://www.youtube.com/watch?v=Hs0BdXomExc",
+          "youtube_id": "Hs0BdXomExc",
+          "duration": 8594,
+          "source": "YouTube",
+          "source_channel": "WCW"
         }
       ]
     }

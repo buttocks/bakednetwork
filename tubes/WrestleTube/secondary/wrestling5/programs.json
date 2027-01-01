@@ -7,15 +7,6 @@
       "description": "Official wrestling programming and interviews",
       "programs": [
         {
-          "title": "FULL MATCH: The Road Warriors vs. The Fabulous Freebirds: Clash of the Champions IX, Nov. 15, 1989",
-          "episode": "WCW · official programming",
-          "url": "https://www.youtube.com/watch?v=YqSXEr5jCps",
-          "youtube_id": "YqSXEr5jCps",
-          "duration": 533,
-          "source": "YouTube",
-          "source_channel": "WCW"
-        },
-        {
           "title": "FULL MATCH: Sting & Scott Steiner vs. Bam Bam Bigelow & Mike Awesome: WCW Nitro, Nov. 13, 2000",
           "episode": "WCW · official programming",
           "url": "https://www.youtube.com/watch?v=saChePUQ-Ls",
@@ -810,6 +801,15 @@
           "url": "https://www.youtube.com/watch?v=GJXzzTOhH7g",
           "youtube_id": "GJXzzTOhH7g",
           "duration": 1056,
+          "source": "YouTube",
+          "source_channel": "TNA Wrestling"
+        },
+        {
+          "title": "LAST MAN STANDING STEEL CAGE: Leon Slater vs. Cedric Alexander (FULL MATCH) | TNA Lockdown 2026",
+          "episode": "TNA Wrestling · official programming",
+          "url": "https://www.youtube.com/watch?v=_uzuIrILyUA",
+          "youtube_id": "_uzuIrILyUA",
+          "duration": 1084,
           "source": "YouTube",
           "source_channel": "TNA Wrestling"
         }

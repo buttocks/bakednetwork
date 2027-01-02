@@ -8,14 +8,6 @@
       "description": "General wrestling television across promotions and eras: full events, weekly shows and matches.",
       "programs": [
         {
-          "title": "WCW Monday Nitro - 4 20 98 - Goldberg Cuts a Promo",
-          "episode": "Archived match",
-          "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20-%204_20_98%20-%20Goldberg%20Cuts%20a%20Promo.mp4",
-          "duration": 626,
-          "source": "Internet Archive",
-          "source_channel": "The WCW Feed on CER Two"
-        },
-        {
           "title": "WCW Monday Nitro - 4 20 98 - Raven Cuts a Promo",
           "episode": "Archived match",
           "url": "https://archive.org/download/the-wcw-feed-on-cer-two/WCW%20Monday%20Nitro%20-%204_20_98%20-%20Raven%20Cuts%20a%20Promo.mp4",
@@ -1016,6 +1008,14 @@
           "duration": 1449,
           "source": "Internet Archive",
           "source_channel": "AEW The Onion Holiday Bash 28-12-26"
+        },
+        {
+          "title": "AEW Dynamite New Years Smash 2027 01-01-27",
+          "episode": "Archived match",
+          "url": "https://archive.org/download/aew-dynamite-new-years-smash-2027-01-01-27/AEW%20Dynamite%20New%20Years%20Smash%202027%2001-01-27.mp4",
+          "duration": 9130,
+          "source": "Internet Archive",
+          "source_channel": "AEW Dynamite New Years Smash 2027 01-01-27"
         }
       ]
     }
